@@ -35,6 +35,7 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
@@ -42,6 +43,7 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import java.time.LocalDate
 
 /** Oturumdaki kullanıcının verisi (kullanıcı yoksa boş). */
@@ -124,6 +126,9 @@ data class UiState(
 
     fun day(number: Int): TrainingDay? = program?.day(number)
 }
+
+/** Dal seçildikten sonra ekran durumunun güncellenmesi için beklenecek en uzun süre. */
+private const val SELECT_SPORT_TIMEOUT_MS = 5_000L
 
 class MainViewModel(app: Application) : AndroidViewModel(app) {
     private val container = app.appContainer
@@ -239,6 +244,11 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         val id = userId ?: return
         viewModelScope.launch {
             repo.selectSport(id, sportId, reminder)
+            // veritabanına yazıldı ama ekran durumu akıştan biraz sonra güncellenir; beklenmezse ana sayfa
+            // "dal yok" görüp kullanıcıyı yeniden dal seçimine atar
+            withTimeoutOrNull(SELECT_SPORT_TIMEOUT_MS) {
+                state.first { it.sportId == sportId && it.sport != null && it.challenge != null }
+            }
             onDone()
         }
     }
