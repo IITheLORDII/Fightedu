@@ -29,6 +29,13 @@ temel seviyeye getiren, tamamen çevrimdışı çalışan bir Android uygulamas�
 - **İlerleme takibi:** Tamamlanan günler cihazda (Room) saklanır; evre ve genel ilerleme ana sayfada.
 - **Hatırlatıcı:** Seçilen hafta günlerinde, o gün antrenman yapılmadıysa sıradaki günü hatırlatan bildirim (WorkManager).
 - **Hareket kütüphanesi:** Spora ve kategoriye göre filtrelenebilir.
+- **Samsung Health / Health Connect:** Tamamlanan antrenmanlar tek bir izinle ("Egzersiz yazma")
+  Health Connect'e egzersiz oturumu olarak yazılır (boks/kick boks → Boks, güreş/tekvando → Dövüş sanatları,
+  dinlenme günü → Esneme). Uygulama sağlık verisi **okumaz**, internete veri göndermez. Bağlantı yokken
+  biten antrenmanlar cihazda bekletilir ve izin verilince otomatik aktarılır; aynı antrenman iki kez yazılmaz.
+- **Yerel hesap güvenliği:** Şifreler PBKDF2-HMAC-SHA256 (600 000 tur, rastgele tuz) ile özetlenir; eski
+  hesaplar ilk girişte otomatik güçlendirilir. Art arda hatalı girişte artan bekleme süresi, yaygın şifre
+  engeli, yalnızca şifreli yedekleme.
 
 ## Proje yapısı
 
@@ -53,12 +60,28 @@ tools/render3d/            Gerçekçi render: MakeHuman gövdesi + Blender Cycle
 
 ## Derleme
 
-Gereksinimler: Android Studio (Ladybug veya üstü) ya da JDK 17 + Android SDK 35.
+Gereksinimler: güncel Android Studio (AGP 8.13 destekli) ya da JDK 17 + Android SDK 36.
 
 ```bash
-./gradlew :core:test            # içerik, planlayıcı, oynatıcı durum makinesi ve ilerleme testleri
-./gradlew :app:assembleDebug    # APK: app/build/outputs/apk/debug/
+./gradlew :core:test               # içerik, planlayıcı, oynatıcı, hesap ve sağlık eşleme testleri
+./gradlew :app:testDebugUnitTest   # Robolectric: veritabanı geçişi, giriş, sağlık aktarımı, oynatıcı
+./gradlew :app:assembleDebug       # APK: app/build/outputs/apk/debug/
 ```
+
+**Release imzası:** anahtar bilgileri depoya yazılmaz; ortam değişkeni ya da `~/.gradle/gradle.properties`
+ile verilir: `FIGHTEDU_KEYSTORE`, `FIGHTEDU_KEYSTORE_PASSWORD`, `FIGHTEDU_KEY_ALIAS`, `FIGHTEDU_KEY_PASSWORD`.
+Verilmezse `assembleRelease` küçültülmüş (R8) ama imzasız APK üretir.
+
+### Samsung Health ve Apple Health
+
+- **Samsung Health:** Android 14+ cihazlarda Health Connect sistemin parçasıdır; daha eskilerde uygulama
+  kullanıcıyı Play Store'daki Health Connect sayfasına yönlendirir. Kullanıcı uygulamada tek bir izin verir.
+  Samsung Health'in bu kayıtları göstermesi için Samsung Health › Ayarlar › Health Connect bölümünde
+  "Egzersiz" okumasının bir kez açık olması gerekir (Samsung Health'in kendi ayarıdır).
+- **Google Play:** Health Connect izni kullanan uygulamalar Play Console'da "Sağlık uygulamaları" beyan
+  formunu doldurmalıdır; gizlilik açıklaması uygulamada `HealthPrivacyActivity` ekranındadır.
+- **Apple Health (HealthKit):** Yalnızca iOS/watchOS uygulamaları erişebilir; Android uygulaması Apple
+  Health'e yazamaz. Bunun için ayrı bir iOS uygulaması gerekir.
 
 GitHub Actions (`.github/workflows/android.yml`) her push'ta testleri çalıştırır ve
 debug APK'yı **fightedu-debug-apk** artifact'ı olarak yükler.
