@@ -68,8 +68,9 @@ android {
     }
 
     sourceSets {
-        // Room geçiş testleri dışa aktarılmış şemaları asset olarak okur
-        getByName("test").assets.srcDir("$projectDir/schemas")
+        // Room geçiş testleri (Robolectric) dışa aktarılmış şemaları uygulamanın asset'lerinden okur;
+        // yalnızca debug yapısına eklenir, release APK'da şema dosyası bulunmaz
+        getByName("debug").assets.srcDir("$projectDir/schemas")
     }
 
     lint {
