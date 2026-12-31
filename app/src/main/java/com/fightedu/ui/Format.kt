@@ -5,7 +5,7 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-private val TR = Locale("tr", "TR")
+private val TR = Locale.forLanguageTag("tr-TR")
 private val SHORT_DATE = DateTimeFormatter.ofPattern("d MMM", TR)
 private val LONG_DATE = DateTimeFormatter.ofPattern("d MMMM yyyy, EEEE", TR)
 

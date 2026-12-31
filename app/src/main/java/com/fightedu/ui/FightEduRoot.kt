@@ -26,6 +26,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
@@ -93,6 +94,11 @@ private val TABS = listOf(
 @Composable
 fun FightEduRoot(vm: MainViewModel = viewModel()) {
     val state by vm.state.collectAsStateWithLifecycle()
+    // kullanıcı Health Connect ayarlarında izni değiştirmiş olabilir: uygulamaya her dönüşte yeniden okunur
+    LifecycleResumeEffect(Unit) {
+        vm.refreshHealth()
+        onPauseOrDispose { }
+    }
     FightEduTheme(accent = parseColor(state.sport?.colorHex) ?: DefaultAccent) {
         Surface(color = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
             when {
@@ -205,6 +211,7 @@ private fun AppNavigation(state: UiState, vm: MainViewModel) {
             composable(Routes.LOGIN) {
                 BrandTheme {
                     LoginScreen(
+                        guestProgressWillBeLost = state.user?.isGuest == true,
                         onBack = { nav.popBackStack() },
                         onSubmit = vm::login,
                         onSuccess = { nav.navigate(Routes.ROUTER) { popUpTo(nav.graph.id) { inclusive = true } } },
@@ -292,6 +299,10 @@ private fun AppNavigation(state: UiState, vm: MainViewModel) {
                     onRename = vm::rename,
                     onSetReminder = vm::setReminder,
                     onSetCoach = vm::setCoach,
+                    onHealthGranted = vm::onHealthGranted,
+                    onHealthDenied = vm::onHealthDenied,
+                    onHealthDisconnect = vm::disconnectHealth,
+                    healthSettingsIntent = vm::healthSettingsIntent,
                     onRestart = vm::restartChallenge,
                     onLogout = { vm.logout { nav.navigate(Routes.WELCOME) { popUpTo(nav.graph.id) { inclusive = true } } } },
                 )
@@ -330,7 +341,10 @@ private fun AppNavigation(state: UiState, vm: MainViewModel) {
                         label = "GÜN ${ChallengeCalendar.challengeDayOf(day.day)} / ${ChallengeCalendar.LENGTH}",
                         voice = state.workoutVoice(day.day),
                         onExit = { nav.popBackStack() },
-                        onCompleted = { vm.setDayCompleted(day.day, true) },
+                        onCompleted = { vm.completeWorkout(day.day, it) },
+                        health = state.health,
+                        onHealthGranted = vm::onHealthGranted,
+                        onHealthDenied = vm::onHealthDenied,
                         onDone = { if (!nav.popBackStack(Routes.CHALLENGE, inclusive = false)) nav.popBackStack() },
                     )
                 }
@@ -358,7 +372,7 @@ private fun AppNavigation(state: UiState, vm: MainViewModel) {
             composable(Routes.REST_PLAYER, arguments = listOf(navArgument("n") { type = NavType.IntType })) { entry ->
                 val n = requireNotNull(entry.arguments).getInt("n")
                 val restDay = content.restDay
-                if (restDay == null) {
+                if (restDay == null || !ChallengeCalendar.isRest(n)) {
                     MissingContent { nav.popBackStack() }
                 } else {
                     PlayerScreen(
@@ -368,7 +382,10 @@ private fun AppNavigation(state: UiState, vm: MainViewModel) {
                         label = "GÜN $n · DİNLENME",
                         voice = state.restVoice(n),
                         onExit = { nav.popBackStack() },
-                        onCompleted = { vm.setRestCompleted(n, true) },
+                        onCompleted = { vm.completeRestSession(n, it) },
+                        health = state.health,
+                        onHealthGranted = vm::onHealthGranted,
+                        onHealthDenied = vm::onHealthDenied,
                         onDone = { if (!nav.popBackStack(Routes.CHALLENGE, inclusive = false)) nav.popBackStack() },
                     )
                 }

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+ yedekleme kuralları: yalnızca hesap/ilerleme veritabanı ve oturum; bulut yedeği yalnızca şifreliyse. -->
+<data-extraction-rules>
+    <cloud-backup disableIfNoEncryptionCapabilities="true">
+        <include domain="database" path="fightedu.db" />
+        <include domain="database" path="fightedu.db-wal" />
+        <include domain="database" path="fightedu.db-shm" />
+        <include domain="sharedpref" path="session.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="database" path="fightedu.db" />
+        <include domain="database" path="fightedu.db-wal" />
+        <include domain="database" path="fightedu.db-shm" />
+        <include domain="sharedpref" path="session.xml" />
+    </device-transfer>
+</data-extraction-rules>

@@ -1,24 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.VIBRATE" />
 
-    <!-- Android 11+: sesli koç için metin okuma (TTS) motorunu görebilmek -->
+    <!--
+      Health Connect: yalnızca egzersiz kaydı YAZMA izni (tek izin). Samsung Health ve diğer sağlık uygulamaları
+      kayıtları Health Connect'ten okur. Uygulama hiçbir sağlık verisini okumaz ve İNTERNET izni yoktur.
+    -->
+    <uses-permission android:name="android.permission.health.WRITE_EXERCISE" />
+
     <queries>
+        <!-- Android 11+: sesli koç için metin okuma (TTS) motorunu görebilmek -->
         <intent>
             <action android:name="android.intent.action.TTS_SERVICE" />
         </intent>
+        <!-- Android 13 ve altı: Health Connect uygulamasını bulabilmek -->
+        <package android:name="com.google.android.apps.healthdata" />
     </queries>
 
+    <!--
+      Yedekleme: hesap ve ilerleme yeni telefona taşınabilsin diye yalnızca uygulama veritabanı ve oturum
+      yedeklenir; bulut yedeği yalnızca uçtan uca şifreli olabiliyorsa yapılır (backup_rules / data_extraction_rules).
+    -->
     <application
         android:name=".FightEduApp"
         android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher"
         android:supportsRtl="true"
-        android:theme="@style/Theme.FightEdu">
+        android:theme="@style/Theme.FightEdu"
+        tools:targetApi="36">
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -29,6 +45,28 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Health Connect izin ekranındaki "gizlilik politikası" bağlantısı (Android 13 ve altı) -->
+        <activity
+            android:name=".health.HealthPrivacyActivity"
+            android:exported="true"
+            android:label="@string/health_privacy_title">
+            <intent-filter>
+                <action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE" />
+            </intent-filter>
+        </activity>
+
+        <!-- Android 14+: aynı açıklama; yalnızca sistem (START_VIEW_PERMISSION_USAGE iznine sahip) açabilir -->
+        <activity-alias
+            android:name=".health.ViewPermissionUsageActivity"
+            android:exported="true"
+            android:permission="android.permission.START_VIEW_PERMISSION_USAGE"
+            android:targetActivity=".health.HealthPrivacyActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW_PERMISSION_USAGE" />
+                <category android:name="android.intent.category.HEALTH_PERMISSIONS" />
+            </intent-filter>
+        </activity-alias>
     </application>
 
 </manifest>

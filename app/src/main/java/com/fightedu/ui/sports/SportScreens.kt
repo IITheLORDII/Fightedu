@@ -214,9 +214,16 @@ fun SportConfirmScreen(
     var remind by rememberSaveable { mutableStateOf(reminder?.enabled ?: true) }
     var hour by rememberSaveable { mutableIntStateOf(reminder?.hour ?: TrainingRepository.DEFAULT_REMINDER_HOUR) }
     var accepted by rememberSaveable { mutableStateOf(false) }
+    // Başlat'a basıldığında izin henüz sorulmadıysa önce sorulur, cevaba göre başlatılır
+    var startAfterPermission by rememberSaveable { mutableStateOf(false) }
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         if (!granted) remind = false
+        if (startAfterPermission) {
+            startAfterPermission = false
+            onStart(ReminderSettings(granted && remind, hour))
+        }
     }
+    val needsPermission = { Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !ReminderNotifications.canNotify(context) }
 
     BrandBackground {
         Column(
@@ -271,11 +278,7 @@ fun SportConfirmScreen(
                             }
                             Switch(checked = remind, onCheckedChange = { on ->
                                 remind = on
-                                if (on && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-                                    !ReminderNotifications.canNotify(context)
-                                ) {
-                                    permission.launch(Manifest.permission.POST_NOTIFICATIONS)
-                                }
+                                if (on && needsPermission()) permission.launch(Manifest.permission.POST_NOTIFICATIONS)
                             })
                         }
                         if (remind) {
@@ -299,19 +302,23 @@ fun SportConfirmScreen(
                 }
                 Button(
                     onClick = {
-                        if (remind && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-                            !ReminderNotifications.canNotify(context)
-                        ) {
-                            remind = false
+                        if (remind && needsPermission()) {
+                            startAfterPermission = true
+                            permission.launch(Manifest.permission.POST_NOTIFICATIONS)
+                        } else {
+                            onStart(ReminderSettings(remind, hour))
                         }
-                        onStart(ReminderSettings(remind, hour))
                     },
                     enabled = accepted,
                     modifier = Modifier.fillMaxWidth().height(58.dp),
                     shape = RoundedCornerShape(16.dp),
                 ) {
                     Text(
-                        if (progressDone > 0) "Kaldığın yerden devam et (Gün ${minOf(progressDone + 1, 30)})" else "Meydan okumaya başla",
+                        if (progressDone > 0) {
+                            "Kaldığın yerden devam et (Gün ${minOf(progressDone + 1, ChallengeCalendar.LENGTH)})"
+                        } else {
+                            "Meydan okumaya başla"
+                        },
                         fontSize = 17.sp,
                         fontWeight = FontWeight.Bold,
                     )

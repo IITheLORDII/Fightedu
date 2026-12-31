@@ -15,7 +15,7 @@ class TtsSpeaker(context: Context, private val focus: AudioFocus) {
     private var lastId = ""
     private val tts: TextToSpeech = TextToSpeech(context.applicationContext) { status ->
         if (status == TextToSpeech.SUCCESS) {
-            val r = tts.setLanguage(Locale("tr", "TR"))
+            val r = tts.setLanguage(Locale.forLanguageTag("tr-TR"))
             ready = r != TextToSpeech.LANG_MISSING_DATA && r != TextToSpeech.LANG_NOT_SUPPORTED
             if (ready) {
                 tts.setSpeechRate(1.05f)

@@ -1,10 +1,14 @@
 package com.fightedu.data.db
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
 
-/** Cihazdaki yerel hesap. Misafirde e-posta ve şifre yok. Şifre yalnızca PBKDF2 özeti + tuz olarak saklanır. */
+/**
+ * Cihazdaki yerel hesap. Misafirde e-posta ve şifre yok. Şifre yalnızca PBKDF2 özeti + tuz olarak saklanır;
+ * [passwordIterations] özetin gücüdür (eski hesaplar 60 000, ilk girişte yükseltilir).
+ */
 @Entity(tableName = "users", indices = [Index(value = ["email"], unique = true)])
 data class UserEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
@@ -14,6 +18,7 @@ data class UserEntity(
     val passwordSalt: String?,
     val isGuest: Boolean,
     val createdAt: Long,
+    @ColumnInfo(defaultValue = "60000") val passwordIterations: Int = 60_000,
 )
 
 /** Kullanıcının seçtiği dal ve ayarları (kullanıcı başına bir satır; satır yoksa dal seçilmemiş). */
@@ -28,6 +33,8 @@ data class UserPlanEntity(
     /** Antrenmanda Türkçe sesli koç. */
     val voiceCoach: Boolean = true,
     val vibration: Boolean = true,
+    /** Tamamlanan antrenmanlar Health Connect'e (Samsung Health vb.) otomatik yazılsın mı? */
+    @ColumnInfo(defaultValue = "0") val healthSync: Boolean = false,
 ) {
     companion object {
         const val ALL_DAYS = 0b1111111
@@ -51,6 +58,30 @@ data class CompletedSessionEntity(
 data class ActivityDayEntity(
     val userId: Long,
     val epochDay: Long,
+)
+
+/**
+ * Oynatıcıyla tamamlanan bir antrenman (gerçek süre, duraklatmalar hariç). Sağlık uygulamasına aktarım bu
+ * günlükten yapılır; [healthSynced] false olanlar izin verildiğinde ya da bir sonraki eşitlemede gönderilir.
+ * [clientId] Health Connect'teki kayıt kimliğidir: aynı kayıt iki kez yazılsa da kopya oluşmaz.
+ */
+@Entity(
+    tableName = "workout_sessions",
+    indices = [Index(value = ["userId", "healthSynced"]), Index(value = ["clientId"], unique = true)],
+)
+data class WorkoutSessionEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val userId: Long,
+    val sportId: String,
+    val sessionKey: String,
+    val title: String,
+    val startedAt: Long,
+    val endedAt: Long,
+    val activeSeconds: Int,
+    val zoneOffsetSeconds: Int,
+    val restDay: Boolean,
+    val clientId: String,
+    val healthSynced: Boolean = false,
 )
 
 /** Dal başına tamamlanan gün sayısı (dal seçim ekranındaki "8/30" için). */

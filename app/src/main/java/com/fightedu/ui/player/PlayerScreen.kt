@@ -51,11 +51,16 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.fightedu.coach.Coach
@@ -65,10 +70,15 @@ import com.fightedu.core.domain.TrainingPlanner
 import com.fightedu.core.model.BlockMode
 import com.fightedu.core.model.TrainingDay
 import com.fightedu.coach.CoachVoice
+import com.fightedu.core.health.HealthMapping
 import com.fightedu.data.CoachSettings
+import com.fightedu.data.WorkoutResult
+import com.fightedu.ui.HealthUi
+import com.fightedu.ui.components.HealthFinishCard
 import com.fightedu.ui.components.KindBadge
 import com.fightedu.ui.components.MoveAnimation
 import com.fightedu.ui.components.blockColor
+import com.fightedu.ui.components.rememberHealthConnect
 import com.fightedu.ui.formatClock
 
 /** Raunt raunt, hareket hareket ilerleyen koçlu antrenman oynatıcısı. */
@@ -82,8 +92,12 @@ fun PlayerScreen(
     label: String = "GÜN ${day.day}",
     /** Seansın rauntlara özel ses planı (yoksa kısa anonslar). */
     voice: CoachVoice? = null,
-    onCompleted: () -> Unit,
+    /** Antrenman oynatıcıyla bitti; yalnızca bir kez çağrılır (döndürme/geri yükleme tekrar çağırmaz). */
+    onCompleted: (WorkoutResult) -> Unit,
     onDone: () -> Unit,
+    health: HealthUi = HealthUi(),
+    onHealthGranted: () -> Unit = {},
+    onHealthDenied: () -> Unit = {},
     vm: PlayerViewModel = viewModel(),
 ) {
     val steps = remember(day) { planner.steps(day) }
@@ -95,8 +109,16 @@ fun PlayerScreen(
         view.keepScreenOn = true
         onDispose { view.keepScreenOn = false }
     }
-    LaunchedEffect(ui.finished) { if (ui.finished) onCompleted() }
+    // ekran kilitlenir, arama gelir ya da başka uygulamaya geçilirse antrenman duraklar (süre şaşmasın)
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event -> if (event == Lifecycle.Event.ON_STOP) vm.onBackground() }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+    LaunchedEffect(ui.finished) { if (ui.finished) vm.takeResult()?.let(onCompleted) }
     BackHandler(enabled = !ui.finished) { showExit = true }
+    val connectHealth = rememberHealthConnect(health, onGranted = onHealthGranted, onDenied = onHealthDenied)
 
     val step = steps.getOrNull(ui.index)
     val isRest = step is Step.Rest && !ui.finished
@@ -113,7 +135,9 @@ fun PlayerScreen(
             TopBar(label, day, steps, ui, fg) { if (ui.finished) onDone() else showExit = true }
             Box(Modifier.weight(1f).fillMaxWidth()) {
                 when {
-                    ui.finished -> FinishedContent(label, day, steps, ui.totalElapsed, onDone)
+                    ui.finished -> FinishedContent(label, day, steps, ui.totalElapsed, onDone) {
+                        HealthFinishCard(health, recorded = HealthMapping.shouldRecord(ui.totalElapsed), onConnect = connectHealth)
+                    }
                     step is Step.Work -> WorkContent(step, ui, vm::next)
                     step is Step.Rest -> RestContent(step, ui, fg, onAdd = { vm.addRest(15) })
                 }
@@ -202,7 +226,7 @@ private fun WorkContent(step: Step.Work, ui: PlayerUi, onDoneReps: () -> Unit) {
         }
         Text(shown.name, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
         if (step.seconds != null) {
-            RingTimer(ui.remaining, step.seconds ?: 1, color, if (ui.paused) "DURAKLATILDI" else null, 190.dp)
+            RingTimer(ui.remaining, step.seconds ?: 1, color, pausedNote(ui), 190.dp)
         } else {
             Text("${step.reps} TEKRAR", fontSize = 48.sp, fontWeight = FontWeight.Black, color = color)
             Button(onClick = onDoneReps, modifier = Modifier.fillMaxWidth().height(56.dp)) {
@@ -227,7 +251,7 @@ private fun RestContent(step: Step.Rest, ui: PlayerUi, fg: Color, onAdd: () -> U
     ) {
         Spacer(Modifier.height(8.dp))
         Text(if (step.betweenBlocks) "BLOK BİTTİ · DİNLEN" else "DİNLEN", fontSize = 26.sp, fontWeight = FontWeight.Black)
-        RingTimer(ui.remaining, step.seconds, Color(0xFF7FD1AE), if (ui.paused) "DURAKLATILDI" else null, 220.dp, fg)
+        RingTimer(ui.remaining, step.seconds, Color(0xFF7FD1AE), pausedNote(ui), 220.dp, fg)
         Text("Burnundan nefes al, ağzından ver. Omuzlarını gevşet.", style = MaterialTheme.typography.bodyMedium,
             color = fg.copy(alpha = 0.8f), textAlign = TextAlign.Center)
         OutlinedButton(onClick = onAdd) { Text("+15 sn dinlenme", color = fg) }
@@ -246,7 +270,14 @@ private fun RestContent(step: Step.Rest, ui: PlayerUi, fg: Color, onAdd: () -> U
 }
 
 @Composable
-private fun FinishedContent(label: String, day: TrainingDay, steps: List<Step>, total: Int, onDone: () -> Unit) {
+private fun FinishedContent(
+    label: String,
+    day: TrainingDay,
+    steps: List<Step>,
+    total: Int,
+    onDone: () -> Unit,
+    extra: @Composable () -> Unit,
+) {
     val rounds = steps.count { it is Step.Work && it.block.mode == BlockMode.ROUND }
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
@@ -269,6 +300,7 @@ private fun FinishedContent(label: String, day: TrainingDay, steps: List<Step>, 
             }
         }
         Spacer(Modifier.height(8.dp))
+        extra()
         Button(onClick = onDone, modifier = Modifier.fillMaxWidth().height(56.dp)) { Text("Meydan okumaya dön") }
     }
 }
@@ -279,6 +311,12 @@ private fun Stat(value: String, label: String) {
         Text(value, fontSize = 30.sp, fontWeight = FontWeight.Black, color = MaterialTheme.colorScheme.primary)
         Text(label, style = MaterialTheme.typography.labelMedium)
     }
+}
+
+private fun pausedNote(ui: PlayerUi): String? = when {
+    !ui.paused -> null
+    ui.autoPaused -> "DURAKLATILDI · DEVAM İÇİN ▶"
+    else -> "DURAKLATILDI"
 }
 
 @Composable
@@ -308,7 +346,9 @@ private fun Controls(step: Step, paused: Boolean, fg: Color, onPrev: () -> Unit,
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        TextButton(onClick = onPrev) { Text("◀ Önceki", color = fg) }
+        TextButton(onClick = onPrev, modifier = Modifier.semantics { contentDescription = "Önceki adım" }) {
+            Text("◀ Önceki", color = fg)
+        }
         if (timed) {
             FilledIconButton(
                 onClick = onPause,
@@ -316,13 +356,19 @@ private fun Controls(step: Step, paused: Boolean, fg: Color, onPrev: () -> Unit,
                 colors = IconButtonDefaults.filledIconButtonColors(),
             ) {
                 if (paused) {
-                    Icon(Icons.Filled.PlayArrow, contentDescription = "Devam", modifier = Modifier.size(40.dp))
+                    Icon(Icons.Filled.PlayArrow, contentDescription = "Devam et", modifier = Modifier.size(40.dp))
                 } else {
-                    Text("❚❚", fontSize = 26.sp, fontWeight = FontWeight.Black)
+                    Text("❚❚", fontSize = 26.sp, fontWeight = FontWeight.Black,
+                        modifier = Modifier.semantics { contentDescription = "Duraklat" })
                 }
             }
         }
-        TextButton(onClick = onNext) { Text(if (step is Step.Rest) "Atla ▶" else "Sonraki ▶", color = fg) }
+        TextButton(
+            onClick = onNext,
+            modifier = Modifier.semantics { contentDescription = if (step is Step.Rest) "Dinlenmeyi atla" else "Sonraki adım" },
+        ) {
+            Text(if (step is Step.Rest) "Atla ▶" else "Sonraki ▶", color = fg)
+        }
     }
 }
 

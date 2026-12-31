@@ -1,6 +1,7 @@
 package com.fightedu.ui.player
 
 import android.app.Application
+import android.os.SystemClock
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
@@ -11,11 +12,13 @@ import com.fightedu.core.domain.SessionRunner
 import com.fightedu.core.domain.SessionRunner.Event
 import com.fightedu.core.domain.Step
 import com.fightedu.data.CoachSettings
+import com.fightedu.data.WorkoutResult
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
 /** Oynatıcı ekranının anlık durumu. */
@@ -28,11 +31,14 @@ data class PlayerUi(
     val progress: Float = 0f,
     /** Son verilen koç komutu (ekranda birkaç saniye görünür). */
     val callout: Callout? = null,
+    /** Uygulama arka plana geçtiği için otomatik duraklatıldı. */
+    val autoPaused: Boolean = false,
 )
 
 /**
  * Antrenmanı yürütür: saniyede bir [SessionRunner.tick], olayları sesli koça iletir. Durum
  * [SavedStateHandle]'a yazılır; ekran döndürme / süreç ölümü sonrası kaldığı yerden devam eder.
+ * Tamamlanma sonucu yalnızca bir kez verilir ([takeResult]); döndürme ya da geri yükleme tekrar kaydetmez.
  */
 class PlayerViewModel(app: Application, private val saved: SavedStateHandle) : AndroidViewModel(app) {
     private val coach = Coach(app)
@@ -45,7 +51,7 @@ class PlayerViewModel(app: Application, private val saved: SavedStateHandle) : A
 
     val steps: List<Step> get() = runner?.steps.orEmpty()
 
-    /** İlk çağrıda antrenmanı kurar ve başlatır; sonraki çağrılar (yeniden oluşturma) etkisizdir. */
+    /** İlk çağrıda antrenmanı kurar ve başlatır; sonraki çağrılar (yeniden oluşturma) yalnızca ayarları günceller. */
     fun setup(day: Int, steps: List<Step>, settings: CoachSettings, voice: CoachVoice?) {
         coach.voiceEnabled = settings.voice
         coach.vibrationEnabled = settings.vibration
@@ -65,14 +71,22 @@ class PlayerViewModel(app: Application, private val saved: SavedStateHandle) : A
             )
         } else {
             saved[KEY_DAY] = day
-            coach.onEvents(r.start(), r.index, r.elapsedInStep)
+            saved[KEY_STARTED_AT] = System.currentTimeMillis()
+            saved[KEY_REPORTED] = false
+            handle(r.start())
         }
         publish()
         ticker = viewModelScope.launch {
-            while (true) {
-                delay(1000)
+            // kaymasız saniye: her tur bir sonraki tam saniyeye kadar bekler (işlem süresi birikmez)
+            var next = SystemClock.elapsedRealtime() + TICK_MS
+            while (isActive) {
+                delay((next - SystemClock.elapsedRealtime()).coerceAtLeast(0))
+                val now = SystemClock.elapsedRealtime()
+                // süreç uzun süre dondurulduysa (arka plan) kaçırılan saniyeleri koşturma: süre durmuş sayılır
+                next = if (now - next > MAX_LAG_MS) now + TICK_MS else next + TICK_MS
+                if (r.paused || r.finished) continue
                 val events = r.tick()
-                if (events.isNotEmpty() || !r.paused) handle(events)
+                handle(events)
             }
         }
     }
@@ -83,6 +97,15 @@ class PlayerViewModel(app: Application, private val saved: SavedStateHandle) : A
         emptyList()
     }
 
+    /** Uygulama arka plana geçti (ekran kilidi, arama, başka uygulama): antrenman duraklatılır. */
+    fun onBackground() {
+        val r = runner ?: return
+        if (r.paused || r.finished) return
+        r.togglePause()
+        coach.stop()
+        publish(autoPaused = true)
+    }
+
     fun next() = act { it.next() }
 
     fun prev() = act { it.prev() }
@@ -90,6 +113,19 @@ class PlayerViewModel(app: Application, private val saved: SavedStateHandle) : A
     fun addRest(seconds: Int) = act { r ->
         r.addRest(seconds)
         emptyList()
+    }
+
+    /**
+     * Antrenman bittiyse ve sonucu henüz verilmediyse gerçek süreyi bir kez döndürür. Bitiş durumu kaydedildiğinden
+     * ekran döndürülse ya da uygulama yeniden açılsa bile ikinci kez döndürmez.
+     */
+    fun takeResult(): WorkoutResult? {
+        val r = runner ?: return null
+        if (!r.finished || saved.get<Boolean>(KEY_REPORTED) == true) return null
+        saved[KEY_REPORTED] = true
+        val end = saved.get<Long>(KEY_FINISHED_AT) ?: System.currentTimeMillis()
+        val start = saved.get<Long>(KEY_STARTED_AT) ?: (end - r.totalElapsed * 1000L)
+        return WorkoutResult(startedAtMs = start, endedAtMs = end, activeSeconds = r.totalElapsed)
     }
 
     private fun act(block: (SessionRunner) -> List<Event>) {
@@ -106,6 +142,7 @@ class PlayerViewModel(app: Application, private val saved: SavedStateHandle) : A
                     calloutUntil = r.totalElapsed + CALLOUT_VISIBLE
                 }
                 is Event.StepStarted -> calloutUntil = 0
+                Event.Finished -> if (saved.get<Long>(KEY_FINISHED_AT) == null) saved[KEY_FINISHED_AT] = System.currentTimeMillis()
                 else -> Unit
             }
         }
@@ -113,7 +150,7 @@ class PlayerViewModel(app: Application, private val saved: SavedStateHandle) : A
         publish()
     }
 
-    private fun publish() {
+    private fun publish(autoPaused: Boolean = false) {
         val r = runner ?: return
         saved[KEY_INDEX] = r.index
         saved[KEY_REMAINING] = r.remaining
@@ -128,6 +165,7 @@ class PlayerViewModel(app: Application, private val saved: SavedStateHandle) : A
             finished = r.finished,
             progress = r.progress,
             callout = _ui.value.callout?.takeIf { r.totalElapsed < calloutUntil },
+            autoPaused = r.paused && (autoPaused || _ui.value.autoPaused),
         )
     }
 
@@ -137,6 +175,8 @@ class PlayerViewModel(app: Application, private val saved: SavedStateHandle) : A
     }
 
     companion object {
+        private const val TICK_MS = 1000L
+        private const val MAX_LAG_MS = 3000L
         private const val CALLOUT_VISIBLE = 4
         private const val KEY_DAY = "day"
         private const val KEY_INDEX = "index"
@@ -144,5 +184,8 @@ class PlayerViewModel(app: Application, private val saved: SavedStateHandle) : A
         private const val KEY_ELAPSED_STEP = "elapsedStep"
         private const val KEY_TOTAL = "total"
         private const val KEY_FINISHED = "finished"
+        private const val KEY_STARTED_AT = "startedAt"
+        private const val KEY_FINISHED_AT = "finishedAt"
+        private const val KEY_REPORTED = "reported"
     }
 }

@@ -13,3 +13,6 @@ __pycache__/
 tools/render3d/.venv/
 tools/render3d/assets/
 tools/render3d/build/
+
+# Kotlin derleyici oturum verileri
+.kotlin/

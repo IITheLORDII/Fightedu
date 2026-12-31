@@ -82,3 +82,21 @@ interface ActivityDao {
     @Query("DELETE FROM activity_days WHERE userId = :userId")
     suspend fun clearUser(userId: Long)
 }
+
+@Dao
+interface WorkoutDao {
+    @Insert(onConflict = OnConflictStrategy.ABORT)
+    suspend fun insert(session: WorkoutSessionEntity): Long
+
+    @Query("SELECT * FROM workout_sessions WHERE userId = :userId AND healthSynced = 0 ORDER BY startedAt")
+    suspend fun unsynced(userId: Long): List<WorkoutSessionEntity>
+
+    @Query("SELECT COUNT(*) FROM workout_sessions WHERE userId = :userId AND healthSynced = 0")
+    fun observeUnsyncedCount(userId: Long): Flow<Int>
+
+    @Query("UPDATE workout_sessions SET healthSynced = 1 WHERE id IN (:ids)")
+    suspend fun markSynced(ids: List<Long>)
+
+    @Query("DELETE FROM workout_sessions WHERE userId = :userId")
+    suspend fun clearUser(userId: Long)
+}
