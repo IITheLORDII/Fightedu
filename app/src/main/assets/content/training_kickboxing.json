@@ -17,7 +17,7 @@
    "title": "Kombinasyonlar",
    "from": 13,
    "to": 18,
-   "goal": "Yumruk–tekme zincirleri, 3 dakikalık raundlar."
+   "goal": "Yumruk–tekme zincirleri, 2,5 dakikalık raundlar."
   },
   {
    "title": "Dövüş Temposu",
@@ -79,7 +79,7 @@
      "kind": "bag",
      "title": "Torba",
      "mode": "round",
-     "rounds": 4,
+     "rounds": 2,
      "work": 120,
      "rest": 45,
      "moves": [
@@ -89,13 +89,13 @@
       "kb_jab_cross",
       "kb_footwork"
      ],
-     "cue": "Torba: 4 raunt. Komut gelince o tekniği at, aralarda ayak oyunu."
+     "cue": "Torba: 2 raunt. İlk gün: tempoyu düşük tut, tekniği ve süreleri tanı."
     },
     {
      "kind": "conditioning",
      "title": "Kondisyon",
      "mode": "circuit",
-     "rounds": 2,
+     "rounds": 1,
      "work": 40,
      "rest": 20,
      "moves": [
@@ -109,8 +109,8 @@
      "kind": "cooldown",
      "title": "Esneme",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 40,
+     "rounds": 2,
+     "work": 30,
      "rest": 10,
      "moves": [
       "gen_stretch_shoulder",
@@ -204,8 +204,8 @@
      "kind": "cooldown",
      "title": "Esneme",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 40,
+     "rounds": 2,
+     "work": 30,
      "rest": 10,
      "moves": [
       "gen_stretch_shoulder",
@@ -299,8 +299,8 @@
      "kind": "cooldown",
      "title": "Esneme",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 40,
+     "rounds": 2,
+     "work": 30,
      "rest": 10,
      "moves": [
       "gen_stretch_shoulder",
@@ -364,7 +364,7 @@
      "kind": "bag",
      "title": "Torba",
      "mode": "round",
-     "rounds": 4,
+     "rounds": 2,
      "work": 120,
      "rest": 45,
      "moves": [
@@ -376,13 +376,13 @@
       "kb_teep",
       "kb_jab_cross"
      ],
-     "cue": "Torba: 4 raunt. Komut gelince o tekniği at, aralarda ayak oyunu."
+     "cue": "Hafif gün: 2 raunt, tempo yüzde yetmiş. Tekniğe odaklan, zorlanma."
     },
     {
      "kind": "conditioning",
      "title": "Kondisyon",
      "mode": "circuit",
-     "rounds": 2,
+     "rounds": 1,
      "work": 40,
      "rest": 20,
      "moves": [
@@ -396,8 +396,8 @@
      "kind": "cooldown",
      "title": "Esneme",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 40,
+     "rounds": 2,
+     "work": 30,
      "rest": 10,
      "moves": [
       "gen_stretch_shoulder",
@@ -493,8 +493,8 @@
      "kind": "cooldown",
      "title": "Esneme",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 40,
+     "rounds": 2,
+     "work": 30,
      "rest": 10,
      "moves": [
       "gen_stretch_shoulder",
@@ -579,8 +579,8 @@
      "kind": "cooldown",
      "title": "Esneme",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 40,
+     "rounds": 2,
+     "work": 30,
      "rest": 10,
      "moves": [
       "gen_stretch_shoulder",
@@ -673,8 +673,8 @@
      "kind": "cooldown",
      "title": "Esneme",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 40,
+     "rounds": 2,
+     "work": 30,
      "rest": 10,
      "moves": [
       "gen_stretch_shoulder",
@@ -770,8 +770,8 @@
      "kind": "cooldown",
      "title": "Esneme",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 40,
+     "rounds": 2,
+     "work": 30,
      "rest": 10,
      "moves": [
       "gen_stretch_shoulder",
@@ -868,8 +868,8 @@
      "kind": "cooldown",
      "title": "Esneme",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 40,
+     "rounds": 2,
+     "work": 30,
      "rest": 10,
      "moves": [
       "gen_stretch_shoulder",
@@ -933,7 +933,7 @@
      "kind": "bag",
      "title": "Torba",
      "mode": "round",
-     "rounds": 5,
+     "rounds": 3,
      "work": 120,
      "rest": 45,
      "moves": [
@@ -945,13 +945,13 @@
       "kb_middle_kick",
       "kb_jab_cross"
      ],
-     "cue": "Torba: 5 raunt. Komut gelince o tekniği at, aralarda ayak oyunu."
+     "cue": "Hafif gün: 3 raunt, tempo yüzde yetmiş. Tekniğe odaklan, zorlanma."
     },
     {
      "kind": "conditioning",
      "title": "Kondisyon",
      "mode": "circuit",
-     "rounds": 2,
+     "rounds": 1,
      "work": 40,
      "rest": 20,
      "moves": [
@@ -965,8 +965,8 @@
      "kind": "cooldown",
      "title": "Esneme",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 40,
+     "rounds": 2,
+     "work": 30,
      "rest": 10,
      "moves": [
       "gen_stretch_shoulder",
@@ -1064,8 +1064,8 @@
      "kind": "cooldown",
      "title": "Esneme",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 40,
+     "rounds": 2,
+     "work": 30,
      "rest": 10,
      "moves": [
       "gen_stretch_shoulder",
@@ -1152,8 +1152,8 @@
      "kind": "cooldown",
      "title": "Esneme",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 40,
+     "rounds": 2,
+     "work": 30,
      "rest": 10,
      "moves": [
       "gen_stretch_shoulder",
@@ -1201,8 +1201,8 @@
      "title": "Gölge",
      "mode": "round",
      "rounds": 2,
-     "work": 180,
-     "rest": 60,
+     "work": 150,
+     "rest": 50,
      "moves": [
       "kb_shadow"
      ],
@@ -1218,8 +1218,8 @@
      "title": "Torba",
      "mode": "round",
      "rounds": 5,
-     "work": 180,
-     "rest": 60,
+     "work": 150,
+     "rest": 50,
      "moves": [
       "kb_combo_jcm"
      ],
@@ -1248,8 +1248,8 @@
      "kind": "cooldown",
      "title": "Esneme",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 40,
+     "rounds": 2,
+     "work": 30,
      "rest": 10,
      "moves": [
       "gen_stretch_shoulder",
@@ -1297,8 +1297,8 @@
      "title": "Gölge",
      "mode": "round",
      "rounds": 2,
-     "work": 180,
-     "rest": 60,
+     "work": 150,
+     "rest": 50,
      "moves": [
       "kb_shadow"
      ],
@@ -1314,8 +1314,8 @@
      "title": "Torba",
      "mode": "round",
      "rounds": 5,
-     "work": 180,
-     "rest": 60,
+     "work": 150,
+     "rest": 50,
      "moves": [
       "kb_combo_jcl",
       "kb_combo_jcm"
@@ -1345,8 +1345,8 @@
      "kind": "cooldown",
      "title": "Esneme",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 40,
+     "rounds": 2,
+     "work": 30,
      "rest": 10,
      "moves": [
       "gen_stretch_shoulder",
@@ -1394,8 +1394,8 @@
      "title": "Gölge",
      "mode": "round",
      "rounds": 2,
-     "work": 180,
-     "rest": 60,
+     "work": 150,
+     "rest": 50,
      "moves": [
       "kb_shadow"
      ],
@@ -1411,8 +1411,8 @@
      "title": "Torba",
      "mode": "round",
      "rounds": 5,
-     "work": 180,
-     "rest": 60,
+     "work": 150,
+     "rest": 50,
      "moves": [
       "kb_teep",
       "kb_knee"
@@ -1443,8 +1443,8 @@
      "kind": "cooldown",
      "title": "Esneme",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 40,
+     "rounds": 2,
+     "work": 30,
      "rest": 10,
      "moves": [
       "gen_stretch_shoulder",
@@ -1492,8 +1492,8 @@
      "title": "Gölge",
      "mode": "round",
      "rounds": 2,
-     "work": 180,
-     "rest": 60,
+     "work": 150,
+     "rest": 50,
      "moves": [
       "kb_shadow"
      ],
@@ -1509,9 +1509,9 @@
      "kind": "bag",
      "title": "Torba",
      "mode": "round",
-     "rounds": 5,
-     "work": 180,
-     "rest": 60,
+     "rounds": 3,
+     "work": 150,
+     "rest": 50,
      "moves": [
       "kb_jab_cross",
       "kb_low_kick"
@@ -1522,13 +1522,13 @@
       "kb_jab_cross",
       "kb_middle_kick"
      ],
-     "cue": "Torba: 5 raunt. Komut gelince o tekniği at, aralarda ayak oyunu."
+     "cue": "Hafif gün: 3 raunt, tempo yüzde yetmiş. Tekniğe odaklan, zorlanma."
     },
     {
      "kind": "conditioning",
      "title": "Kondisyon",
      "mode": "circuit",
-     "rounds": 3,
+     "rounds": 1,
      "work": 40,
      "rest": 20,
      "moves": [
@@ -1542,8 +1542,8 @@
      "kind": "cooldown",
      "title": "Esneme",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 40,
+     "rounds": 2,
+     "work": 30,
      "rest": 10,
      "moves": [
       "gen_stretch_shoulder",
@@ -1591,8 +1591,8 @@
      "title": "Gölge",
      "mode": "round",
      "rounds": 2,
-     "work": 180,
-     "rest": 60,
+     "work": 150,
+     "rest": 50,
      "moves": [
       "kb_shadow"
      ],
@@ -1608,8 +1608,8 @@
      "title": "Torba",
      "mode": "round",
      "rounds": 5,
-     "work": 180,
-     "rest": 60,
+     "work": 150,
+     "rest": 50,
      "moves": [
       "kb_middle_kick",
       "kb_combo_jcl"
@@ -1639,8 +1639,8 @@
      "kind": "cooldown",
      "title": "Esneme",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 40,
+     "rounds": 2,
+     "work": 30,
      "rest": 10,
      "moves": [
       "gen_stretch_shoulder",
@@ -1654,7 +1654,7 @@
   {
    "day": 18,
    "title": "Değerlendirme 3",
-   "focus": "Kombinasyonlar 3 dakikalık raundlarda.",
+   "focus": "Kombinasyonlar 2,5 dakikalık raundlarda.",
    "blocks": [
     {
      "kind": "warmup",
@@ -1674,8 +1674,8 @@
      "title": "Gölge",
      "mode": "round",
      "rounds": 2,
-     "work": 180,
-     "rest": 60,
+     "work": 150,
+     "rest": 50,
      "moves": [
       "kb_shadow"
      ],
@@ -1693,8 +1693,8 @@
      "title": "Torba",
      "mode": "round",
      "rounds": 7,
-     "work": 180,
-     "rest": 60,
+     "work": 150,
+     "rest": 50,
      "moves": [
       "kb_combo_jcm",
       "kb_combo_jcl"
@@ -1727,8 +1727,8 @@
      "kind": "cooldown",
      "title": "Esneme",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 40,
+     "rounds": 2,
+     "work": 30,
      "rest": 10,
      "moves": [
       "gen_stretch_shoulder",
@@ -1830,8 +1830,8 @@
      "kind": "cooldown",
      "title": "Esneme",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 40,
+     "rounds": 2,
+     "work": 30,
      "rest": 10,
      "moves": [
       "gen_stretch_shoulder",
@@ -1927,8 +1927,8 @@
      "kind": "cooldown",
      "title": "Esneme",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 40,
+     "rounds": 2,
+     "work": 30,
      "rest": 10,
      "moves": [
       "gen_stretch_shoulder",
@@ -2025,8 +2025,8 @@
      "kind": "cooldown",
      "title": "Esneme",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 40,
+     "rounds": 2,
+     "work": 30,
      "rest": 10,
      "moves": [
       "gen_stretch_shoulder",
@@ -2091,7 +2091,7 @@
      "kind": "bag",
      "title": "Torba",
      "mode": "round",
-     "rounds": 6,
+     "rounds": 4,
      "work": 180,
      "rest": 60,
      "moves": [
@@ -2104,13 +2104,13 @@
       "kb_knee",
       "kb_footwork"
      ],
-     "cue": "Torba: 6 raunt. Komut gelince o tekniği at, aralarda ayak oyunu."
+     "cue": "Hafif gün: 4 raunt, tempo yüzde yetmiş. Tekniğe odaklan, zorlanma."
     },
     {
      "kind": "conditioning",
      "title": "Kondisyon",
      "mode": "circuit",
-     "rounds": 2,
+     "rounds": 1,
      "work": 40,
      "rest": 20,
      "moves": [
@@ -2124,8 +2124,8 @@
      "kind": "cooldown",
      "title": "Esneme",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 40,
+     "rounds": 2,
+     "work": 30,
      "rest": 10,
      "moves": [
       "gen_stretch_shoulder",
@@ -2223,8 +2223,8 @@
      "kind": "cooldown",
      "title": "Esneme",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 40,
+     "rounds": 2,
+     "work": 30,
      "rest": 10,
      "moves": [
       "gen_stretch_shoulder",
@@ -2314,8 +2314,8 @@
      "kind": "cooldown",
      "title": "Esneme",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 40,
+     "rounds": 2,
+     "work": 30,
      "rest": 10,
      "moves": [
       "gen_stretch_shoulder",

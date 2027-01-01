@@ -10,8 +10,8 @@ temel seviyeye getiren, tamamen çevrimdışı çalışan bir Android uygulamas�
   6 raunt torba → kondisyon devresi → esneme*. Günler sırayla açılır (Gün 1 → Gün 30; araya dinlenme günleri girer); bir günü kaçırmak
   sorun değil, kaldığın yerden devam edersin. Seçilen hafta günleri yalnızca hatırlatıcı içindir.
 - **4 evre (her spor için, 6'şar gün):** temeller → yeni teknikler → raunt temposu/kombinasyonlar →
-  dövüş temposu ve final. Raunt süresi 2 → 3 dakikaya, ana raunt sayısı 4 → 8'e çıkar; her evrenin son
-  günü bir değerlendirme günüdür. Güreşte torba yerine dalış/sprawl drilleri, tekvandoda tekme raundları
+  dövüş temposu ve final. Raunt süresi kademeli artar (2 → 2,5 → 3 dakika), ana raunt sayısı 4 → 8'e çıkar;
+  her evrenin son günü değerlendirme, 4. günü hafif gündür. 1. gün kısa bir tanışma antrenmanıdır (~28 dk). Güreşte torba yerine dalış/sprawl drilleri, tekvandoda tekme raundları
   ve Taegeuk 1 formu vardır.
 - **Gerçekçi hareket videoları:** 63 hareketin her biri, gerçek insan oranlarına ve kas yapısına sahip
   3B bir sporcuyla (stüdyo ışığında render edilmiş, döngüsel kısa video) gösterilir. Kıyafetler spora
