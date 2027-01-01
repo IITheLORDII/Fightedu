@@ -1038,8 +1038,8 @@
 "213a5edc4459": {
 "text": "Köprü: önce boynunu ısıt. Minder üzerinde çalış; boynunda ağrı olursa hemen dur.",
 "say": "Köprü: önce boynunu ısıt. Minder üzerinde çalış; boynunda ağrı olursa hemen dur.",
-"ms": 6064,
-"measured": false
+"ms": 4736,
+"measured": true
 },
 "2161d74b504f": {
 "text": "Sol–Sağ Direk–Sol Kroşe: garda dön.",
@@ -1704,8 +1704,8 @@
 "34de109b3bef": {
 "text": "Partnersiz yalnızca giriş kalıbını çalış; bitirişi antrenör gözetiminde partnerle öğren. Gücü bacaklarından al.",
 "say": "Partnersiz yalnızca giriş kalıbını çalış; bitirişi antrenör gözetiminde partnerle öğren. Gücü bacaklarından al.",
-"ms": 8278,
-"measured": false
+"ms": 5806,
+"measured": true
 },
 "34e5e28b99b6": {
 "text": "Sıradaki raunt: Gölge Güreş.",
@@ -2022,8 +2022,8 @@
 "3e907f10ca6a": {
 "text": "Partnersiz yalnızca giriş kalıbını çalış; bitirişi antrenör gözetiminde partnerle öğren.",
 "say": "Partnersiz yalnızca giriş kalıbını çalış; bitirişi antrenör gözetiminde partnerle öğren.",
-"ms": 6635,
-"measured": false
+"ms": 4886,
+"measured": true
 },
 "3e9ea97c2a02": {
 "text": "Ellerinle rakibin başını/omuzlarını aşağı it.",
@@ -4560,8 +4560,8 @@
 "979d25944f7f": {
 "text": "Çift Bacak Dalışı: partnersiz yalnızca giriş kalıbını çalış; bitirişi antrenör gözetiminde partnerle öğren. Gücü bacaklarından al.",
 "say": "Çift Bacak Dalışı: partnersiz yalnızca giriş kalıbını çalış; bitirişi antrenör gözetiminde partnerle öğren. Gücü bacaklarından al.",
-"ms": 9635,
-"measured": false
+"ms": 6458,
+"measured": true
 },
 "9805d77c2f91": {
 "text": "Yarın gün yirmi altı: Güç Zinciri. Dinç gel!",
@@ -5238,8 +5238,8 @@
 "ab2575f1100c": {
 "text": "Köprü: ellerini omuz hizasında yere koy, destek al.",
 "say": "Köprü: ellerini omuz hizasında yere koy, destek al.",
-"ms": 3992,
-"measured": false
+"ms": 2946,
+"measured": true
 },
 "ab6898269bed": {
 "text": "Geri tekme!",
@@ -5424,8 +5424,8 @@
 "b123a64b0279": {
 "text": "Sık yapılan hata: ağırlığı başın üzerine vermek. Buna dikkat et.",
 "say": "Sık yapılan hata: ağırlığı başın üzerine vermek. Buna dikkat et.",
-"ms": 4921,
-"measured": false
+"ms": 3777,
+"measured": true
 },
 "b17c604d4c89": {
 "text": "Kalçanı geriye iterek sandalyeye oturur gibi çömel.",
@@ -5502,8 +5502,8 @@
 "b2e2ac998118": {
 "text": "Dalış Savunması: yumuşak zeminde veya minderde çalış. Dalış savunması ne kadar hızlıysa o kadar etkilidir; tepki süresi çalış.",
 "say": "Dalış Savunması: yumuşak zeminde veya minderde çalış. Dalış savunması ne kadar hızlıysa o kadar etkilidir; tepki süresi çalış.",
-"ms": 9350,
-"measured": false
+"ms": 6853,
+"measured": true
 },
 "b31549f9bef9": {
 "text": "Bugünün konusu: Taegeuk 1 – tam form.",
@@ -6156,8 +6156,8 @@
 "c6e3ec2539f5": {
 "text": "Yumuşak zeminde veya minderde çalış. Dalış savunması ne kadar hızlıysa o kadar etkilidir; tepki süresi çalış.",
 "say": "Yumuşak zeminde veya minderde çalış. Dalış savunması ne kadar hızlıysa o kadar etkilidir; tepki süresi çalış.",
-"ms": 8135,
-"measured": false
+"ms": 5343,
+"measured": true
 },
 "c742067df72a": {
 "text": "Kondisyon devresi: temiz form, düzenli nefes.",
@@ -6720,8 +6720,8 @@
 "dc0edd21268a": {
 "text": "Tek Bacak Dalışı: partnersiz yalnızca giriş kalıbını çalış; bitirişi antrenör gözetiminde partnerle öğren.",
 "say": "Tek Bacak Dalışı: partnersiz yalnızca giriş kalıbını çalış; bitirişi antrenör gözetiminde partnerle öğren.",
-"ms": 7921,
-"measured": false
+"ms": 5015,
+"measured": true
 },
 "dc3476819076": {
 "text": "Sık yapılan hata: esneklik yokken zorlamak. Buna dikkat et.",
@@ -6858,8 +6858,8 @@
 "e09c79b893f6": {
 "text": "Köprü: kalçayı yukarı it; ağırlık ayaklar, omuzlar ve ellerde kalsın.",
 "say": "Köprü: kalçayı yukarı it; ağırlık ayaklar, omuzlar ve ellerde kalsın.",
-"ms": 5278,
-"measured": false
+"ms": 3766,
+"measured": true
 },
 "e0a935a0a210": {
 "text": "Sık yapılan hata: kolu fazla uzatmak. Buna dikkat et.",
