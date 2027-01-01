@@ -29,10 +29,15 @@ class AppContainer(context: Context) {
         }
     }
 
-    /** Cümlelerin Türkçe ses kayıtları uygulamada var mı (yoksa aynı metinleri cihazın konuşma motoru okur). */
-    val voiceRecorded: Boolean by lazy {
-        val id = voice?.manifest?.clips?.keys?.firstOrNull() ?: return@lazy false
-        runCatching { appContext.assets.open(VoiceScript.clipAsset(id)).close() }.isSuccess
+    /**
+     * Ses kaydı olan cümlelerin kimlikleri. Kaydı olmayan cümleleri (ör. metni yeni değişmiş olanlar) cihazın
+     * konuşma motoru okur; hiç kayıt yoksa hepsini.
+     */
+    val recordedClips: Set<String> by lazy {
+        val dir = VoiceScript.clipAsset("x").substringBeforeLast('/')
+        runCatching { appContext.assets.list(dir).orEmpty() }.getOrDefault(emptyArray())
+            .filter { it.endsWith(".ogg") }
+            .mapTo(HashSet()) { it.removeSuffix(".ogg") }
     }
 
     private val database: AppDatabase by lazy { AppDatabase.create(appContext) }

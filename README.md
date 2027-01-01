@@ -1,13 +1,13 @@
 # FightEdu 🥊🦵🤼🥋
 
-**Boks, Kick Boks, Güreş ve Tekvando** için yeni başlayanları **24 günlük, koç yönetimli** antrenmanlarla
+**Boks, Kick Boks, Güreş ve Tekvando** (ve genel kondisyon) için yeni başlayanları **30 günlük, koç yönetimli** bir meydan okumayla (24 antrenman + 6 dinlenme günü)
 temel seviyeye getiren, tamamen çevrimdışı çalışan bir Android uygulaması.
 
 ## Özellikler
 
 - **Koç yönetimli günlük antrenman:** Program bir tablo değil; kullanıcı "**Gün 3 antrenmanını başlat**"
   der, koç günü kurar ve raunt raunt ilerletir. Örnek gün: *2 raunt ip → 3 dk teknik → 2 raunt gölge boksu →
-  6 raunt torba → kondisyon devresi → esneme*. Günler sırayla açılır (Gün 1 → Gün 24); bir günü kaçırmak
+  6 raunt torba → kondisyon devresi → esneme*. Günler sırayla açılır (Gün 1 → Gün 30; araya dinlenme günleri girer); bir günü kaçırmak
   sorun değil, kaldığın yerden devam edersin. Seçilen hafta günleri yalnızca hatırlatıcı içindir.
 - **4 evre (her spor için, 6'şar gün):** temeller → yeni teknikler → raunt temposu/kombinasyonlar →
   dövüş temposu ve final. Raunt süresi 2 → 3 dakikaya, ana raunt sayısı 4 → 8'e çıkar; her evrenin son
@@ -93,7 +93,7 @@ debug APK'yı **fightedu-debug-apk** artifact'ı olarak yükler.
   teknik hareketleri, komutlar, ana raunt hareketleri) düzenleyip `python3 tools/content/make_training.py`
   çalıştır; `app/src/main/assets/content/training_<spor>.json` yeniden üretilir. Blok biçimleri:
   `round` (raunt; `calls` koç komutları), `circuit` (istasyonlu devre), `reps` (tekrarlı set).
-- `./gradlew :core:test` içerik tutarlılığını (24 gün, evre kapsamı, geçersiz hareket, eksik video/kapak resmi,
+- `./gradlew :core:test` içerik tutarlılığını (24 antrenman günü, evre kapsamı, geçersiz hareket, eksik video/kapak resmi,
   her hareketin kullanılması, günlük süre 20–60 dk) otomatik doğrular.
 
 ## Hareket videoları

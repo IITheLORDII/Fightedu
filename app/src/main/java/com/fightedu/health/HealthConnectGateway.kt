@@ -73,11 +73,17 @@ class HealthConnectGateway(context: Context) : HealthRecordWriter {
     override suspend fun write(workouts: List<HealthWorkout>): Set<String> {
         if (workouts.isEmpty()) return emptySet()
         val client = clientOrNull() ?: return emptySet()
-        val records = workouts.map { it.toRecord() }
-        return runCatching {
-            client.insertRecords(records)
-            workouts.map { it.clientId }.toSet()
-        }.onFailure { Log.w(TAG, "antrenmanlar yazılamadı", it) }.getOrDefault(emptySet())
+        // önce toplu yazılır; toplu yazma hepsi-ya-hiçtir, bu yüzden başarısız olursa kayıtlar tek tek denenir.
+        // Böylece bozuk tek bir kayıt bekleyen diğer antrenmanları süresiz tıkamaz.
+        val batch = runCatching { client.insertRecords(workouts.map { it.toRecord() }) }
+        if (batch.isSuccess) return workouts.mapTo(HashSet()) { it.clientId }
+        Log.w(TAG, "toplu yazma başarısız, antrenmanlar tek tek deneniyor", batch.exceptionOrNull())
+        return workouts.mapNotNullTo(HashSet()) { w ->
+            runCatching { client.insertRecords(listOf(w.toRecord())) }
+                .onFailure { Log.w(TAG, "antrenman yazılamadı: ${w.clientId}", it) }
+                .map { w.clientId }
+                .getOrNull()
+        }
     }
 
     /** Kullanıcı aktarımı kapatınca FightEdu'nun Health Connect izni geri alınır. */

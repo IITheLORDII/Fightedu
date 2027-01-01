@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 import com.fightedu.appContainer
+import com.fightedu.core.domain.ChallengeCalendar
 import com.fightedu.core.domain.ChallengeDay
 import com.fightedu.core.domain.ChallengeProgress
 import com.fightedu.core.domain.PlanConfig
@@ -28,8 +29,8 @@ class ReminderWorker(context: Context, params: WorkerParameters) : CoroutineWork
         val next = progress.current ?: return Result.success()
         val sport = container.content.sport(plan.sportId)?.name.orEmpty()
         val text = when (next) {
-            is ChallengeDay.Workout -> "$sport · Gün ${next.number}/30: ${next.training.title}. Antrenmanın seni bekliyor!"
-            is ChallengeDay.Rest -> "$sport · Gün ${next.number}/30 dinlenme günü. 8 dakikalık esneme ister misin?"
+            is ChallengeDay.Workout -> "$sport · Gün ${next.number}/${ChallengeCalendar.LENGTH}: ${next.training.title}. Antrenmanın seni bekliyor!"
+            is ChallengeDay.Rest -> "$sport · Gün ${next.number}/${ChallengeCalendar.LENGTH} dinlenme günü. 8 dakikalık esneme ister misin?"
         }
         val streak = progress.currentStreak
         ReminderNotifications.show(applicationContext, if (streak > 1) "$text 🔥 $streak günlük serini bozma." else text)

@@ -1,6 +1,7 @@
 package com.fightedu.ui
 
 import android.app.Application
+import android.util.Log
 import android.content.Intent
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -43,6 +44,8 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withTimeoutOrNull
 import java.time.LocalDate
 
@@ -93,21 +96,21 @@ data class UiState(
     val coach: CoachSettings = CoachSettings(),
     val health: HealthUi = HealthUi(),
     val voice: VoiceScript? = null,
-    val voiceRecorded: Boolean = false,
+    val recordedClips: Set<String> = emptySet(),
     val error: String? = null,
 ) {
     /** Antrenman gününün ([day] = programın gün numarası) ses planı. */
     fun workoutVoice(day: Int): CoachVoice? {
         val v = voice ?: return null
         val cues = sportId?.let { v.workout(it, day) } ?: return null
-        return CoachVoice(v.manifest, cues, voiceRecorded)
+        return CoachVoice(v.manifest, cues, recordedClips)
     }
 
     /** Meydan okumanın [challengeDay]. günündeki (dinlenme) esneme seansının ses planı. */
     fun restVoice(challengeDay: Int): CoachVoice? {
         val v = voice ?: return null
         val cues = sportId?.let { v.restDay(it, challengeDay) } ?: return null
-        return CoachVoice(v.manifest, cues, voiceRecorded)
+        return CoachVoice(v.manifest, cues, recordedClips)
     }
 
     val sport: Sport? get() = sportId?.let { content?.sport(it) }
@@ -130,6 +133,11 @@ data class UiState(
 /** Dal seçildikten sonra ekran durumunun güncellenmesi için beklenecek en uzun süre. */
 private const val SELECT_SPORT_TIMEOUT_MS = 5_000L
 
+/** Biten antrenman kaydedilirken kullanıcı/dal durumunun yüklenmesi için beklenecek en uzun süre. */
+private const val STATE_READY_TIMEOUT_MS = 15_000L
+
+private const val TAG = "MainViewModel"
+
 class MainViewModel(app: Application) : AndroidViewModel(app) {
     private val container = app.appContainer
     private val repo = container.repository
@@ -141,7 +149,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private val contentFlow = flow {
         // ses planları da arka planda yüklensin (oynatıcı açılırken beklemesin)
         container.voice
-        container.voiceRecorded
+        container.recordedClips
         emit(container.content to container.planner)
     }.flowOn(Dispatchers.IO)
 
@@ -173,7 +181,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             activityDays = data.activityDays,
             sportProgress = data.sportProgress,
             voice = container.voice,
-            voiceRecorded = container.voiceRecorded,
+            recordedClips = container.recordedClips,
             reminder = ReminderSettings(plan?.reminderEnabled ?: false,
                 plan?.reminderHour ?: TrainingRepository.DEFAULT_REMINDER_HOUR),
             coach = CoachSettings(plan?.voiceCoach ?: true, plan?.vibration ?: true),
@@ -263,24 +271,37 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
      * Oynatıcıyla bitirilen antrenman günü: gün tamamlanır ve gerçek süresi antrenman günlüğüne yazılır
      * (sağlık aktarımı açıksa oradan Health Connect'e gider).
      */
-    fun completeWorkout(day: Int, result: WorkoutResult) {
-        val s = state.value
-        val title = "Gün ${ChallengeCalendar.challengeDayOf(day)}/${ChallengeCalendar.LENGTH}" +
-            (s.day(day)?.title?.let { " · $it" } ?: "")
-        complete(ProgressTracker.keyOf(day), title, restDay = false, result)
-    }
+    fun completeWorkout(day: Int, result: WorkoutResult) =
+        complete(ProgressTracker.keyOf(day), restDay = false, result) { s ->
+            "Gün ${ChallengeCalendar.challengeDayOf(day)}/${ChallengeCalendar.LENGTH}" +
+                (s.day(day)?.title?.let { " · $it" } ?: "")
+        }
 
     /** Dinlenme gününün esneme seansı oynatıcıyla bitirildi. */
     fun completeRestSession(number: Int, result: WorkoutResult) =
-        complete(ChallengeProgress.restKey(number), "Gün $number/${ChallengeCalendar.LENGTH} · Dinlenme esnemesi", restDay = true, result)
+        complete(ChallengeProgress.restKey(number), restDay = true, result) {
+            "Gün $number/${ChallengeCalendar.LENGTH} · Dinlenme esnemesi"
+        }
 
-    private fun complete(key: String, label: String, restDay: Boolean, result: WorkoutResult) {
-        val id = userId ?: return
-        val s = state.value
-        val sport = s.sportId ?: return
+    /**
+     * Biten antrenmanı kaydeder. Oynatıcı sonucu yalnızca bir kez verir, bu yüzden sonuç burada kaybolmamalı:
+     * uygulama yeniden açılıp oynatıcı geri yüklendiğinde kullanıcı/dal durumu henüz gelmemiş olabilir (beklenir),
+     * ve kayıt ekran kapansa bile yarıda kesilmez.
+     */
+    private fun complete(key: String, restDay: Boolean, result: WorkoutResult, label: (UiState) -> String) {
         viewModelScope.launch {
-            repo.markCompleted(id, sport, key)
-            healthSync.record(id, sport, key, HealthMapping.title(s.sport?.name.orEmpty(), label), restDay, result)
+            val s = withTimeoutOrNull(STATE_READY_TIMEOUT_MS) {
+                state.first { !it.isLoading && it.user != null && it.sportId != null }
+            } ?: run {
+                Log.w(TAG, "antrenman kaydedilemedi: kullanıcı ya da dal yüklenmedi ($key)")
+                return@launch
+            }
+            val id = s.user!!.id
+            val sport = s.sportId!!
+            withContext(NonCancellable) {
+                repo.markCompleted(id, sport, key)
+                healthSync.record(id, sport, key, HealthMapping.title(s.sport?.name.orEmpty(), label(s)), restDay, result)
+            }
         }
     }
 

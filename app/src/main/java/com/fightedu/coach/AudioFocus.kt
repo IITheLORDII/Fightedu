@@ -7,6 +7,8 @@ import android.media.AudioManager
 
 /**
  * Koç konuşurken kullanıcının müziğini kısar (kapatmaz); konuşma bitince geri bırakır.
+ * Ses kayıtları ve konuşma motoru aynı odağı paylaşır: odak, konuşan HERHANGİ biri varken tutulur ve ancak
+ * hepsi bitince bırakılır (biri bitince diğeri hâlâ konuşurken müzik yeniden yükselmez).
  * TTS bitiş geri çağrıları ayrı bir iş parçacığından geldiği için işlemler eşzamanlanır.
  */
 class AudioFocus(context: Context) {
@@ -16,16 +18,21 @@ class AudioFocus(context: Context) {
         .setOnAudioFocusChangeListener { }
         .build()
     private var held = false
+    private val owners = HashSet<Any>()
 
+    /** [owner] konuşmaya başladı. */
     @Synchronized
-    fun acquire() {
+    fun acquire(owner: Any) {
+        owners += owner
         if (held) return
         held = am?.requestAudioFocus(request) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED
     }
 
+    /** [owner] sustu; başka konuşan yoksa odak bırakılır. */
     @Synchronized
-    fun release() {
-        if (!held) return
+    fun release(owner: Any) {
+        owners -= owner
+        if (!held || owners.isNotEmpty()) return
         am?.abandonAudioFocusRequest(request)
         held = false
     }
