@@ -64,6 +64,12 @@ android {
         unitTests {
             // Robolectric testleri (veritabanı geçişi, arayüz) uygulama kaynaklarına ve asset'lere erişir
             isIncludeAndroidResources = true
+            all {
+                // Robolectric, Android çalışma ortamını (~150 MB) test sırasında kendisi indirir; Maven Central bu
+                // büyük dosyada sık sık 429 döndürdüğü için Google'ın resmi Maven Central aynası kullanılır
+                it.systemProperty("robolectric.dependency.repo.url", "https://maven-central.storage-download.googleapis.com/maven2")
+                it.systemProperty("robolectric.dependency.repo.id", "maven-central-google-mirror")
+            }
         }
     }
 
