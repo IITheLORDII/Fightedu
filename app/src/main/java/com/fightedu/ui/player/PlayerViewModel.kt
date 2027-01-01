@@ -178,14 +178,16 @@ class PlayerViewModel(app: Application, private val saved: SavedStateHandle) : A
         private const val TICK_MS = 1000L
         private const val MAX_LAG_MS = 3000L
         private const val CALLOUT_VISIBLE = 4
-        private const val KEY_DAY = "day"
-        private const val KEY_INDEX = "index"
-        private const val KEY_REMAINING = "remaining"
-        private const val KEY_ELAPSED_STEP = "elapsedStep"
-        private const val KEY_TOTAL = "total"
-        private const val KEY_FINISHED = "finished"
-        private const val KEY_STARTED_AT = "startedAt"
-        private const val KEY_FINISHED_AT = "finishedAt"
-        private const val KEY_REPORTED = "reported"
+        // Önekli: SavedStateHandle, navigasyon argümanlarını da ("day", "n") içerir. Önek olmadan "day" argümanı
+        // kayıtlı oturum sanılıyor ve her yeni antrenman "geri yüklenmiş", duraklatılmış olarak açılıyordu.
+        private const val KEY_DAY = "player.day"
+        private const val KEY_INDEX = "player.index"
+        private const val KEY_REMAINING = "player.remaining"
+        private const val KEY_ELAPSED_STEP = "player.elapsedStep"
+        private const val KEY_TOTAL = "player.total"
+        private const val KEY_FINISHED = "player.finished"
+        private const val KEY_STARTED_AT = "player.startedAt"
+        private const val KEY_FINISHED_AT = "player.finishedAt"
+        private const val KEY_REPORTED = "player.reported"
     }
 }

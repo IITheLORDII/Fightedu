@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -122,25 +123,36 @@ fun WelcomeScreen(
                 modifier = Modifier.fillMaxWidth(),
             )
             Spacer(Modifier.height(24.dp))
+            // önce dene, sonra kaydol: ilk antrenmana hesap açmadan ulaşılır; misafir ilerlemesi sonradan
+            // açılan hesaba aktarılır
             Button(
-                onClick = onRegister,
+                onClick = onGuest,
                 modifier = Modifier.fillMaxWidth().height(56.dp),
                 shape = RoundedCornerShape(16.dp),
             ) {
-                Text("Hesap oluştur", fontSize = 17.sp, fontWeight = FontWeight.Bold)
+                Text("Hemen başla", fontSize = 17.sp, fontWeight = FontWeight.Bold)
             }
+            Text(
+                "Hesap gerekmez; ilerlemen istersen sonra hesabına aktarılır.",
+                style = MaterialTheme.typography.bodySmall,
+                color = Color(0xFFB8BCC6),
+                modifier = Modifier.padding(top = 6.dp),
+            )
             Spacer(Modifier.height(12.dp))
             OutlinedButton(
-                onClick = onLogin,
+                onClick = onRegister,
                 modifier = Modifier.fillMaxWidth().height(56.dp),
                 shape = RoundedCornerShape(16.dp),
                 border = BorderStroke(1.5.dp, Color.White.copy(alpha = 0.7f)),
                 colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.White),
             ) {
-                Text("Giriş yap", fontSize = 17.sp, fontWeight = FontWeight.Bold)
+                Text("Hesap oluştur", fontSize = 17.sp, fontWeight = FontWeight.Bold)
             }
-            TextButton(onClick = onGuest, modifier = Modifier.padding(top = 4.dp)) {
-                Text("Misafir olarak devam et", color = Color(0xFFB8BCC6))
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
+                Text("Zaten hesabın var mı?", color = Color(0xFFB8BCC6), style = MaterialTheme.typography.bodyMedium)
+                TextButton(onClick = onLogin, modifier = Modifier.heightIn(min = 48.dp)) {
+                    Text("Giriş yap", color = Color.White, fontWeight = FontWeight.Bold)
+                }
             }
         }
     }

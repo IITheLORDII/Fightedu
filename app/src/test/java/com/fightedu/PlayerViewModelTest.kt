@@ -54,6 +54,15 @@ class PlayerViewModelTest {
     }
 
     @Test
+    fun `yeni antrenman navigasyonun gün argümanına rağmen çalışarak başlar`() {
+        // oynatıcı rotası "player/{day}": SavedStateHandle içinde "day" argümanı hazır gelir
+        val vm = PlayerViewModel(app, SavedStateHandle(mapOf("day" to 1)))
+        vm.setup(1, steps, quiet, null)
+        assertFalse("yeni antrenman duraklatılmış açılmamalı", vm.ui.value.paused)
+        assertFalse(vm.ui.value.finished)
+    }
+
+    @Test
     fun `arka plana geçince antrenman duraklar`() {
         val vm = PlayerViewModel(app, SavedStateHandle())
         vm.setup(1, steps, quiet, null)

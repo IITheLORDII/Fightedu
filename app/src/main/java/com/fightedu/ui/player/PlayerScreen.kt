@@ -6,6 +6,9 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -28,6 +31,10 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -48,10 +55,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -98,6 +110,9 @@ fun PlayerScreen(
     health: HealthUi = HealthUi(),
     onHealthGranted: () -> Unit = {},
     onHealthDenied: () -> Unit = {},
+    /** Misafir kullanıcı: bitişte ilerlemesini korumak için hesap oluşturması önerilir. */
+    guest: Boolean = false,
+    onCreateAccount: () -> Unit = {},
     vm: PlayerViewModel = viewModel(),
 ) {
     val steps = remember(day) { planner.steps(day) }
@@ -122,9 +137,12 @@ fun PlayerScreen(
 
     val step = steps.getOrNull(ui.index)
     val isRest = step is Step.Rest && !ui.finished
-    val bg = if (isRest) Color(0xFF14171C) else MaterialTheme.colorScheme.background
-    val fg = if (isRest) Color(0xFFF2F3F5) else MaterialTheme.colorScheme.onBackground
+    val timed = step != null && !ui.finished && SessionRunner.durationOf(step) > 0
+    // oynatıcı her zaman koyu: 2–3 metreden okunur, çalışma/dinlenme geçişinde beyaz-siyah flaş olmaz
+    val bg = if (isRest) PlayerRestBg else PlayerBg
+    val fg = PlayerFg
 
+    PlayerTheme(MaterialTheme.colorScheme.primary) {
     Surface(color = bg, contentColor = fg, modifier = Modifier.fillMaxSize()) {
         Column(
             Modifier
@@ -133,10 +151,17 @@ fun PlayerScreen(
                 .navigationBarsPadding(),
         ) {
             TopBar(label, day, steps, ui, fg) { if (ui.finished) onDone() else showExit = true }
-            Box(Modifier.weight(1f).fillMaxWidth()) {
+            Box(
+                Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    // eldivenle de kullanılabilsin: içerik alanına iki kez dokunmak duraklatır / devam ettirir
+                    .pointerInput(timed) { if (timed) detectTapGestures(onDoubleTap = { vm.togglePause() }) },
+            ) {
                 when {
                     ui.finished -> FinishedContent(label, day, steps, ui.totalElapsed, onDone) {
                         HealthFinishCard(health, recorded = HealthMapping.shouldRecord(ui.totalElapsed), onConnect = connectHealth)
+                        if (guest) GuestSaveCard(onCreateAccount)
                     }
                     step is Step.Work -> WorkContent(step, ui, vm::next)
                     step is Step.Rest -> RestContent(step, ui, fg, onAdd = { vm.addRest(15) })
@@ -144,6 +169,7 @@ fun PlayerScreen(
             }
             if (!ui.finished && step != null) Controls(step, ui.paused, fg, vm::prev, vm::togglePause, vm::next)
         }
+    }
     }
 
     if (showExit) {
@@ -207,7 +233,11 @@ private fun WorkContent(step: Step.Work, ui: PlayerUi, onDoneReps: () -> Unit) {
             Text(roundLabel(step), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Black, color = color)
         }
         Box(Modifier.fillMaxWidth()) {
-            MoveAnimation(shown, modifier = Modifier.fillMaxWidth().aspectRatio(1.25f), paused = ui.paused)
+            MoveAnimation(
+                shown,
+                modifier = Modifier.align(Alignment.Center).fillMaxWidth(0.82f).aspectRatio(1.25f),
+                paused = ui.paused,
+            )
             // koç komutu bandı
             androidx.compose.animation.AnimatedVisibility( // ColumnScope sürümü değil; Box içinde hizalanır
                 visible = ui.callout != null,
@@ -224,13 +254,20 @@ private fun WorkContent(step: Step.Work, ui: PlayerUi, onDoneReps: () -> Unit) {
                 }
             }
         }
-        Text(shown.name, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+        Text(
+            shown.name,
+            style = MaterialTheme.typography.headlineSmall,
+            fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.Center,
+            // ekran okuyucu yeni hareketi kendiliğinden duyurur
+            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+        )
         if (step.seconds != null) {
-            RingTimer(ui.remaining, step.seconds ?: 1, color, pausedNote(ui), 190.dp)
+            RingTimer(ui.remaining, step.seconds ?: 1, color, pausedNote(ui), 240.dp)
         } else {
-            Text("${step.reps} TEKRAR", fontSize = 48.sp, fontWeight = FontWeight.Black, color = color)
-            Button(onClick = onDoneReps, modifier = Modifier.fillMaxWidth().height(56.dp)) {
-                Text("Bitti ✓", style = MaterialTheme.typography.titleMedium)
+            Text("${step.reps} TEKRAR", fontSize = 56.sp, fontWeight = FontWeight.Black, color = color)
+            Button(onClick = onDoneReps, modifier = Modifier.fillMaxWidth().height(72.dp), shape = RoundedCornerShape(18.dp)) {
+                Text("Bitti ✓", fontSize = 22.sp, fontWeight = FontWeight.Bold)
             }
         }
         if (step.round == 1 && step.station == 1 && block.cue.isNotBlank()) {
@@ -250,11 +287,18 @@ private fun RestContent(step: Step.Rest, ui: PlayerUi, fg: Color, onAdd: () -> U
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         Spacer(Modifier.height(8.dp))
-        Text(if (step.betweenBlocks) "BLOK BİTTİ · DİNLEN" else "DİNLEN", fontSize = 26.sp, fontWeight = FontWeight.Black)
-        RingTimer(ui.remaining, step.seconds, Color(0xFF7FD1AE), pausedNote(ui), 220.dp, fg)
+        Text(
+            if (step.betweenBlocks) "BLOK BİTTİ · DİNLEN" else "DİNLEN",
+            fontSize = 30.sp,
+            fontWeight = FontWeight.Black,
+            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+        )
+        RingTimer(ui.remaining, step.seconds, Color(0xFF7FD1AE), pausedNote(ui), 260.dp, fg)
         Text("Burnundan nefes al, ağzından ver. Omuzlarını gevşet.", style = MaterialTheme.typography.bodyMedium,
             color = fg.copy(alpha = 0.8f), textAlign = TextAlign.Center)
-        OutlinedButton(onClick = onAdd) { Text("+15 sn dinlenme", color = fg) }
+        OutlinedButton(onClick = onAdd, modifier = Modifier.heightIn(min = 56.dp)) {
+            Text("+15 sn dinlenme", color = fg, fontSize = 17.sp)
+        }
         Surface(color = Color.White.copy(alpha = 0.08f), contentColor = fg, shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth()) {
             Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
                 MoveAnimation(n.move, playing = false, corner = 10.dp, modifier = Modifier.width(110.dp).aspectRatio(1.25f))
@@ -316,14 +360,20 @@ private fun Stat(value: String, label: String) {
 private fun pausedNote(ui: PlayerUi): String? = when {
     !ui.paused -> null
     ui.autoPaused -> "DURAKLATILDI · DEVAM İÇİN ▶"
-    else -> "DURAKLATILDI"
+    else -> "DURAKLATILDI · İKİ KEZ DOKUN"
 }
 
 @Composable
 private fun RingTimer(remaining: Int, total: Int, color: Color, note: String?, size: Dp, fg: Color = MaterialTheme.colorScheme.onBackground) {
-    Box(Modifier.size(size), contentAlignment = Alignment.Center) {
+    Box(
+        Modifier
+            .size(size)
+            // her saniye değişen rakamlar yerine anlamlı bir açıklama okunur
+            .clearAndSetSemantics { contentDescription = spokenRemaining(remaining) + (note?.let { ", duraklatıldı" } ?: "") },
+        contentAlignment = Alignment.Center,
+    ) {
         Canvas(Modifier.fillMaxSize()) {
-            val stroke = 14.dp.toPx()
+            val stroke = 16.dp.toPx()
             val inset = stroke / 2
             val arcSize = androidx.compose.ui.geometry.Size(this.size.width - stroke, this.size.height - stroke)
             val tl = androidx.compose.ui.geometry.Offset(inset, inset)
@@ -332,44 +382,124 @@ private fun RingTimer(remaining: Int, total: Int, color: Color, note: String?, s
             drawArc(color, -90f, 360f * frac.coerceIn(0f, 1f), false, tl, arcSize, style = Stroke(stroke, cap = StrokeCap.Round))
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(formatClock(remaining), fontSize = 52.sp, fontWeight = FontWeight.Black, color = fg)
-            if (note != null) Text(note, style = MaterialTheme.typography.labelMedium, color = fg.copy(alpha = 0.7f))
+            // uzaktan okunabilsin: halkanın ~%30'u yüksekliğinde rakamlar
+            Text(formatClock(remaining), fontSize = (size.value * 0.3f).sp, fontWeight = FontWeight.Black, color = fg)
+            if (note != null) {
+                Text(note, style = MaterialTheme.typography.labelMedium, color = fg.copy(alpha = 0.75f), textAlign = TextAlign.Center)
+            }
         }
+    }
+}
+
+private fun spokenRemaining(seconds: Int): String {
+    val m = seconds / 60
+    val s = seconds % 60
+    return when {
+        m > 0 && s > 0 -> "$m dakika $s saniye kaldı"
+        m > 0 -> "$m dakika kaldı"
+        else -> "$s saniye kaldı"
     }
 }
 
 @Composable
 private fun Controls(step: Step, paused: Boolean, fg: Color, onPrev: () -> Unit, onPause: () -> Unit, onNext: () -> Unit) {
     val timed = SessionRunner.durationOf(step) > 0
-    Row(
-        Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 12.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        TextButton(onClick = onPrev, modifier = Modifier.semantics { contentDescription = "Önceki adım" }) {
-            Text("◀ Önceki", color = fg)
-        }
-        if (timed) {
-            FilledIconButton(
-                onClick = onPause,
-                modifier = Modifier.size(72.dp),
-                colors = IconButtonDefaults.filledIconButtonColors(),
-            ) {
-                if (paused) {
-                    Icon(Icons.Filled.PlayArrow, contentDescription = "Devam et", modifier = Modifier.size(40.dp))
-                } else {
-                    Text("❚❚", fontSize = 26.sp, fontWeight = FontWeight.Black,
-                        modifier = Modifier.semantics { contentDescription = "Duraklat" })
+    val nextLabel = if (step is Step.Rest) "Atla ▶" else "Sonraki ▶"
+    val sideButton = ButtonDefaults.outlinedButtonColors(contentColor = fg)
+    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)) {
+        // eldivenle rahat basılsın: yan düğmeler en az 64 dp, duraklat 84 dp
+        Row(
+            Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            OutlinedButton(
+                onClick = onPrev,
+                colors = sideButton,
+                shape = RoundedCornerShape(18.dp),
+                modifier = Modifier.weight(1f).height(64.dp).semantics { contentDescription = "Önceki adım" },
+            ) { Text("◀ Önceki", fontSize = 17.sp, fontWeight = FontWeight.Bold) }
+            if (timed) {
+                FilledIconButton(
+                    onClick = onPause,
+                    modifier = Modifier.size(84.dp).semantics { contentDescription = if (paused) "Devam et" else "Duraklat" },
+                    colors = IconButtonDefaults.filledIconButtonColors(),
+                ) {
+                    if (paused) {
+                        Icon(Icons.Filled.PlayArrow, contentDescription = null, modifier = Modifier.size(48.dp))
+                    } else {
+                        Text("❚❚", fontSize = 30.sp, fontWeight = FontWeight.Black, modifier = Modifier.clearAndSetSemantics { })
+                    }
                 }
             }
+            OutlinedButton(
+                onClick = onNext,
+                colors = sideButton,
+                shape = RoundedCornerShape(18.dp),
+                modifier = Modifier
+                    .weight(1f)
+                    .height(64.dp)
+                    .semantics { contentDescription = if (step is Step.Rest) "Dinlenmeyi atla" else "Sonraki adım" },
+            ) { Text(nextLabel, fontSize = 17.sp, fontWeight = FontWeight.Bold) }
         }
-        TextButton(
-            onClick = onNext,
-            modifier = Modifier.semantics { contentDescription = if (step is Step.Rest) "Dinlenmeyi atla" else "Sonraki adım" },
-        ) {
-            Text(if (step is Step.Rest) "Atla ▶" else "Sonraki ▶", color = fg)
+        if (timed) {
+            Text(
+                "İpucu: ekrana iki kez dokunarak duraklatıp devam ettirebilirsin.",
+                style = MaterialTheme.typography.labelSmall,
+                color = fg.copy(alpha = 0.6f),
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
+            )
         }
     }
+}
+
+/** Misafir kullanıcıya bitiş ekranında: ilerleme telefonda kalır ama hesapla güvenceye alınır. */
+@Composable
+private fun GuestSaveCard(onCreateAccount: () -> Unit) {
+    Card(
+        Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(containerColor = Color.White.copy(alpha = 0.08f), contentColor = PlayerFg),
+    ) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("İlerlemeni kaybetme", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text(
+                "Misafir olarak çalışıyorsun. Hesap oluşturursan bugünkü antrenman ve serin hesabına aktarılır.",
+                style = MaterialTheme.typography.bodySmall,
+            )
+            OutlinedButton(
+                onClick = onCreateAccount,
+                colors = ButtonDefaults.outlinedButtonColors(contentColor = PlayerFg),
+                modifier = Modifier.fillMaxWidth().height(52.dp),
+            ) { Text("Hesap oluştur", fontWeight = FontWeight.Bold) }
+        }
+    }
+}
+
+private val PlayerBg = Color(0xFF0E1116)
+private val PlayerRestBg = Color(0xFF151A21)
+private val PlayerFg = Color(0xFFF2F3F5)
+
+/** Oynatıcının her zaman koyu teması; ana renk dalın rengidir. */
+@Composable
+private fun PlayerTheme(accent: Color, content: @Composable () -> Unit) {
+    val scheme = darkColorScheme(
+        primary = lerp(accent, Color.White, 0.15f),
+        onPrimary = Color.White,
+        primaryContainer = lerp(accent, Color.Black, 0.45f),
+        onPrimaryContainer = Color.White,
+        secondary = lerp(accent, Color.White, 0.3f),
+        background = PlayerBg,
+        onBackground = PlayerFg,
+        surface = PlayerBg,
+        onSurface = PlayerFg,
+        surfaceVariant = Color(0xFF242832),
+        onSurfaceVariant = Color(0xFFB8BCC6),
+        surfaceContainerHigh = Color(0xFF20242C),
+        outline = Color(0xFF6A707C),
+    )
+    MaterialTheme(colorScheme = scheme, typography = MaterialTheme.typography, content = content)
 }
 
 private fun roundLabel(s: Step.Work): String = when (s.block.mode) {

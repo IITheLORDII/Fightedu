@@ -345,6 +345,8 @@ private fun AppNavigation(state: UiState, vm: MainViewModel) {
                         health = state.health,
                         onHealthGranted = vm::onHealthGranted,
                         onHealthDenied = vm::onHealthDenied,
+                        guest = state.user?.isGuest == true,
+                        onCreateAccount = { nav.navigate(Routes.REGISTER) },
                         onDone = { if (!nav.popBackStack(Routes.CHALLENGE, inclusive = false)) nav.popBackStack() },
                     )
                 }
@@ -386,6 +388,8 @@ private fun AppNavigation(state: UiState, vm: MainViewModel) {
                         health = state.health,
                         onHealthGranted = vm::onHealthGranted,
                         onHealthDenied = vm::onHealthDenied,
+                        guest = state.user?.isGuest == true,
+                        onCreateAccount = { nav.navigate(Routes.REGISTER) },
                         onDone = { if (!nav.popBackStack(Routes.CHALLENGE, inclusive = false)) nav.popBackStack() },
                     )
                 }

@@ -189,7 +189,7 @@ private fun SportCard(sport: Sport, done: Int, current: Boolean, onClick: () -> 
                     modifier = Modifier.padding(top = 4.dp),
                 )
             } else {
-                Text("Başlangıç seviyesi", color = Color(0xFF8A909C), fontSize = 12.sp)
+                Text("Başlangıç seviyesi", color = Color(0xFFB8BCC6), fontSize = 12.sp)
             }
         }
     }
@@ -226,104 +226,125 @@ fun SportConfirmScreen(
     val needsPermission = { Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !ReminderNotifications.canNotify(context) }
 
     BrandBackground {
-        Column(
-            Modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState()),
-        ) {
-            Box(Modifier.fillMaxWidth().height(340.dp)) {
-                HeroImage(sport.id, Modifier.fillMaxSize())
-                Scrim(from = 0.35f, color = Color(0xFF0E1116), strength = 1f)
-                IconButton(onClick = onBack, modifier = Modifier.statusBarsPadding().padding(8.dp)) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Geri", tint = Color.White)
-                }
-                Column(Modifier.align(Alignment.BottomStart).padding(horizontal = 20.dp)) {
-                    Text("30 GÜNLÜK MEYDAN OKUMA", fontFamily = DisplayFont, fontWeight = FontWeight.Bold,
-                        color = color, letterSpacing = 2.sp)
-                    Text("${sport.emoji} ${sport.name}", style = MaterialTheme.typography.displaySmall, color = Color.White)
-                }
-            }
-            Column(Modifier.padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Fact("24", "antrenman", Modifier.weight(1f))
-                    Fact("6", "dinlenme", Modifier.weight(1f))
-                    Fact(if (minutes.isEmpty()) "-" else "${minutes.min()}–${minutes.max()}", "dk / gün", Modifier.weight(1f))
-                }
-                Text(sport.description, style = MaterialTheme.typography.bodyMedium, color = Color(0xFFD5D8DE))
-                program?.phases?.let { phases ->
-                    Text("Yol haritası", style = MaterialTheme.typography.titleLarge, color = Color.White)
-                    phases.forEachIndexed { i, ph ->
-                        Row(verticalAlignment = Alignment.Top) {
-                            Box(
-                                Modifier.size(30.dp).clip(CircleShape).background(color.copy(alpha = 0.18f)),
-                                contentAlignment = Alignment.Center,
-                            ) { Text("${i + 1}", color = color, fontWeight = FontWeight.Bold) }
-                            Spacer(Modifier.width(12.dp))
-                            Column {
-                                val from = ChallengeCalendar.challengeDayOf(ph.from)
-                                val to = if (i == phases.lastIndex) ChallengeCalendar.LENGTH else ChallengeCalendar.challengeDayOf(phases[i + 1].from) - 1
-                                Text("${ph.title} · Gün $from–$to", color = Color.White, fontWeight = FontWeight.SemiBold)
-                                Text(ph.goal, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            }
-                        }
+        Column(Modifier.fillMaxSize()) {
+            Column(
+                Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState()),
+            ) {
+                Box(Modifier.fillMaxWidth().height(340.dp)) {
+                    HeroImage(sport.id, Modifier.fillMaxSize())
+                    Scrim(from = 0.35f, color = Color(0xFF0E1116), strength = 1f)
+                    IconButton(onClick = onBack, modifier = Modifier.statusBarsPadding().padding(8.dp)) {
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Geri", tint = Color.White)
+                    }
+                    Column(Modifier.align(Alignment.BottomStart).padding(horizontal = 20.dp)) {
+                        Text("30 GÜNLÜK MEYDAN OKUMA", fontFamily = DisplayFont, fontWeight = FontWeight.Bold,
+                            color = color, letterSpacing = 2.sp)
+                        Text("${sport.emoji} ${sport.name}", style = MaterialTheme.typography.displaySmall, color = Color.White)
                     }
                 }
-                Surface(color = Color(0xFF181B22), shape = RoundedCornerShape(16.dp)) {
-                    Column(Modifier.padding(16.dp)) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Column(Modifier.weight(1f)) {
-                                Text("Günlük hatırlatıcı", color = Color.White, fontWeight = FontWeight.SemiBold)
-                                Text("O gün çalışmadıysan sıradaki günü hatırlatır.", style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            }
-                            Switch(checked = remind, onCheckedChange = { on ->
-                                remind = on
-                                if (on && needsPermission()) permission.launch(Manifest.permission.POST_NOTIFICATIONS)
-                            })
-                        }
-                        if (remind) {
-                            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 8.dp)) {
-                                REMINDER_HOURS.forEach { h ->
-                                    FilterChip(selected = hour == h, onClick = { hour = h }, label = { Text("%02d:00".format(h)) })
+                Column(Modifier.padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Fact("24", "antrenman", Modifier.weight(1f))
+                        Fact("6", "dinlenme", Modifier.weight(1f))
+                        Fact(if (minutes.isEmpty()) "-" else "${minutes.min()}–${minutes.max()}", "dk / gün", Modifier.weight(1f))
+                    }
+                    Text(sport.description, style = MaterialTheme.typography.bodyMedium, color = Color(0xFFD5D8DE))
+                    program?.phases?.let { phases ->
+                        Text("Yol haritası", style = MaterialTheme.typography.titleLarge, color = Color.White)
+                        phases.forEachIndexed { i, ph ->
+                            Row(verticalAlignment = Alignment.Top) {
+                                Box(
+                                    Modifier.size(30.dp).clip(CircleShape).background(color.copy(alpha = 0.18f)),
+                                    contentAlignment = Alignment.Center,
+                                ) { Text("${i + 1}", color = color, fontWeight = FontWeight.Bold) }
+                                Spacer(Modifier.width(12.dp))
+                                Column {
+                                    val from = ChallengeCalendar.challengeDayOf(ph.from)
+                                    val to = if (i == phases.lastIndex) ChallengeCalendar.LENGTH else ChallengeCalendar.challengeDayOf(phases[i + 1].from) - 1
+                                    Text("${ph.title} · Gün $from–$to", color = Color.White, fontWeight = FontWeight.SemiBold)
+                                    Text(ph.goal, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
                             }
                         }
                     }
+                    Surface(color = Color(0xFF181B22), shape = RoundedCornerShape(16.dp)) {
+                        Column(Modifier.padding(16.dp)) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Column(Modifier.weight(1f)) {
+                                    Text("Günlük hatırlatıcı", color = Color.White, fontWeight = FontWeight.SemiBold)
+                                    Text("O gün çalışmadıysan sıradaki günü hatırlatır.", style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                }
+                                Switch(checked = remind, onCheckedChange = { on ->
+                                    remind = on
+                                    if (on && needsPermission()) permission.launch(Manifest.permission.POST_NOTIFICATIONS)
+                                })
+                            }
+                            if (remind) {
+                                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 8.dp)) {
+                                    REMINDER_HOURS.forEach { h ->
+                                        FilterChip(selected = hour == h, onClick = { hour = h }, label = { Text("%02d:00".format(h)) })
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    Surface(color = Color(0x26FF6B6B), shape = RoundedCornerShape(16.dp)) {
+                        Row(Modifier.clickable { accepted = !accepted }.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Checkbox(checked = accepted, onCheckedChange = { accepted = it })
+                            Text(
+                                "Isınmadan başlamayacağım; keskin ağrıda duracağım. Sağlık sorunum varsa önce doktoruma danışacağım.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = Color(0xFFF2F3F5),
+                            )
+                        }
+                    }
+                    Spacer(Modifier.height(16.dp))
                 }
-                Surface(color = Color(0x26FF6B6B), shape = RoundedCornerShape(16.dp)) {
-                    Row(Modifier.clickable { accepted = !accepted }.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Checkbox(checked = accepted, onCheckedChange = { accepted = it })
+            }
+            // başlat düğmesi her zaman görünür (uzun sayfanın altında kaybolmaz)
+            Surface(color = Color(0xFF0E1116), shadowElevation = 8.dp) {
+                Column(
+                    Modifier
+                        .fillMaxWidth()
+                        .navigationBarsPadding()
+                        .padding(horizontal = 20.dp, vertical = 12.dp),
+                ) {
+                    if (!accepted) {
                         Text(
-                            "Isınmadan başlamayacağım; keskin ağrıda duracağım. Sağlık sorunum varsa önce doktoruma danışacağım.",
+                            "Başlamak için yukarıdaki güvenlik onayını işaretle.",
                             style = MaterialTheme.typography.bodySmall,
-                            color = Color(0xFFF2F3F5),
+                            color = Color(0xFFFFB4A8),
+                            modifier = Modifier.padding(bottom = 8.dp),
+                        )
+                    }
+                    Button(
+                        onClick = {
+                            if (remind && needsPermission()) {
+                                startAfterPermission = true
+                                permission.launch(Manifest.permission.POST_NOTIFICATIONS)
+                            } else {
+                                onStart(ReminderSettings(remind, hour))
+                            }
+                        },
+                        enabled = accepted,
+                        modifier = Modifier.fillMaxWidth().height(58.dp),
+                        shape = RoundedCornerShape(16.dp),
+                    ) {
+                        Text(
+                            if (progressDone > 0) {
+                                "Kaldığın yerden devam et (Gün ${minOf(progressDone + 1, ChallengeCalendar.LENGTH)})"
+                            } else {
+                                "Meydan okumaya başla"
+                            },
+                            fontSize = 17.sp,
+                            fontWeight = FontWeight.Bold,
                         )
                     }
                 }
-                Button(
-                    onClick = {
-                        if (remind && needsPermission()) {
-                            startAfterPermission = true
-                            permission.launch(Manifest.permission.POST_NOTIFICATIONS)
-                        } else {
-                            onStart(ReminderSettings(remind, hour))
-                        }
-                    },
-                    enabled = accepted,
-                    modifier = Modifier.fillMaxWidth().height(58.dp),
-                    shape = RoundedCornerShape(16.dp),
-                ) {
-                    Text(
-                        if (progressDone > 0) {
-                            "Kaldığın yerden devam et (Gün ${minOf(progressDone + 1, ChallengeCalendar.LENGTH)})"
-                        } else {
-                            "Meydan okumaya başla"
-                        },
-                        fontSize = 17.sp,
-                        fontWeight = FontWeight.Bold,
-                    )
-                }
-                Spacer(Modifier.navigationBarsPadding().height(16.dp))
             }
         }
     }

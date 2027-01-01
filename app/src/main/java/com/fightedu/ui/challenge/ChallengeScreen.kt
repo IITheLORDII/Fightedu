@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -62,6 +63,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -232,7 +239,8 @@ private fun Header(
                     .size(42.dp)
                     .clip(CircleShape)
                     .background(MaterialTheme.colorScheme.primary)
-                    .clickable(onClick = onOpenProfile),
+                    .clickable(onClickLabel = "Profili aç", role = Role.Button, onClick = onOpenProfile)
+                    .semantics { contentDescription = "Profil" },
                 contentAlignment = Alignment.Center,
             ) {
                 Text(user?.initials ?: "?", color = MaterialTheme.colorScheme.onPrimary, fontWeight = FontWeight.Bold)
@@ -249,7 +257,14 @@ private fun Header(
                 contentColor = Color.White,
                 shape = RoundedCornerShape(50),
             ) {
-                Text("${sport.emoji} Dalı değiştir", fontSize = 13.sp, modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp))
+                // en az 48 dp dokunma alanı; emoji ekran okuyucuda okunmaz
+                Box(Modifier.heightIn(min = 48.dp).padding(horizontal = 14.dp), contentAlignment = Alignment.Center) {
+                    Text(
+                        "${sport.emoji} Dalı değiştir",
+                        fontSize = 14.sp,
+                        modifier = Modifier.clearAndSetSemantics { contentDescription = "Dalı değiştir" },
+                    )
+                }
             }
         }
         Row(
@@ -467,7 +482,19 @@ private fun DayCircle(day: ChallengeDay, challenge: ChallengeProgress, onTap: (C
             .clip(CircleShape)
             .background(bg)
             .then(if (isCurrent) Modifier.border(2.5.dp, accent, CircleShape) else Modifier)
-            .clickable { onTap(day) },
+            .clickable(role = Role.Button) { onTap(day) }
+            // ekran okuyucu: emoji/simge yerine günün durumu okunur
+            .clearAndSetSemantics {
+                contentDescription = "Gün $n, " + when {
+                    done -> "tamamlandı"
+                    isCurrent -> if (rest) "bugün, dinlenme günü" else "bugün"
+                    rest -> if (unlocked) "dinlenme günü" else "dinlenme günü, kilitli"
+                    unlocked -> "açık"
+                    else -> "kilitli"
+                }
+                role = Role.Button
+                onClick { onTap(day); true }
+            },
         contentAlignment = Alignment.Center,
     ) {
         when {
