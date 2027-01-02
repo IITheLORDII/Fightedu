@@ -10,6 +10,7 @@ import com.fightedu.coach.CoachVoice
 import com.fightedu.core.content.ContentLibrary
 import com.fightedu.core.domain.ChallengeCalendar
 import com.fightedu.core.domain.ChallengeProgress
+import com.fightedu.core.domain.Maintenance
 import com.fightedu.core.domain.ProgressTracker
 import com.fightedu.core.domain.TrainingPlanner
 import com.fightedu.core.health.HealthMapping
@@ -120,6 +121,18 @@ data class UiState(
         program?.let { ChallengeProgress(it, completedKeys, activityDays, LocalDate.now()) }
     }
 
+    /** Bakım modu (30 gün bittiyse): sıradaki antrenman ve haftalık durum. */
+    val maintenance: MaintenanceUi? by lazy {
+        val p = program ?: return@lazy null
+        if (challenge?.isFinished != true) return@lazy null
+        val next = Maintenance.next(p, completedKeys) ?: return@lazy null
+        MaintenanceUi(
+            next = next,
+            done = Maintenance.doneCount(completedKeys),
+            thisWeek = Maintenance.daysThisWeek(activityDays),
+        )
+    }
+
     /** Tamamlanan antrenmanların tahmini toplam süresi (dk). */
     val totalMinutes: Int by lazy {
         val p = program ?: return@lazy 0
@@ -129,6 +142,9 @@ data class UiState(
 
     fun day(number: Int): TrainingDay? = program?.day(number)
 }
+
+/** Bakım modu kartının verisi. */
+data class MaintenanceUi(val next: TrainingDay, val done: Int, val thisWeek: Int)
 
 /** Dal seçildikten sonra ekran durumunun güncellenmesi için beklenecek en uzun süre. */
 private const val SELECT_SPORT_TIMEOUT_MS = 5_000L
@@ -272,14 +288,14 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
      * (sağlık aktarımı açıksa oradan Health Connect'e gider).
      */
     fun completeWorkout(day: Int, result: WorkoutResult) =
-        complete(ProgressTracker.keyOf(day), restDay = false, result) { s ->
+        complete({ ProgressTracker.keyOf(day) }, restDay = false, result) { s ->
             "Gün ${ChallengeCalendar.challengeDayOf(day)}/${ChallengeCalendar.LENGTH}" +
                 (s.day(day)?.title?.let { " · $it" } ?: "")
         }
 
     /** Dinlenme gününün esneme seansı oynatıcıyla bitirildi. */
     fun completeRestSession(number: Int, result: WorkoutResult) =
-        complete(ChallengeProgress.restKey(number), restDay = true, result) {
+        complete({ ChallengeProgress.restKey(number) }, restDay = true, result) {
             "Gün $number/${ChallengeCalendar.LENGTH} · Dinlenme esnemesi"
         }
 
@@ -288,19 +304,31 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
      * uygulama yeniden açılıp oynatıcı geri yüklendiğinde kullanıcı/dal durumu henüz gelmemiş olabilir (beklenir),
      * ve kayıt ekran kapansa bile yarıda kesilmez.
      */
-    private fun complete(key: String, restDay: Boolean, result: WorkoutResult, label: (UiState) -> String) {
+    /** 30 gün sonrası bakım antrenmanı bitti: sıradaki bakım anahtarıyla kaydedilir (meydan okumaya karışmaz). */
+    fun completeMaintenance(day: Int, result: WorkoutResult) =
+        complete({ s -> Maintenance.nextKey(s.completedKeys) }, restDay = false, result) { s ->
+            "Bakım antrenmanı" + (s.day(day)?.title?.let { " · $it" } ?: "")
+        }
+
+    private fun complete(
+        key: (UiState) -> String,
+        restDay: Boolean,
+        result: WorkoutResult,
+        label: (UiState) -> String,
+    ) {
         viewModelScope.launch {
             val s = withTimeoutOrNull(STATE_READY_TIMEOUT_MS) {
                 state.first { !it.isLoading && it.user != null && it.sportId != null }
             } ?: run {
-                Log.w(TAG, "antrenman kaydedilemedi: kullanıcı ya da dal yüklenmedi ($key)")
+                Log.w(TAG, "antrenman kaydedilemedi: kullanıcı ya da dal yüklenmedi")
                 return@launch
             }
             val id = s.user!!.id
             val sport = s.sportId!!
+            val k = key(s)
             withContext(NonCancellable) {
-                repo.markCompleted(id, sport, key)
-                healthSync.record(id, sport, key, HealthMapping.title(s.sport?.name.orEmpty(), label(s)), restDay, result)
+                repo.markCompleted(id, sport, k)
+                healthSync.record(id, sport, k, HealthMapping.title(s.sport?.name.orEmpty(), label(s)), restDay, result)
             }
         }
     }

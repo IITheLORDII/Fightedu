@@ -52,7 +52,11 @@ interface ProgressDao {
     @Query("SELECT sessionKey FROM completed_sessions WHERE userId = :userId AND sportId = :sportId")
     suspend fun keys(userId: Long, sportId: String): List<String>
 
-    @Query("SELECT sportId, COUNT(*) AS done FROM completed_sessions WHERE userId = :userId GROUP BY sportId")
+    // yalnızca meydan okuma günleri sayılır (bakım antrenmanları "maint_" anahtarlıdır, 30'un üstüne çıkarmaz)
+    @Query(
+        "SELECT sportId, COUNT(*) AS done FROM completed_sessions WHERE userId = :userId " +
+            "AND sessionKey NOT LIKE 'maint%' GROUP BY sportId",
+    )
     fun observeCounts(userId: Long): Flow<List<SportCount>>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)

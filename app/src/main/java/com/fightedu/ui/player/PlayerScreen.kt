@@ -7,8 +7,6 @@ import androidx.compose.animation.scaleIn
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -18,11 +16,13 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -34,7 +34,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -44,21 +43,25 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -76,15 +79,17 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.fightedu.coach.Coach
+import com.fightedu.coach.CoachVoice
 import com.fightedu.core.domain.SessionRunner
 import com.fightedu.core.domain.Step
 import com.fightedu.core.domain.TrainingPlanner
+import com.fightedu.core.health.HealthMapping
 import com.fightedu.core.model.BlockMode
 import com.fightedu.core.model.TrainingDay
-import com.fightedu.coach.CoachVoice
-import com.fightedu.core.health.HealthMapping
 import com.fightedu.data.CoachSettings
 import com.fightedu.data.WorkoutResult
+import com.fightedu.share.ShareCard
+import com.fightedu.share.ShareSummary
 import com.fightedu.ui.HealthUi
 import com.fightedu.ui.components.HealthFinishCard
 import com.fightedu.ui.components.KindBadge
@@ -92,6 +97,9 @@ import com.fightedu.ui.components.MoveAnimation
 import com.fightedu.ui.components.blockColor
 import com.fightedu.ui.components.rememberHealthConnect
 import com.fightedu.ui.formatClock
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /** Raunt raunt, hareket hareket ilerleyen koçlu antrenman oynatıcısı. */
 @Composable
@@ -113,6 +121,8 @@ fun PlayerScreen(
     /** Misafir kullanıcı: bitişte ilerlemesini korumak için hesap oluşturması önerilir. */
     guest: Boolean = false,
     onCreateAccount: () -> Unit = {},
+    /** Paylaşım kartında gösterilecek dal adı (ör. "Boks"); boşsa paylaş düğmesi gösterilmez. */
+    shareSport: String = "",
     vm: PlayerViewModel = viewModel(),
 ) {
     val steps = remember(day) { planner.steps(day) }
@@ -161,6 +171,17 @@ fun PlayerScreen(
                 when {
                     ui.finished -> FinishedContent(label, day, steps, ui.totalElapsed, onDone) {
                         HealthFinishCard(health, recorded = HealthMapping.shouldRecord(ui.totalElapsed), onConnect = connectHealth)
+                        if (shareSport.isNotBlank()) {
+                            ShareButton(
+                                ShareSummary(
+                                    label = label,
+                                    title = day.title,
+                                    sport = shareSport,
+                                    duration = formatClock(ui.totalElapsed),
+                                    rounds = steps.count { it is Step.Work && it.block.mode == BlockMode.ROUND },
+                                ),
+                            )
+                        }
                         if (guest) GuestSaveCard(onCreateAccount)
                     }
                     step is Step.Work -> WorkContent(step, ui, vm::next)
@@ -452,6 +473,29 @@ private fun Controls(step: Step, paused: Boolean, fg: Color, onPrev: () -> Unit,
             )
         }
     }
+}
+
+/** Bitiş ekranında: antrenman özetini hikâye görseli olarak telefonun paylaşım menüsüyle paylaşır. */
+@Composable
+private fun ShareButton(summary: ShareSummary) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val accent = MaterialTheme.colorScheme.primary.toArgb()
+    var busy by remember { mutableStateOf(false) }
+    OutlinedButton(
+        onClick = {
+            if (busy) return@OutlinedButton
+            busy = true
+            scope.launch {
+                val bmp = withContext(Dispatchers.Default) { ShareCard.render(context, summary, accent) }
+                ShareCard.share(context, bmp, "${summary.label} tamamlandı! #FightEdu")
+                busy = false
+            }
+        },
+        colors = ButtonDefaults.outlinedButtonColors(contentColor = PlayerFg),
+        modifier = Modifier.fillMaxWidth().height(56.dp),
+        shape = RoundedCornerShape(16.dp),
+    ) { Text(if (busy) "Hazırlanıyor…" else "Antrenmanını paylaş", fontWeight = FontWeight.Bold) }
 }
 
 /** Misafir kullanıcıya bitiş ekranında: ilerleme telefonda kalır ama hesapla güvenceye alınır. */

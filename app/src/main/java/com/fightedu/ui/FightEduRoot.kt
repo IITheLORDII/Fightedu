@@ -71,6 +71,8 @@ private object Routes {
     const val PROFILE = "profile"
     const val SESSION = "day/{day}"
     const val PLAYER = "player/{day}"
+    /** 30 gün sonrası bakım antrenmanı (program günü). */
+    const val MAINT = "maint/{day}"
     const val REST = "rest/{n}"
     const val REST_PLAYER = "restplayer/{n}"
     const val MOVE = "move/{id}"
@@ -78,6 +80,7 @@ private object Routes {
     fun sport(id: String) = "sport/$id"
     fun session(day: Int) = "day/$day"
     fun player(day: Int) = "player/$day"
+    fun maint(day: Int) = "maint/$day"
     fun rest(n: Int) = "rest/$n"
     fun restPlayer(n: Int) = "restplayer/$n"
     fun move(id: String) = "move/$id"
@@ -281,6 +284,8 @@ private fun AppNavigation(state: UiState, vm: MainViewModel) {
                         onOpenProfile = { nav.navigateToTab(Routes.PROFILE) },
                         onChangeSport = { nav.navigate(Routes.SPORTS) },
                         onRestart = vm::restartChallenge,
+                        maintenance = state.maintenance,
+                        onStartMaintenance = { nav.navigate(Routes.maint(it.day)) },
                     )
                 }
             }
@@ -347,6 +352,30 @@ private fun AppNavigation(state: UiState, vm: MainViewModel) {
                         onHealthDenied = vm::onHealthDenied,
                         guest = state.user?.isGuest == true,
                         onCreateAccount = { nav.navigate(Routes.REGISTER) },
+                        shareSport = state.sport?.name.orEmpty(),
+                        onDone = { if (!nav.popBackStack(Routes.CHALLENGE, inclusive = false)) nav.popBackStack() },
+                    )
+                }
+            }
+            composable(Routes.MAINT, arguments = listOf(navArgument("day") { type = NavType.IntType })) { entry ->
+                val day = state.day(requireNotNull(entry.arguments).getInt("day"))
+                if (day == null) {
+                    MissingContent { nav.popBackStack() }
+                } else {
+                    PlayerScreen(
+                        day = day,
+                        planner = planner,
+                        coach = state.coach,
+                        label = "BAKIM ANTRENMANI",
+                        voice = state.workoutVoice(day.day),
+                        onExit = { nav.popBackStack() },
+                        onCompleted = { vm.completeMaintenance(day.day, it) },
+                        health = state.health,
+                        onHealthGranted = vm::onHealthGranted,
+                        onHealthDenied = vm::onHealthDenied,
+                        guest = state.user?.isGuest == true,
+                        onCreateAccount = { nav.navigate(Routes.REGISTER) },
+                        shareSport = state.sport?.name.orEmpty(),
                         onDone = { if (!nav.popBackStack(Routes.CHALLENGE, inclusive = false)) nav.popBackStack() },
                     )
                 }
@@ -390,6 +419,7 @@ private fun AppNavigation(state: UiState, vm: MainViewModel) {
                         onHealthDenied = vm::onHealthDenied,
                         guest = state.user?.isGuest == true,
                         onCreateAccount = { nav.navigate(Routes.REGISTER) },
+                        shareSport = state.sport?.name.orEmpty(),
                         onDone = { if (!nav.popBackStack(Routes.CHALLENGE, inclusive = false)) nav.popBackStack() },
                     )
                 }

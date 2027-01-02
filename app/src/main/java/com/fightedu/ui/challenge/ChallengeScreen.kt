@@ -78,9 +78,12 @@ import androidx.compose.ui.unit.sp
 import com.fightedu.core.domain.ChallengeCalendar
 import com.fightedu.core.domain.ChallengeDay
 import com.fightedu.core.domain.ChallengeProgress
+import com.fightedu.core.domain.Maintenance
 import com.fightedu.core.domain.TrainingPlanner
 import com.fightedu.core.model.Sport
+import com.fightedu.core.model.TrainingDay
 import com.fightedu.data.User
+import com.fightedu.ui.MaintenanceUi
 import com.fightedu.ui.components.BlockChip
 import com.fightedu.ui.components.HeroImage
 import com.fightedu.ui.components.Scrim
@@ -102,6 +105,8 @@ fun ChallengeScreen(
     onOpenProfile: () -> Unit,
     onChangeSport: () -> Unit,
     onRestart: () -> Unit,
+    maintenance: MaintenanceUi? = null,
+    onStartMaintenance: (TrainingDay) -> Unit = {},
 ) {
     var lockedDay by rememberSaveable { mutableStateOf<Int?>(null) }
     var confirmRestart by rememberSaveable { mutableStateOf(false) }
@@ -128,7 +133,13 @@ fun ChallengeScreen(
             val current = challenge.current
             Box(Modifier.padding(horizontal = 16.dp)) {
                 when (current) {
-                    null -> FinishedCard(sport, onRestart = { confirmRestart = true }, onChangeSport = onChangeSport)
+                    null -> FinishedCard(
+                        sport,
+                        maintenance = maintenance,
+                        onStartMaintenance = onStartMaintenance,
+                        onRestart = { confirmRestart = true },
+                        onChangeSport = onChangeSport,
+                    )
                     is ChallengeDay.Workout -> WorkoutCard(current, planner, challenge, onStart = { onStartDay(current) },
                         onDetails = { onOpenDay(current) })
                     is ChallengeDay.Rest -> RestCard(current, onOpen = { onOpenDay(current) })
@@ -397,15 +408,41 @@ private fun RestCard(day: ChallengeDay.Rest, onOpen: () -> Unit) {
 }
 
 @Composable
-private fun FinishedCard(sport: Sport, onRestart: () -> Unit, onChangeSport: () -> Unit) {
+private fun FinishedCard(
+    sport: Sport,
+    maintenance: MaintenanceUi?,
+    onStartMaintenance: (TrainingDay) -> Unit,
+    onRestart: () -> Unit,
+    onChangeSport: () -> Unit,
+) {
     Card(shape = RoundedCornerShape(22.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
         Column(Modifier.fillMaxWidth().padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("🏆", fontSize = 56.sp)
             Text("MEYDAN OKUMA TAMAMLANDI!", fontFamily = DisplayFont, fontWeight = FontWeight.ExtraBold, fontSize = 26.sp,
                 textAlign = TextAlign.Center)
-            Text("${sport.name} için 30 günü bitirdin. Yeni bir dal dene ya da tekrar ederek tekniğini pekiştir.",
+            Text("${sport.name} için 30 günü bitirdin. Kazandığın seviyeyi korumak için bakım moduna geç: haftada " +
+                "${Maintenance.PER_WEEK} antrenman yeter.",
                 textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyMedium)
+            if (maintenance != null) {
+                val goalMet = maintenance.thisWeek >= Maintenance.PER_WEEK
+                Text(
+                    if (goalMet) "Bu haftanın hedefi tamam ✓ (${maintenance.thisWeek}/${Maintenance.PER_WEEK})"
+                    else "Bu hafta: ${maintenance.thisWeek}/${Maintenance.PER_WEEK} antrenman",
+                    fontWeight = FontWeight.Bold,
+                    color = if (goalMet) SuccessGreen else MaterialTheme.colorScheme.onPrimaryContainer,
+                )
+                Button(
+                    onClick = { onStartMaintenance(maintenance.next) },
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+                    shape = RoundedCornerShape(16.dp),
+                ) {
+                    Text("Bakım antrenmanı: ${maintenance.next.title}", fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+                }
+                if (maintenance.done > 0) {
+                    Text("Tamamlanan bakım antrenmanı: ${maintenance.done}", style = MaterialTheme.typography.bodySmall)
+                }
+            }
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 OutlinedButton(onClick = onRestart) { Text("Baştan başla") }
                 Button(onClick = onChangeSport) { Text("Yeni dal seç") }
