@@ -135,6 +135,7 @@ def say_text(text):
     s = re.sub(r"(\d+)\s*-\s*(?=\d)", lambda m: num(int(m.group(1))) + " ", s)  # 1-2-3 -> bir iki üç
     s = re.sub(r"\b2/3'ü\b", "üçte ikisi", s)
     s = re.sub(r"(\d+)/(\d+)", r"\1 \2", s)  # 45/15 tempo -> kırk beş on beş
+    s = re.sub(r"(\d+),5\b", lambda m: num(int(m.group(1))) + " buçuk", s)  # 2,5 dakika -> iki buçuk dakika
     s = re.sub(r"\d+", lambda m: num(int(m.group(0))), s)
     s = s.replace("–", ", ").replace("—", ", ").replace(" / ", " ya da ").replace("&", " ve ")
     s = re.sub(r"(?<=\w)/(?=\w)", " ya da ", s)  # aşağı/yana -> aşağı ya da yana

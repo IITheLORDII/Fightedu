@@ -110,7 +110,8 @@ def pick_voice():
 GATE_VERSION = "gate2"
 GATE = ("asplit=2[m][k0];[k0]highpass=f=1000:p=2,lowpass=f=10000:p=2[k];"
         "[m][k]sidechaingate=threshold=0.0063:ratio=6:range=0.03:attack=5:release=200:knee=2.8:detection=rms")
-OPUS = ["-ac", "1", "-ar", "24000", "-c:a", "libopus", "-b:a", "32k", "-application", "voip"]
+# 24 kbps: konuşma için yeterli, 32 kbps'e göre ~%25 daha küçük (APK boyutu)
+OPUS = ["-ac", "1", "-ar", "24000", "-c:a", "libopus", "-b:a", "24k", "-application", "voip"]
 
 
 def trim_encode(wav, out_path, sr=24000, max_pause=0.6, pause=0.35):

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 ve altı: yalnızca hesap/ilerleme veritabanı ve oturum; Android 9+ yalnızca uçtan uca şifreli yedekte. -->
+<full-backup-content>
+    <include domain="database" path="fightedu.db" requireFlags="clientSideEncryption" />
+    <include domain="database" path="fightedu.db-wal" requireFlags="clientSideEncryption" />
+    <include domain="database" path="fightedu.db-shm" requireFlags="clientSideEncryption" />
+    <include domain="sharedpref" path="session.xml" requireFlags="clientSideEncryption" />
+</full-backup-content>

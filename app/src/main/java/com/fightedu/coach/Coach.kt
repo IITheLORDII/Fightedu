@@ -13,8 +13,10 @@ import com.fightedu.core.voice.DayCues
 import com.fightedu.core.voice.TurkishNumbers
 import com.fightedu.core.voice.VoiceManifest
 
-/** Bir seansın ses planı: cümleler [manifest]te, adım adım zamanlama [cues]ta; [recorded] = ses dosyaları var. */
-data class CoachVoice(val manifest: VoiceManifest, val cues: DayCues, val recorded: Boolean)
+/** Bir seansın ses planı: cümleler [manifest]te, adım adım zamanlama [cues]ta; [recordedClips] = ses dosyası olanlar. */
+data class CoachVoice(val manifest: VoiceManifest, val cues: DayCues, val recordedClips: Set<String>) {
+    val recorded: Boolean get() = recordedClips.isNotEmpty()
+}
 
 /**
  * Antrenman sırasında sesli koç. Seansın ses planı varsa her adımın başında ve belirli saniyelerinde rauntlara
@@ -85,7 +87,9 @@ class Coach(context: Context) {
     private fun speakClips(ids: List<String>, flush: Boolean) {
         if (!voiceEnabled || ids.isEmpty()) return
         val v = voice ?: return
-        if (v.recorded) {
+        // bir grubun tüm cümlelerinin kaydı varsa kayıtlar çalınır; biri bile eksikse (metni yeni değişmiş
+        // cümle) grup aynı sesle kalsın diye hepsini konuşma motoru okur
+        if (v.recorded && ids.all { it in v.recordedClips }) {
             clipPlayer?.play(ids, flush)
         } else {
             speakText(ids.mapNotNull { v.manifest.clip(it)?.say }, flush)

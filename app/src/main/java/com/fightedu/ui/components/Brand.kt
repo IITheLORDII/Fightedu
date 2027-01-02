@@ -1,8 +1,5 @@
 package com.fightedu.ui.components
 
-import android.content.Context
-import android.graphics.BitmapFactory
-import android.util.LruCache
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -20,8 +17,6 @@ import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -81,9 +76,10 @@ fun HeroImage(
 ) {
     val context = LocalContext.current
     val asset = "hero/$sportId.webp"
+    val screenWidthPx = context.resources.displayMetrics.widthPixels
     var bitmap by remember(asset) { mutableStateOf(HeroImages.cached(asset)) }
     LaunchedEffect(asset) {
-        if (bitmap == null) bitmap = withContext(Dispatchers.IO) { HeroImages.load(context, asset) }
+        if (bitmap == null) bitmap = withContext(Dispatchers.IO) { HeroImages.load(context, asset, screenWidthPx) }
     }
     bitmap?.let {
         Image(it, contentDescription = null, contentScale = contentScale, alignment = alignment, modifier = modifier)
@@ -124,15 +120,5 @@ fun BrandBackground(modifier: Modifier = Modifier, content: @Composable BoxScope
     )
 }
 
-private object HeroImages {
-    private val cache = LruCache<String, ImageBitmap>(6)
-
-    fun cached(asset: String): ImageBitmap? = cache.get(asset)
-
-    fun load(context: Context, asset: String): ImageBitmap? {
-        cache.get(asset)?.let { return it }
-        val bitmap = runCatching { context.assets.open(asset).use { BitmapFactory.decodeStream(it) } }.getOrNull()
-            ?: return null
-        return bitmap.asImageBitmap().also { cache.put(asset, it) }
-    }
-}
+/** Kahraman görselleri (900×1200): en fazla ~16 MB, ekran genişliğinden çok büyükse küçültülerek. */
+private val HeroImages = AssetImageCache(AssetImageCache.budget(fraction = 10, capBytes = 16 * 1024 * 1024))

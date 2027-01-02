@@ -23,5 +23,8 @@ dependencies {
 
 tasks.test {
     // İçerik testleri, uygulamanın gerçek asset dosyalarını doğrular.
-    systemProperty("fightedu.assets", file("../app/src/main/assets").absolutePath)
+    val assets = file("../app/src/main/assets")
+    systemProperty("fightedu.assets", assets.absolutePath)
+    // asset'ler değişince testler yeniden çalışsın (yoksa Gradle "güncel" sayıp atlıyor)
+    inputs.dir(assets).withPropertyName("contentAssets").withPathSensitivity(PathSensitivity.RELATIVE)
 }

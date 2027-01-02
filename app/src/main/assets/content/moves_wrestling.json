@@ -83,7 +83,7 @@
       "Başı aşağı bakarak girmek",
       "Kollarla çekip bacakla itmemek"
     ],
-    "tip": "Gücü kollarından değil, bacaklarının itişinden al.",
+    "tip": "Partnersiz yalnızca giriş kalıbını çalış; bitirişi antrenör gözetiminde partnerle öğren. Gücü bacaklarından al.",
     "reps": 10,
     "call": "Çift bacak"
   },
@@ -105,7 +105,7 @@
       "Bacağı göğse yapıştırmamak",
       "Ayağa kalkarken dik durmak"
     ],
-    "tip": "Bacağı yakaladıktan sonra hemen kendi kalçanı altına getir.",
+    "tip": "Partnersiz yalnızca giriş kalıbını çalış; bitirişi antrenör gözetiminde partnerle öğren.",
     "reps": 10,
     "call": "Tek bacak"
   },
@@ -127,7 +127,7 @@
       "Kalçayı yukarıda bırakmak",
       "Yavaş dönmek"
     ],
-    "tip": "Dalış savunması ne kadar hızlıysa o kadar etkilidir; tepki süresi çalış.",
+    "tip": "Yumuşak zeminde veya minderde çalış. Dalış savunması ne kadar hızlıysa o kadar etkilidir; tepki süresi çalış.",
     "reps": 10,
     "call": "Savun"
   },
@@ -137,18 +137,19 @@
     "name": "Köprü",
     "category": "ground",
     "level": 1,
-    "description": "Sırtüstü pozisyondan kalça ve baş üzerinde kemer yaparak tuştan kurtulma temeli.",
+    "description": "Sırtüstü pozisyondan kalçayı kaldırıp omuzlar üzerinde kemer yaparak tuştan kurtulmanın temeli. Yeni başlayanlar yarım köprüyle çalışır; baş üzerine yuvarlanmak antrenör gözetiminde öğrenilir.",
     "steps": [
       "Sırt üstü uzan, dizleri bük, ayakları kalçaya yakın koy.",
-      "Kalçayı yukarı iterek başın tepesine doğru yuvarlan.",
-      "Ağırlık ayaklar ve başın üzerinde, eller göğüste.",
-      "Kontrollü şekilde başlangıca dön."
+      "Ellerini omuz hizasında yere koy, destek al.",
+      "Kalçayı yukarı it; ağırlık ayaklar, omuzlar ve ellerde kalsın.",
+      "Başının üzerine yuvarlanma; kontrollü şekilde başlangıca dön."
     ],
     "mistakes": [
       "Boynu ısınmadan zorlamak",
+      "Ağırlığı başın üzerine vermek",
       "Kalçayı yeterince kaldırmamak"
     ],
-    "tip": "Başlangıçta ellerinden destek alarak (güreş köprüsü yerine yarım köprü) başla.",
+    "tip": "Önce boynunu ısıt (yavaş evet-hayır hareketleri). Minder üzerinde çalış; boynunda ağrı olursa hemen dur.",
     "reps": 10,
     "call": "Köprü"
   },

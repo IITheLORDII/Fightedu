@@ -55,6 +55,11 @@ class TrainingRepository(private val db: AppDatabase) {
         planDao.upsert(current.copy(voiceCoach = settings.voice, vibration = settings.vibration))
     }
 
+    suspend fun setHealthSync(userId: Long, enabled: Boolean) {
+        val current = planDao.get(userId) ?: return
+        planDao.upsert(current.copy(healthSync = enabled))
+    }
+
     suspend fun markCompleted(userId: Long, sportId: String, key: String) {
         db.withTransaction {
             progressDao.insert(CompletedSessionEntity(userId, sportId, key, System.currentTimeMillis()))

@@ -1,17 +1,17 @@
 # FightEdu 🥊🦵🤼🥋
 
-**Boks, Kick Boks, Güreş ve Tekvando** için yeni başlayanları **24 günlük, koç yönetimli** antrenmanlarla
+**Boks, Kick Boks, Güreş ve Tekvando** (ve genel kondisyon) için yeni başlayanları **30 günlük, koç yönetimli** bir meydan okumayla (24 antrenman + 6 dinlenme günü)
 temel seviyeye getiren, tamamen çevrimdışı çalışan bir Android uygulaması.
 
 ## Özellikler
 
 - **Koç yönetimli günlük antrenman:** Program bir tablo değil; kullanıcı "**Gün 3 antrenmanını başlat**"
   der, koç günü kurar ve raunt raunt ilerletir. Örnek gün: *2 raunt ip → 3 dk teknik → 2 raunt gölge boksu →
-  6 raunt torba → kondisyon devresi → esneme*. Günler sırayla açılır (Gün 1 → Gün 24); bir günü kaçırmak
+  6 raunt torba → kondisyon devresi → esneme*. Günler sırayla açılır (Gün 1 → Gün 30; araya dinlenme günleri girer); bir günü kaçırmak
   sorun değil, kaldığın yerden devam edersin. Seçilen hafta günleri yalnızca hatırlatıcı içindir.
 - **4 evre (her spor için, 6'şar gün):** temeller → yeni teknikler → raunt temposu/kombinasyonlar →
-  dövüş temposu ve final. Raunt süresi 2 → 3 dakikaya, ana raunt sayısı 4 → 8'e çıkar; her evrenin son
-  günü bir değerlendirme günüdür. Güreşte torba yerine dalış/sprawl drilleri, tekvandoda tekme raundları
+  dövüş temposu ve final. Raunt süresi kademeli artar (2 → 2,5 → 3 dakika), ana raunt sayısı 4 → 8'e çıkar;
+  her evrenin son günü değerlendirme, 4. günü hafif gündür. 1. gün kısa bir tanışma antrenmanıdır (~28 dk). Güreşte torba yerine dalış/sprawl drilleri, tekvandoda tekme raundları
   ve Taegeuk 1 formu vardır.
 - **Gerçekçi hareket videoları:** 63 hareketin her biri, gerçek insan oranlarına ve kas yapısına sahip
   3B bir sporcuyla (stüdyo ışığında render edilmiş, döngüsel kısa video) gösterilir. Kıyafetler spora
@@ -29,6 +29,13 @@ temel seviyeye getiren, tamamen çevrimdışı çalışan bir Android uygulamas�
 - **İlerleme takibi:** Tamamlanan günler cihazda (Room) saklanır; evre ve genel ilerleme ana sayfada.
 - **Hatırlatıcı:** Seçilen hafta günlerinde, o gün antrenman yapılmadıysa sıradaki günü hatırlatan bildirim (WorkManager).
 - **Hareket kütüphanesi:** Spora ve kategoriye göre filtrelenebilir.
+- **Samsung Health / Health Connect:** Tamamlanan antrenmanlar tek bir izinle ("Egzersiz yazma")
+  Health Connect'e egzersiz oturumu olarak yazılır (boks/kick boks → Boks, güreş/tekvando → Dövüş sanatları,
+  dinlenme günü → Esneme). Uygulama sağlık verisi **okumaz**, internete veri göndermez. Bağlantı yokken
+  biten antrenmanlar cihazda bekletilir ve izin verilince otomatik aktarılır; aynı antrenman iki kez yazılmaz.
+- **Yerel hesap güvenliği:** Şifreler PBKDF2-HMAC-SHA256 (600 000 tur, rastgele tuz) ile özetlenir; eski
+  hesaplar ilk girişte otomatik güçlendirilir. Art arda hatalı girişte artan bekleme süresi, yaygın şifre
+  engeli, yalnızca şifreli yedekleme.
 
 ## Proje yapısı
 
@@ -53,12 +60,28 @@ tools/render3d/            Gerçekçi render: MakeHuman gövdesi + Blender Cycle
 
 ## Derleme
 
-Gereksinimler: Android Studio (Ladybug veya üstü) ya da JDK 17 + Android SDK 35.
+Gereksinimler: güncel Android Studio (AGP 8.13 destekli) ya da JDK 17 + Android SDK 36.
 
 ```bash
-./gradlew :core:test            # içerik, planlayıcı, oynatıcı durum makinesi ve ilerleme testleri
-./gradlew :app:assembleDebug    # APK: app/build/outputs/apk/debug/
+./gradlew :core:test               # içerik, planlayıcı, oynatıcı, hesap ve sağlık eşleme testleri
+./gradlew :app:testDebugUnitTest   # Robolectric: veritabanı geçişi, giriş, sağlık aktarımı, oynatıcı
+./gradlew :app:assembleDebug       # APK: app/build/outputs/apk/debug/
 ```
+
+**Release imzası:** anahtar bilgileri depoya yazılmaz; ortam değişkeni ya da `~/.gradle/gradle.properties`
+ile verilir: `FIGHTEDU_KEYSTORE`, `FIGHTEDU_KEYSTORE_PASSWORD`, `FIGHTEDU_KEY_ALIAS`, `FIGHTEDU_KEY_PASSWORD`.
+Verilmezse `assembleRelease` küçültülmüş (R8) ama imzasız APK üretir.
+
+### Samsung Health ve Apple Health
+
+- **Samsung Health:** Android 14+ cihazlarda Health Connect sistemin parçasıdır; daha eskilerde uygulama
+  kullanıcıyı Play Store'daki Health Connect sayfasına yönlendirir. Kullanıcı uygulamada tek bir izin verir.
+  Samsung Health'in bu kayıtları göstermesi için Samsung Health › Ayarlar › Health Connect bölümünde
+  "Egzersiz" okumasının bir kez açık olması gerekir (Samsung Health'in kendi ayarıdır).
+- **Google Play:** Health Connect izni kullanan uygulamalar Play Console'da "Sağlık uygulamaları" beyan
+  formunu doldurmalıdır; gizlilik açıklaması uygulamada `HealthPrivacyActivity` ekranındadır.
+- **Apple Health (HealthKit):** Yalnızca iOS/watchOS uygulamaları erişebilir; Android uygulaması Apple
+  Health'e yazamaz. Bunun için ayrı bir iOS uygulaması gerekir.
 
 GitHub Actions (`.github/workflows/android.yml`) her push'ta testleri çalıştırır ve
 debug APK'yı **fightedu-debug-apk** artifact'ı olarak yükler.
@@ -70,7 +93,7 @@ debug APK'yı **fightedu-debug-apk** artifact'ı olarak yükler.
   teknik hareketleri, komutlar, ana raunt hareketleri) düzenleyip `python3 tools/content/make_training.py`
   çalıştır; `app/src/main/assets/content/training_<spor>.json` yeniden üretilir. Blok biçimleri:
   `round` (raunt; `calls` koç komutları), `circuit` (istasyonlu devre), `reps` (tekrarlı set).
-- `./gradlew :core:test` içerik tutarlılığını (24 gün, evre kapsamı, geçersiz hareket, eksik video/kapak resmi,
+- `./gradlew :core:test` içerik tutarlılığını (24 antrenman günü, evre kapsamı, geçersiz hareket, eksik video/kapak resmi,
   her hareketin kullanılması, günlük süre 20–60 dk) otomatik doğrular.
 
 ## Hareket videoları

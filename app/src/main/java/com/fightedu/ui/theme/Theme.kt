@@ -61,22 +61,52 @@ fun FightEduTheme(
 ) {
     val scheme = if (darkTheme) {
         val light = lerp(accent, Color.White, 0.35f)
+        // nötr yüzeyler dal rengine hafifçe boyanır; aksi hâlde Material'in varsayılan mor tonları görünür
+        val tint = { base: Color, amount: Float -> lerp(base, accent, amount) }
         darkColorScheme(
             primary = light,
             onPrimary = Color.Black,
             primaryContainer = lerp(accent, Color.Black, 0.45f),
             onPrimaryContainer = Color.White,
             secondary = light,
+            secondaryContainer = lerp(accent, Color.Black, 0.55f),
+            onSecondaryContainer = Color.White,
+            tertiary = light,
+            background = BrandDark,
+            surface = BrandDark,
+            surfaceVariant = tint(Color(0xFF242832), 0.06f),
+            onSurfaceVariant = Color(0xFFB8BCC6),
+            surfaceContainerLowest = Color(0xFF0A0C10),
+            surfaceContainerLow = tint(BrandSurface, 0.03f),
+            surfaceContainer = tint(BrandSurface, 0.05f),
+            surfaceContainerHigh = tint(Color(0xFF20242C), 0.06f),
+            surfaceContainerHighest = tint(Color(0xFF292E37), 0.07f),
+            outline = Color(0xFF4A505C),
+            outlineVariant = Color(0xFF2E333D),
         )
     } else {
+        // kartlar, alt çubuk ve seçili sekme göstergesi dal rengiyle uyumlu nötr tonlardan gelir
+        val tint = { amount: Float -> lerp(Color(0xFFF4F4F5), accent, amount) }
         lightColorScheme(
             primary = accent,
             onPrimary = Color.White,
             primaryContainer = lerp(accent, Color.White, 0.85f),
             onPrimaryContainer = lerp(accent, Color.Black, 0.55f),
             secondary = lerp(accent, Color.DarkGray, 0.4f),
+            secondaryContainer = lerp(accent, Color.White, 0.82f),
+            onSecondaryContainer = lerp(accent, Color.Black, 0.6f),
+            tertiary = lerp(accent, Color.DarkGray, 0.4f),
             background = Color(0xFFFAFAFA),
             surface = Color(0xFFFAFAFA),
+            surfaceVariant = tint(0.06f),
+            onSurfaceVariant = Color(0xFF4A4F59),
+            surfaceContainerLowest = Color.White,
+            surfaceContainerLow = tint(0.02f),
+            surfaceContainer = tint(0.04f),
+            surfaceContainerHigh = tint(0.06f),
+            surfaceContainerHighest = tint(0.08f),
+            outline = Color(0xFF7A7F89),
+            outlineVariant = Color(0xFFD5D7DC),
         )
     }
     MaterialTheme(colorScheme = scheme, typography = AppTypography, content = content)

@@ -1,7 +1,10 @@
 package com.fightedu.ui.profile
 
 import android.Manifest
+import android.content.ActivityNotFoundException
+import android.content.Intent
 import android.os.Build
+import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -46,11 +49,14 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.fightedu.BuildConfig
 import com.fightedu.core.domain.ChallengeCalendar
 import com.fightedu.data.CoachSettings
 import com.fightedu.reminders.ReminderNotifications
 import com.fightedu.ui.UiState
+import com.fightedu.ui.components.HealthSettingsCard
 import com.fightedu.ui.components.SectionTitle
+import com.fightedu.ui.components.rememberHealthConnect
 import com.fightedu.ui.theme.DisplayFont
 
 private val REMINDER_HOURS = listOf(7, 9, 12, 17, 18, 19, 20)
@@ -65,6 +71,10 @@ fun ProfileScreen(
     onRename: (String, (String?) -> Unit) -> Unit,
     onSetReminder: (enabled: Boolean, hour: Int) -> Unit,
     onSetCoach: (CoachSettings) -> Unit,
+    onHealthGranted: () -> Unit,
+    onHealthDenied: () -> Unit,
+    onHealthDisconnect: () -> Unit,
+    healthSettingsIntent: () -> Intent?,
     onRestart: () -> Unit,
     onLogout: () -> Unit,
 ) {
@@ -80,6 +90,17 @@ fun ProfileScreen(
     val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         permissionDenied = !granted
         if (granted) onSetReminder(true, state.reminder.hour)
+    }
+
+    val connectHealth = rememberHealthConnect(state.health, onGranted = onHealthGranted, onDenied = onHealthDenied)
+
+    fun openSafely(intent: Intent?) {
+        if (intent == null) return
+        try {
+            context.startActivity(intent)
+        } catch (_: ActivityNotFoundException) {
+        } catch (_: SecurityException) {
+        }
     }
 
     fun enableReminder() {
@@ -198,9 +219,24 @@ fun ProfileScreen(
                         color = MaterialTheme.colorScheme.error,
                         style = MaterialTheme.typography.bodySmall,
                     )
+                    TextButton(onClick = {
+                        openSafely(
+                            Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                                .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName),
+                        )
+                    }) { Text("Bildirim ayarlarını aç") }
                 }
             }
         }
+
+        // -- sağlık bağlantısı --------------------------------------------------------------------
+        SectionTitle("Sağlık bağlantısı")
+        HealthSettingsCard(
+            health = state.health,
+            onConnect = connectHealth,
+            onDisconnect = onHealthDisconnect,
+            onOpenHealthConnect = { openSafely(healthSettingsIntent()) },
+        )
 
         // -- güvenlik / hakkında ------------------------------------------------------------------
         SectionTitle("Güvenli antrenman")
@@ -216,8 +252,10 @@ fun ProfileScreen(
         }
         SectionTitle("Hakkında")
         Text(
-            "FightEdu 1.1 · Boks, Kick Boks, Güreş, Tekvando ve Genel Kondisyon için 30 günlük meydan okumalar. " +
-                "Tüm içerik çevrimdışı çalışır; hesabın ve ilerlemen yalnızca bu cihazda saklanır.",
+            "FightEdu ${BuildConfig.VERSION_NAME} · Boks, Kick Boks, Güreş, Tekvando ve Genel Kondisyon için 30 günlük " +
+                "meydan okumalar. Tüm içerik çevrimdışı çalışır; uygulama internete bağlanmaz. Hesabın ve ilerlemen " +
+                "yalnızca bu cihazda saklanır; sağlık bağlantısını açarsan antrenmanların yalnızca bu telefondaki " +
+                "Health Connect'e yazılır.",
             style = MaterialTheme.typography.bodySmall,
         )
         Spacer(Modifier.height(16.dp))

@@ -26,6 +26,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
@@ -70,6 +71,8 @@ private object Routes {
     const val PROFILE = "profile"
     const val SESSION = "day/{day}"
     const val PLAYER = "player/{day}"
+    /** 30 gün sonrası bakım antrenmanı (program günü). */
+    const val MAINT = "maint/{day}"
     const val REST = "rest/{n}"
     const val REST_PLAYER = "restplayer/{n}"
     const val MOVE = "move/{id}"
@@ -77,6 +80,7 @@ private object Routes {
     fun sport(id: String) = "sport/$id"
     fun session(day: Int) = "day/$day"
     fun player(day: Int) = "player/$day"
+    fun maint(day: Int) = "maint/$day"
     fun rest(n: Int) = "rest/$n"
     fun restPlayer(n: Int) = "restplayer/$n"
     fun move(id: String) = "move/$id"
@@ -93,6 +97,11 @@ private val TABS = listOf(
 @Composable
 fun FightEduRoot(vm: MainViewModel = viewModel()) {
     val state by vm.state.collectAsStateWithLifecycle()
+    // kullanıcı Health Connect ayarlarında izni değiştirmiş olabilir: uygulamaya her dönüşte yeniden okunur
+    LifecycleResumeEffect(Unit) {
+        vm.refreshHealth()
+        onPauseOrDispose { }
+    }
     FightEduTheme(accent = parseColor(state.sport?.colorHex) ?: DefaultAccent) {
         Surface(color = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
             when {
@@ -205,6 +214,7 @@ private fun AppNavigation(state: UiState, vm: MainViewModel) {
             composable(Routes.LOGIN) {
                 BrandTheme {
                     LoginScreen(
+                        guestProgressWillBeLost = state.user?.isGuest == true,
                         onBack = { nav.popBackStack() },
                         onSubmit = vm::login,
                         onSuccess = { nav.navigate(Routes.ROUTER) { popUpTo(nav.graph.id) { inclusive = true } } },
@@ -274,6 +284,8 @@ private fun AppNavigation(state: UiState, vm: MainViewModel) {
                         onOpenProfile = { nav.navigateToTab(Routes.PROFILE) },
                         onChangeSport = { nav.navigate(Routes.SPORTS) },
                         onRestart = vm::restartChallenge,
+                        maintenance = state.maintenance,
+                        onStartMaintenance = { nav.navigate(Routes.maint(it.day)) },
                     )
                 }
             }
@@ -292,6 +304,10 @@ private fun AppNavigation(state: UiState, vm: MainViewModel) {
                     onRename = vm::rename,
                     onSetReminder = vm::setReminder,
                     onSetCoach = vm::setCoach,
+                    onHealthGranted = vm::onHealthGranted,
+                    onHealthDenied = vm::onHealthDenied,
+                    onHealthDisconnect = vm::disconnectHealth,
+                    healthSettingsIntent = vm::healthSettingsIntent,
                     onRestart = vm::restartChallenge,
                     onLogout = { vm.logout { nav.navigate(Routes.WELCOME) { popUpTo(nav.graph.id) { inclusive = true } } } },
                 )
@@ -330,7 +346,36 @@ private fun AppNavigation(state: UiState, vm: MainViewModel) {
                         label = "GÜN ${ChallengeCalendar.challengeDayOf(day.day)} / ${ChallengeCalendar.LENGTH}",
                         voice = state.workoutVoice(day.day),
                         onExit = { nav.popBackStack() },
-                        onCompleted = { vm.setDayCompleted(day.day, true) },
+                        onCompleted = { vm.completeWorkout(day.day, it) },
+                        health = state.health,
+                        onHealthGranted = vm::onHealthGranted,
+                        onHealthDenied = vm::onHealthDenied,
+                        guest = state.user?.isGuest == true,
+                        onCreateAccount = { nav.navigate(Routes.REGISTER) },
+                        shareSport = state.sport?.name.orEmpty(),
+                        onDone = { if (!nav.popBackStack(Routes.CHALLENGE, inclusive = false)) nav.popBackStack() },
+                    )
+                }
+            }
+            composable(Routes.MAINT, arguments = listOf(navArgument("day") { type = NavType.IntType })) { entry ->
+                val day = state.day(requireNotNull(entry.arguments).getInt("day"))
+                if (day == null) {
+                    MissingContent { nav.popBackStack() }
+                } else {
+                    PlayerScreen(
+                        day = day,
+                        planner = planner,
+                        coach = state.coach,
+                        label = "BAKIM ANTRENMANI",
+                        voice = state.workoutVoice(day.day),
+                        onExit = { nav.popBackStack() },
+                        onCompleted = { vm.completeMaintenance(day.day, it) },
+                        health = state.health,
+                        onHealthGranted = vm::onHealthGranted,
+                        onHealthDenied = vm::onHealthDenied,
+                        guest = state.user?.isGuest == true,
+                        onCreateAccount = { nav.navigate(Routes.REGISTER) },
+                        shareSport = state.sport?.name.orEmpty(),
                         onDone = { if (!nav.popBackStack(Routes.CHALLENGE, inclusive = false)) nav.popBackStack() },
                     )
                 }
@@ -358,7 +403,7 @@ private fun AppNavigation(state: UiState, vm: MainViewModel) {
             composable(Routes.REST_PLAYER, arguments = listOf(navArgument("n") { type = NavType.IntType })) { entry ->
                 val n = requireNotNull(entry.arguments).getInt("n")
                 val restDay = content.restDay
-                if (restDay == null) {
+                if (restDay == null || !ChallengeCalendar.isRest(n)) {
                     MissingContent { nav.popBackStack() }
                 } else {
                     PlayerScreen(
@@ -368,7 +413,13 @@ private fun AppNavigation(state: UiState, vm: MainViewModel) {
                         label = "GÜN $n · DİNLENME",
                         voice = state.restVoice(n),
                         onExit = { nav.popBackStack() },
-                        onCompleted = { vm.setRestCompleted(n, true) },
+                        onCompleted = { vm.completeRestSession(n, it) },
+                        health = state.health,
+                        onHealthGranted = vm::onHealthGranted,
+                        onHealthDenied = vm::onHealthDenied,
+                        guest = state.user?.isGuest == true,
+                        onCreateAccount = { nav.navigate(Routes.REGISTER) },
+                        shareSport = state.sport?.name.orEmpty(),
                         onDone = { if (!nav.popBackStack(Routes.CHALLENGE, inclusive = false)) nav.popBackStack() },
                     )
                 }

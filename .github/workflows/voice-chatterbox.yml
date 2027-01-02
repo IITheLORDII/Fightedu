@@ -67,7 +67,8 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
-          pip install -q chatterbox-tts==0.1.7 faster-whisper==1.2.1
+          # av sabitlendi: yeni PyAV sürümleri (ör. 19.x) faster-whisper 1.2.1'in kullandığı metadata_errors parametresini kabul etmiyor
+          pip install -q chatterbox-tts==0.1.7 faster-whisper==1.2.1 av==15.1.0
       - name: Örnek cümleler
         run: python3 tools/voice/synthesize.py --engine chatterbox --voice "$VOICE" --samples
       - name: Depoya ekle
@@ -109,7 +110,8 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
-          pip install -q chatterbox-tts==0.1.7 faster-whisper==1.2.1
+          # av sabitlendi: yeni PyAV sürümleri (ör. 19.x) faster-whisper 1.2.1'in kullandığı metadata_errors parametresini kabul etmiyor
+          pip install -q chatterbox-tts==0.1.7 faster-whisper==1.2.1 av==15.1.0
       - name: Parça ${{ matrix.shard }} / ${{ inputs.shards }}
         env:
           SHARD: ${{ matrix.shard }}/${{ inputs.shards }}

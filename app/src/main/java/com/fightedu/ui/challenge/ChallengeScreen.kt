@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -62,6 +63,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -71,9 +78,12 @@ import androidx.compose.ui.unit.sp
 import com.fightedu.core.domain.ChallengeCalendar
 import com.fightedu.core.domain.ChallengeDay
 import com.fightedu.core.domain.ChallengeProgress
+import com.fightedu.core.domain.Maintenance
 import com.fightedu.core.domain.TrainingPlanner
 import com.fightedu.core.model.Sport
+import com.fightedu.core.model.TrainingDay
 import com.fightedu.data.User
+import com.fightedu.ui.MaintenanceUi
 import com.fightedu.ui.components.BlockChip
 import com.fightedu.ui.components.HeroImage
 import com.fightedu.ui.components.Scrim
@@ -95,6 +105,8 @@ fun ChallengeScreen(
     onOpenProfile: () -> Unit,
     onChangeSport: () -> Unit,
     onRestart: () -> Unit,
+    maintenance: MaintenanceUi? = null,
+    onStartMaintenance: (TrainingDay) -> Unit = {},
 ) {
     var lockedDay by rememberSaveable { mutableStateOf<Int?>(null) }
     var confirmRestart by rememberSaveable { mutableStateOf(false) }
@@ -121,7 +133,13 @@ fun ChallengeScreen(
             val current = challenge.current
             Box(Modifier.padding(horizontal = 16.dp)) {
                 when (current) {
-                    null -> FinishedCard(sport, onRestart = { confirmRestart = true }, onChangeSport = onChangeSport)
+                    null -> FinishedCard(
+                        sport,
+                        maintenance = maintenance,
+                        onStartMaintenance = onStartMaintenance,
+                        onRestart = { confirmRestart = true },
+                        onChangeSport = onChangeSport,
+                    )
                     is ChallengeDay.Workout -> WorkoutCard(current, planner, challenge, onStart = { onStartDay(current) },
                         onDetails = { onOpenDay(current) })
                     is ChallengeDay.Rest -> RestCard(current, onOpen = { onOpenDay(current) })
@@ -232,7 +250,8 @@ private fun Header(
                     .size(42.dp)
                     .clip(CircleShape)
                     .background(MaterialTheme.colorScheme.primary)
-                    .clickable(onClick = onOpenProfile),
+                    .clickable(onClickLabel = "Profili aç", role = Role.Button, onClick = onOpenProfile)
+                    .semantics { contentDescription = "Profil" },
                 contentAlignment = Alignment.Center,
             ) {
                 Text(user?.initials ?: "?", color = MaterialTheme.colorScheme.onPrimary, fontWeight = FontWeight.Bold)
@@ -249,7 +268,14 @@ private fun Header(
                 contentColor = Color.White,
                 shape = RoundedCornerShape(50),
             ) {
-                Text("${sport.emoji} Dalı değiştir", fontSize = 13.sp, modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp))
+                // en az 48 dp dokunma alanı; emoji ekran okuyucuda okunmaz
+                Box(Modifier.heightIn(min = 48.dp).padding(horizontal = 14.dp), contentAlignment = Alignment.Center) {
+                    Text(
+                        "${sport.emoji} Dalı değiştir",
+                        fontSize = 14.sp,
+                        modifier = Modifier.clearAndSetSemantics { contentDescription = "Dalı değiştir" },
+                    )
+                }
             }
         }
         Row(
@@ -382,15 +408,41 @@ private fun RestCard(day: ChallengeDay.Rest, onOpen: () -> Unit) {
 }
 
 @Composable
-private fun FinishedCard(sport: Sport, onRestart: () -> Unit, onChangeSport: () -> Unit) {
+private fun FinishedCard(
+    sport: Sport,
+    maintenance: MaintenanceUi?,
+    onStartMaintenance: (TrainingDay) -> Unit,
+    onRestart: () -> Unit,
+    onChangeSport: () -> Unit,
+) {
     Card(shape = RoundedCornerShape(22.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
         Column(Modifier.fillMaxWidth().padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("🏆", fontSize = 56.sp)
             Text("MEYDAN OKUMA TAMAMLANDI!", fontFamily = DisplayFont, fontWeight = FontWeight.ExtraBold, fontSize = 26.sp,
                 textAlign = TextAlign.Center)
-            Text("${sport.name} için 30 günü bitirdin. Yeni bir dal dene ya da tekrar ederek tekniğini pekiştir.",
+            Text("${sport.name} için 30 günü bitirdin. Kazandığın seviyeyi korumak için bakım moduna geç: haftada " +
+                "${Maintenance.PER_WEEK} antrenman yeter.",
                 textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyMedium)
+            if (maintenance != null) {
+                val goalMet = maintenance.thisWeek >= Maintenance.PER_WEEK
+                Text(
+                    if (goalMet) "Bu haftanın hedefi tamam ✓ (${maintenance.thisWeek}/${Maintenance.PER_WEEK})"
+                    else "Bu hafta: ${maintenance.thisWeek}/${Maintenance.PER_WEEK} antrenman",
+                    fontWeight = FontWeight.Bold,
+                    color = if (goalMet) SuccessGreen else MaterialTheme.colorScheme.onPrimaryContainer,
+                )
+                Button(
+                    onClick = { onStartMaintenance(maintenance.next) },
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+                    shape = RoundedCornerShape(16.dp),
+                ) {
+                    Text("Bakım antrenmanı: ${maintenance.next.title}", fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+                }
+                if (maintenance.done > 0) {
+                    Text("Tamamlanan bakım antrenmanı: ${maintenance.done}", style = MaterialTheme.typography.bodySmall)
+                }
+            }
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 OutlinedButton(onClick = onRestart) { Text("Baştan başla") }
                 Button(onClick = onChangeSport) { Text("Yeni dal seç") }
@@ -467,7 +519,19 @@ private fun DayCircle(day: ChallengeDay, challenge: ChallengeProgress, onTap: (C
             .clip(CircleShape)
             .background(bg)
             .then(if (isCurrent) Modifier.border(2.5.dp, accent, CircleShape) else Modifier)
-            .clickable { onTap(day) },
+            .clickable(role = Role.Button) { onTap(day) }
+            // ekran okuyucu: emoji/simge yerine günün durumu okunur
+            .clearAndSetSemantics {
+                contentDescription = "Gün $n, " + when {
+                    done -> "tamamlandı"
+                    isCurrent -> if (rest) "bugün, dinlenme günü" else "bugün"
+                    rest -> if (unlocked) "dinlenme günü" else "dinlenme günü, kilitli"
+                    unlocked -> "açık"
+                    else -> "kilitli"
+                }
+                role = Role.Button
+                onClick { onTap(day); true }
+            },
         contentAlignment = Alignment.Center,
     ) {
         when {

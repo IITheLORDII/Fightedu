@@ -32,6 +32,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -63,10 +64,11 @@ fun RegisterScreen(
 ) {
     var name by rememberSaveable { mutableStateOf("") }
     var email by rememberSaveable { mutableStateOf("") }
-    var password by rememberSaveable { mutableStateOf("") }
-    var confirm by rememberSaveable { mutableStateOf("") }
+    // şifreler kayıtlı durum paketine (Bundle) yazılmaz: yalnızca bellekte tutulur
+    var password by remember { mutableStateOf("") }
+    var confirm by remember { mutableStateOf("") }
     var errors by rememberSaveable { mutableStateOf(mapOf<String, String>()) }
-    var busy by rememberSaveable { mutableStateOf(false) }
+    var busy by remember { mutableStateOf(false) }
     val focus = LocalFocusManager.current
 
     fun submit() {
@@ -120,22 +122,24 @@ fun RegisterScreen(
 
 @Composable
 fun LoginScreen(
+    /** Misafir oturumu açıkken başka hesaba giriş yapılırsa misafirin ilerlemesi silinir. */
+    guestProgressWillBeLost: Boolean = false,
     onBack: () -> Unit,
     onSubmit: (email: String, password: String, onResult: (AuthResult) -> Unit) -> Unit,
     onSuccess: () -> Unit,
     onGoRegister: () -> Unit,
 ) {
     var email by rememberSaveable { mutableStateOf("") }
-    var password by rememberSaveable { mutableStateOf("") }
+    var password by remember { mutableStateOf("") }
     var errors by rememberSaveable { mutableStateOf(mapOf<String, String>()) }
-    var busy by rememberSaveable { mutableStateOf(false) }
+    var busy by remember { mutableStateOf(false) }
     var showForgot by rememberSaveable { mutableStateOf(false) }
     val focus = LocalFocusManager.current
 
     fun submit() {
         errors = buildMap {
             AccountRules.emailError(email)?.let { put("email", it) }
-            if (password.isEmpty()) put("password", "Şifreni yaz.")
+            AccountRules.loginPasswordError(password)?.let { put("password", it) }
         }
         if (errors.isNotEmpty() || busy) return
         busy = true
@@ -156,6 +160,14 @@ fun LoginScreen(
         PasswordField(password, { password = it; errors = errors - "password" - "general" }, "Şifre",
             errors["password"], ImeAction.Done) { submit() }
         errors["general"]?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+        if (guestProgressWillBeLost) {
+            Text(
+                "⚠ Misafir olarak yaptığın ilerleme bu hesaba aktarılmaz ve silinir. Saklamak istiyorsan " +
+                    "giriş yerine \"Hesap oluştur\"u seç.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.error,
+            )
+        }
         TextButton(onClick = { showForgot = true }, modifier = Modifier.align(Alignment.End)) {
             Text("Şifremi unuttum")
         }
@@ -275,7 +287,8 @@ private fun PasswordField(
 @Composable
 private fun LocalNote() {
     Text(
-        "🔒 Hesabın bu telefonda saklanır; şifren şifrelenmiş (özetlenmiş) olarak tutulur.",
+        "🔒 Hesabın yalnızca bu telefonda saklanır. Şifren hiçbir yerde düz metin olarak tutulmaz " +
+            "(PBKDF2 ile özetlenir). En az ${AccountRules.MIN_PASSWORD} karakter; kolay tahmin edilen şifreler kabul edilmez.",
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )

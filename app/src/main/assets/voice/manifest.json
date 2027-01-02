@@ -207,12 +207,6 @@
 "ms": 2776,
 "measured": true
 },
-"05e6854b88ab": {
-"text": "Omuz Esnetme, kırk saniye. Başla!",
-"say": "Omuz Esnetme, kırk saniye. Başla!",
-"ms": 2030,
-"measured": true
-},
 "05e6ce427bf3": {
 "text": "Bugünün konusu: orta tekme.",
 "say": "Bugünün konusu: orta tekme.",
@@ -253,6 +247,12 @@
 "text": "Bugünün konusu: gövde kalkanı.",
 "say": "Bugünün konusu: gövde kalkanı.",
 "ms": 1856,
+"measured": true
+},
+"080405139b2f": {
+"text": "Sıradaki: Tekme raundu. Üç raunt, ikişer dakika.",
+"say": "Sıradaki: Tekme raundu. Üç raunt, ikişer dakika.",
+"ms": 3124,
 "measured": true
 },
 "0804646a2198": {
@@ -411,6 +411,12 @@
 "ms": 1746,
 "measured": true
 },
+"0dbe4dcda730": {
+"text": "Kalçadan katlanarak ellerini ayak bileklerine doğru uzat.",
+"say": "Kalçadan katlanarak ellerini ayak bileklerine doğru uzat.",
+"ms": 3175,
+"measured": true
+},
 "0df94411950e": {
 "text": "Ön omuz çeneyi korusun, arka el çenede kalsın.",
 "say": "Ön omuz çeneyi korusun, arka el çenede kalsın.",
@@ -421,12 +427,6 @@
 "text": "Üst blok!",
 "say": "Üst blok!",
 "ms": 866,
-"measured": true
-},
-"0e2db5e568ca": {
-"text": "Sıradaki: Torba. Beş raunt, üçer dakika.",
-"say": "Sıradaki: Torba. Beş raunt, üçer dakika.",
-"ms": 2996,
 "measured": true
 },
 "0e449813f9de": {
@@ -475,12 +475,6 @@
 "text": "Bugünün konusu: güç raundu.",
 "say": "Bugünün konusu: güç raundu.",
 "ms": 2017,
-"measured": true
-},
-"0fba4185d5db": {
-"text": "Köprü: ağırlık ayaklar ve başın üzerinde, eller göğüste.",
-"say": "Köprü: ağırlık ayaklar ve başın üzerinde, eller göğüste.",
-"ms": 3526,
 "measured": true
 },
 "0fc92f8487a4": {
@@ -597,12 +591,6 @@
 "ms": 3136,
 "measured": true
 },
-"13584166f7b9": {
-"text": "Duruşta sırtın düz, kalçan bir sandalyeye oturuyormuş gibi olmalı.",
-"say": "Duruşta sırtın düz, kalçan bir sandalyeye oturuyormuş gibi olmalı.",
-"ms": 3366,
-"measured": true
-},
 "137ba6fab9f7": {
 "text": "Sık yapılan hata: bacağı yandan savurmak. Buna dikkat et.",
 "say": "Sık yapılan hata: bacağı yandan savurmak. Buna dikkat et.",
@@ -703,6 +691,12 @@
 "text": "Teknik çalışma: Güreş Duruşu ve Seviye Değiştirme. Yavaş ve doğru; hız sonra gelir.",
 "say": "Teknik çalışma: Güreş Duruşu ve Seviye Değiştirme. Yavaş ve doğru; hız sonra gelir.",
 "ms": 4816,
+"measured": true
+},
+"169ca9a2ca92": {
+"text": "Sıradaki: Dalış alıştırması. İki raunt, ikişer dakika.",
+"say": "Sıradaki: Dalış alıştırması. İki raunt, ikişer dakika.",
+"ms": 3165,
 "measured": true
 },
 "16fd38f77aca": {
@@ -963,6 +957,12 @@
 "ms": 1176,
 "measured": true
 },
+"1f168fb518c0": {
+"text": "Sıradaki: Torba. Yedi raunt, ikişer buçuk dakika.",
+"say": "Sıradaki: Torba. Yedi raunt, ikişer buçuk dakika.",
+"ms": 3166,
+"measured": true
+},
 "1f37a3af4829": {
 "text": "Genellikle sol direk ya da sol kroşenin ardından kullanılır.",
 "say": "Genellikle sol direk ya da sol kroşenin ardından kullanılır.",
@@ -987,22 +987,10 @@
 "ms": 1686,
 "measured": true
 },
-"1fdfb06da12f": {
-"text": "Sıradaki: Torba. Yedi raunt, üçer dakika.",
-"say": "Sıradaki: Torba. Yedi raunt, üçer dakika.",
-"ms": 2856,
-"measured": true
-},
 "1febb681285e": {
 "text": "Bugünün konusu: dayanıklılık.",
 "say": "Bugünün konusu: dayanıklılık.",
 "ms": 1956,
-"measured": true
-},
-"20427a94045e": {
-"text": "Sıradaki: Tekme raundu. Yedi raunt, üçer dakika.",
-"say": "Sıradaki: Tekme raundu. Yedi raunt, üçer dakika.",
-"ms": 2456,
 "measured": true
 },
 "2046d8114cfb": {
@@ -1041,6 +1029,12 @@
 "ms": 1076,
 "measured": true
 },
+"213a5edc4459": {
+"text": "Köprü: önce boynunu ısıt. Minder üzerinde çalış; boynunda ağrı olursa hemen dur.",
+"say": "Köprü: önce boynunu ısıt. Minder üzerinde çalış; boynunda ağrı olursa hemen dur.",
+"ms": 4736,
+"measured": true
+},
 "2161d74b504f": {
 "text": "Sol–Sağ Direk–Sol Kroşe: garda dön.",
 "say": "Sol, Sağ Direk, Sol Kroşe: garda dön.",
@@ -1051,12 +1045,6 @@
 "text": "Her istasyonda temiz tekrar sayını aklında tut; bir sonraki testte geçeceksin.",
 "say": "Her istasyonda temiz tekrar sayını aklında tut; bir sonraki testte geçeceksin.",
 "ms": 4456,
-"measured": true
-},
-"21abdadaf3ce": {
-"text": "Yerinde Koşu, bir dakika. Başla!",
-"say": "Yerinde Koşu, bir dakika. Başla!",
-"ms": 2126,
 "measured": true
 },
 "21c72d923fa6": {
@@ -1131,6 +1119,18 @@
 "ms": 2596,
 "measured": true
 },
+"23db61591fa7": {
+"text": "Sıradaki: Gölge. İki raunt, ikişer buçuk dakika.",
+"say": "Sıradaki: Gölge. İki raunt, ikişer buçuk dakika.",
+"ms": 3011,
+"measured": true
+},
+"23e41a547148": {
+"text": "Sıradaki: Kondisyon. Bir tur, üç hareket.",
+"say": "Sıradaki: Kondisyon. Bir tur, üç hareket.",
+"ms": 2794,
+"measured": true
+},
 "23e89c3367c6": {
 "text": "Omuzlarını gevşet, kollarını salla.",
 "say": "Omuzlarını gevşet, kollarını salla.",
@@ -1161,6 +1161,12 @@
 "ms": 3416,
 "measured": true
 },
+"248a8837ed82": {
+"text": "Blok bitti, iyi iş! Elli saniye dinlen.",
+"say": "Blok bitti, iyi iş! Elli saniye dinlen.",
+"ms": 2005,
+"measured": true
+},
 "249611dcd97d": {
 "text": "Sıradaki: Dalış alıştırması. Altı raunt, ikişer dakika.",
 "say": "Sıradaki: Dalış alıştırması. Altı raunt, ikişer dakika.",
@@ -1185,10 +1191,22 @@
 "ms": 3496,
 "measured": true
 },
+"25cbfd303614": {
+"text": "Diğer kolunla dirseğin üstünden hafifçe kendine çek.",
+"say": "Diğer kolunla dirseğin üstünden hafifçe kendine çek.",
+"ms": 2525,
+"measured": true
+},
 "261d2d46ed94": {
 "text": "Sıradaki: Torba. Altı raunt, üçer dakika.",
 "say": "Sıradaki: Torba. Altı raunt, üçer dakika.",
 "ms": 2816,
+"measured": true
+},
+"264db129aba8": {
+"text": "Kombinasyonlar 2,5 dakikalık raundlarda.",
+"say": "Kombinasyonlar iki buçuk dakikalık raundlarda.",
+"ms": 2514,
 "measured": true
 },
 "26809ff6678d": {
@@ -1219,6 +1237,12 @@
 "text": "Sık yapılan hata: öne fazla eğilip dengeyi kaybetmek. Buna dikkat et.",
 "say": "Sık yapılan hata: öne fazla eğilip dengeyi kaybetmek. Buna dikkat et.",
 "ms": 4106,
+"measured": true
+},
+"26a6afe7c250": {
+"text": "Sıradaki: Dalış alıştırması. Üç raunt, ikişer dakika.",
+"say": "Sıradaki: Dalış alıştırması. Üç raunt, ikişer dakika.",
+"ms": 3336,
 "measured": true
 },
 "26b24bf4fc35": {
@@ -1575,12 +1599,6 @@
 "ms": 3216,
 "measured": true
 },
-"308753493653": {
-"text": "Kol Çevirme, bir dakika. Başla!",
-"say": "Kol Çevirme, bir dakika. Başla!",
-"ms": 2146,
-"measured": true
-},
 "30a74617dd25": {
 "text": "Sıradaki raunt: Sağ Direk.",
 "say": "Sıradaki raunt: Sağ Direk.",
@@ -1629,16 +1647,16 @@
 "ms": 2286,
 "measured": true
 },
+"31c775807a80": {
+"text": "Omuz Esnetme, otuz saniye. Başla!",
+"say": "Omuz Esnetme, otuz saniye. Başla!",
+"ms": 2677,
+"measured": true
+},
 "31ed66360759": {
 "text": "Bir bacağını diğerinin altından öne fırlat.",
 "say": "Bir bacağını diğerinin altından öne fırlat.",
 "ms": 2936,
-"measured": true
-},
-"32007dd759ea": {
-"text": "Dalış savunması ne kadar hızlıysa o kadar etkilidir; tepki süresi çalış.",
-"say": "Dalış savunması ne kadar hızlıysa o kadar etkilidir; tepki süresi çalış.",
-"ms": 3976,
 "measured": true
 },
 "32472565fd24": {
@@ -1677,6 +1695,12 @@
 "ms": 1616,
 "measured": true
 },
+"33b55a8dbe2d": {
+"text": "Sıradaki: Dalış alıştırması. Dört raunt, üçer dakika.",
+"say": "Sıradaki: Dalış alıştırması. Dört raunt, üçer dakika.",
+"ms": 3270,
+"measured": true
+},
 "33df0aa41f61": {
 "text": "Sık yapılan hata: sadece tekme atmak. Buna dikkat et.",
 "say": "Sık yapılan hata: sadece tekme atmak. Buna dikkat et.",
@@ -1705,6 +1729,12 @@
 "text": "Sık yapılan hata: bacağı göğse yapıştırmamak. Buna dikkat et.",
 "say": "Sık yapılan hata: bacağı göğse yapıştırmamak. Buna dikkat et.",
 "ms": 3426,
+"measured": true
+},
+"34de109b3bef": {
+"text": "Partnersiz yalnızca giriş kalıbını çalış; bitirişi antrenör gözetiminde partnerle öğren. Gücü bacaklarından al.",
+"say": "Partnersiz yalnızca giriş kalıbını çalış; bitirişi antrenör gözetiminde partnerle öğren. Gücü bacaklarından al.",
+"ms": 5806,
 "measured": true
 },
 "34e5e28b99b6": {
@@ -1875,12 +1905,6 @@
 "ms": 2056,
 "measured": true
 },
-"39cdbd2cf6d7": {
-"text": "Sıradaki: Dalış alıştırması. Yedi raunt, üçer dakika.",
-"say": "Sıradaki: Dalış alıştırması. Yedi raunt, üçer dakika.",
-"ms": 3556,
-"measured": true
-},
 "39e3b487760f": {
 "text": "Sıradaki: üçüncü tur, İp Atlama.",
 "say": "Sıradaki: üçüncü tur, İp Atlama.",
@@ -2019,6 +2043,12 @@
 "ms": 3316,
 "measured": true
 },
+"3e907f10ca6a": {
+"text": "Partnersiz yalnızca giriş kalıbını çalış; bitirişi antrenör gözetiminde partnerle öğren.",
+"say": "Partnersiz yalnızca giriş kalıbını çalış; bitirişi antrenör gözetiminde partnerle öğren.",
+"ms": 4886,
+"measured": true
+},
 "3e9ea97c2a02": {
 "text": "Ellerinle rakibin başını/omuzlarını aşağı it.",
 "say": "Ellerinle rakibin başını ya da omuzlarını aşağı it.",
@@ -2071,6 +2101,12 @@
 "text": "Formun ilk bölümü: yavaş, net duruşlar.",
 "say": "Formun ilk bölümü: yavaş, net duruşlar.",
 "ms": 2636,
+"measured": true
+},
+"40c1c39a8c26": {
+"text": "Yarı sürede yönü değiştir.",
+"say": "Yarı sürede yönü değiştir.",
+"ms": 3246,
 "measured": true
 },
 "40cd4b9199a7": {
@@ -2211,6 +2247,12 @@
 "ms": 4316,
 "measured": true
 },
+"477bfd7b4e58": {
+"text": "Kol Çevirme, başla!",
+"say": "Kol Çevirme, başla!",
+"ms": 1533,
+"measured": true
+},
 "47a3d6ae9d1e": {
 "text": "Sol kroşe!",
 "say": "Sol kroşe!",
@@ -2223,10 +2265,10 @@
 "ms": 3112,
 "measured": true
 },
-"47d5fb1980e5": {
-"text": "Ön kolu dıştan içe yay çizerek gövde ortasına getir.",
-"say": "Ön kolu dıştan içe yay çizerek gövde ortasına getir.",
-"ms": 2706,
+"47d63e45fb64": {
+"text": "2,5 dakikalık raundlarda saldırı ve savunma bir arada.",
+"say": "İki buçuk dakikalık raundlarda saldırı ve savunma bir arada.",
+"ms": 3069,
 "measured": true
 },
 "47e8669acee6": {
@@ -2373,12 +2415,6 @@
 "ms": 2206,
 "measured": true
 },
-"4cf1484fd1c6": {
-"text": "Taegeuk 1 formunun büyük kısmı bu duruşla yapılır.",
-"say": "Tegık bir formunun büyük kısmı bu duruşla yapılır.",
-"ms": 2716,
-"measured": true
-},
 "4d237964582c": {
 "text": "Dördüncü tur. İp Atlama, başla!",
 "say": "Dördüncü tur. İp Atlama, başla!",
@@ -2419,6 +2455,12 @@
 "text": "Sıradaki: Burpee.",
 "say": "Sıradaki: börpi.",
 "ms": 1396,
+"measured": true
+},
+"4d90e92a9ad1": {
+"text": "Arka Bacak Esnetme, otuz saniye. Başla!",
+"say": "Arka Bacak Esnetme, otuz saniye. Başla!",
+"ms": 2256,
 "measured": true
 },
 "4dcbe2c931ba": {
@@ -2509,12 +2551,6 @@
 "text": "Sağ Kroşe: arka kol dirsekten bükülü, yere paralel hatla yandan gelir.",
 "say": "Sağ Kroşe: arka kol dirsekten bükülü, yere paralel hatla yandan gelir.",
 "ms": 4476,
-"measured": true
-},
-"51908be08d0c": {
-"text": "Ön Bacak Esnetme, kırk saniye. Başla!",
-"say": "Ön Bacak Esnetme, kırk saniye. Başla!",
-"ms": 3613,
 "measured": true
 },
 "525550a14d73": {
@@ -2611,6 +2647,12 @@
 "text": "Plank, kırk saniye. Başla!",
 "say": "Plank, kırk saniye. Başla!",
 "ms": 2116,
+"measured": true
+},
+"5529c7939918": {
+"text": "Harika, devam ediyoruz! Elli saniye dinlen.",
+"say": "Harika, devam ediyoruz! Elli saniye dinlen.",
+"ms": 2651,
 "measured": true
 },
 "554d66dfd2d7": {
@@ -2763,12 +2805,6 @@
 "ms": 1896,
 "measured": true
 },
-"5b3d56c3f619": {
-"text": "Kombinasyonlar 3 dakikalık raundlarda.",
-"say": "Kombinasyonlar üç dakikalık raundlarda.",
-"ms": 4156,
-"measured": true
-},
 "5b7fd0493387": {
 "text": "Önce torbada ya da hayali hedefte yavaş ve kontrollü çalış.",
 "say": "Önce torbada ya da hayali hedefte yavaş ve kontrollü çalış.",
@@ -2871,6 +2907,12 @@
 "ms": 1376,
 "measured": true
 },
+"5e96868e4b04": {
+"text": "Diğer ayağın bileğini tutup topuğu kalçaya çek.",
+"say": "Diğer ayağın bileğini tutup topuğu kalçaya çek.",
+"ms": 2212,
+"measured": true
+},
 "5ebdd7103abe": {
 "text": "Sık yapılan hata: eli çok aşağı indirip telgraf vermek. Buna dikkat et.",
 "say": "Sık yapılan hata: eli çok aşağı indirip telgraf vermek. Buna dikkat et.",
@@ -2899,6 +2941,12 @@
 "text": "Teknik çalışma: Dalış Savunması ve Baş Çekme. Yavaş ve doğru; hız sonra gelir.",
 "say": "Teknik çalışma: Dalış Savunması ve Baş Çekme. Yavaş ve doğru; hız sonra gelir.",
 "ms": 4456,
+"measured": true
+},
+"5fc6c917a91c": {
+"text": "Sıradaki: Torba. İki raunt, ikişer dakika.",
+"say": "Sıradaki: Torba. İki raunt, ikişer dakika.",
+"ms": 2884,
 "measured": true
 },
 "5fe0669001b8": {
@@ -3381,6 +3429,12 @@
 "ms": 4166,
 "measured": true
 },
+"71eded22c61b": {
+"text": "Kollarını yanlara aç, omuzlarını gevşet.",
+"say": "Kollarını yanlara aç, omuzlarını gevşet.",
+"ms": 2354,
+"measured": true
+},
 "721be47e0dbf": {
 "text": "Sıradaki: ikinci tur, Squat.",
 "say": "Sıradaki: ikinci tur, skuat.",
@@ -3393,10 +3447,10 @@
 "ms": 3836,
 "measured": true
 },
-"728607694549": {
-"text": "Sıradaki: Tekme raundu. Beş raunt, üçer dakika.",
-"say": "Sıradaki: Tekme raundu. Beş raunt, üçer dakika.",
-"ms": 2836,
+"729be4449ed7": {
+"text": "Bir kolu göğsün önünden karşı tarafa uzat.",
+"say": "Bir kolu göğsün önünden karşı tarafa uzat.",
+"ms": 3023,
 "measured": true
 },
 "72d9752d5f43": {
@@ -3441,12 +3495,6 @@
 "ms": 2736,
 "measured": true
 },
-"74169c29a561": {
-"text": "Köprü: başlangıçta ellerinden destek alarak başla.",
-"say": "Köprü: başlangıçta ellerinden destek alarak başla.",
-"ms": 2996,
-"measured": true
-},
 "744c35e29f17": {
 "text": "Sıradaki raunt: Düz Yumruk.",
 "say": "Sıradaki raunt: Düz Yumruk.",
@@ -3457,12 +3505,6 @@
 "text": "Yarın dinlenme günü: kaslarını dinlendir, istersen hafif esneme yap.",
 "say": "Yarın dinlenme günü: kaslarını dinlendir, istersen hafif esneme yap.",
 "ms": 4196,
-"measured": true
-},
-"74adae59099b": {
-"text": "Köprü: kalçayı yukarı iterek başın tepesine doğru yuvarlan.",
-"say": "Köprü: kalçayı yukarı iterek başın tepesine doğru yuvarlan.",
-"ms": 3486,
 "measured": true
 },
 "74fe964ce629": {
@@ -3681,12 +3723,6 @@
 "ms": 1146,
 "measured": true
 },
-"7aa575073572": {
-"text": "Gücü kollarından değil, bacaklarının itişinden al.",
-"say": "Gücü kollarından değil, bacaklarının itişinden al.",
-"ms": 2936,
-"measured": true
-},
 "7ac3374cbe38": {
 "text": "Sıradaki raunt: Sol Kroşe.",
 "say": "Sıradaki raunt: Sol Kroşe.",
@@ -3841,6 +3877,12 @@
 "text": "Sıradaki raunt: Kick Boks Duruşu.",
 "say": "Sıradaki raunt: kik boks Duruşu.",
 "ms": 1906,
+"measured": true
+},
+"7e5822cb8444": {
+"text": "Sıradaki: Tekme raundu. Beş raunt, ikişer buçuk dakika.",
+"say": "Sıradaki: Tekme raundu. Beş raunt, ikişer buçuk dakika.",
+"ms": 3067,
 "measured": true
 },
 "7e77a02f4b08": {
@@ -4053,6 +4095,12 @@
 "ms": 2706,
 "measured": true
 },
+"85ebeefbe608": {
+"text": "Önce küçük, sonra büyüyen daireler çiz.",
+"say": "Önce küçük, sonra büyüyen daireler çiz.",
+"ms": 2728,
+"measured": true
+},
 "865f7c505ef9": {
 "text": "Tebrikler! Gün on dokuz tamamlandı.",
 "say": "Tebrikler! Gün on dokuz tamamlandı.",
@@ -4093,6 +4141,12 @@
 "text": "En yüksek nabız günü; son turda her şeyini ver.",
 "say": "En yüksek nabız günü; son turda her şeyini ver.",
 "ms": 2756,
+"measured": true
+},
+"86f3f33da001": {
+"text": "Dizlerin düz, ayaklar kalça genişliğinde dur.",
+"say": "Dizlerin düz, ayaklar kalça genişliğinde dur.",
+"ms": 2788,
 "measured": true
 },
 "87274570e972": {
@@ -4569,6 +4623,12 @@
 "ms": 3216,
 "measured": true
 },
+"979d25944f7f": {
+"text": "Çift Bacak Dalışı: partnersiz yalnızca giriş kalıbını çalış; bitirişi antrenör gözetiminde partnerle öğren. Gücü bacaklarından al.",
+"say": "Çift Bacak Dalışı: partnersiz yalnızca giriş kalıbını çalış; bitirişi antrenör gözetiminde partnerle öğren. Gücü bacaklarından al.",
+"ms": 6458,
+"measured": true
+},
 "9805d77c2f91": {
 "text": "Yarın gün yirmi altı: Güç Zinciri. Dinç gel!",
 "say": "Yarın gün yirmi altı: Güç Zinciri. Dinç gel!",
@@ -4701,6 +4761,12 @@
 "ms": 2436,
 "measured": true
 },
+"9a8a7be041bd": {
+"text": "Sıradaki: Tekme raundu. Üç raunt, ikişer buçuk dakika.",
+"say": "Sıradaki: Tekme raundu. Üç raunt, ikişer buçuk dakika.",
+"ms": 3297,
+"measured": true
+},
 "9b3546f05ffb": {
 "text": "Sıradaki: Teknik. Üç raunt, birer dakika.",
 "say": "Sıradaki: Teknik. Üç raunt, birer dakika.",
@@ -4831,12 +4897,6 @@
 "text": "Ön ayakla uzun bir adım at ve ön dizini yere indir.",
 "say": "Ön ayakla uzun bir adım at ve ön dizini yere indir.",
 "ms": 2916,
-"measured": true
-},
-"9f88d7e0a47f": {
-"text": "Sıradaki: Gölge. İki raunt, üçer dakika.",
-"say": "Sıradaki: Gölge. İki raunt, üçer dakika.",
-"ms": 2576,
 "measured": true
 },
 "9fd64c418d01": {
@@ -5109,6 +5169,12 @@
 "ms": 2096,
 "measured": true
 },
+"a7d2823d7cd0": {
+"text": "Dinlen, elli saniye.",
+"say": "Dinlen, elli saniye.",
+"ms": 2680,
+"measured": true
+},
 "a7dd410ea0e9": {
 "text": "Mekik, başla!",
 "say": "Mekik, başla!",
@@ -5149,6 +5215,12 @@
 "text": "Sıradaki raunt: Köprü.",
 "say": "Sıradaki raunt: Köprü.",
 "ms": 1796,
+"measured": true
+},
+"a867dab5599c": {
+"text": "Sıradaki: Tekme raundu. İki raunt, ikişer dakika.",
+"say": "Sıradaki: Tekme raundu. İki raunt, ikişer dakika.",
+"ms": 3194,
 "measured": true
 },
 "a8832f8bf0d9": {
@@ -5239,6 +5311,12 @@
 "text": "Sıradaki: ikinci tur, Burpee.",
 "say": "Sıradaki: ikinci tur, börpi.",
 "ms": 2006,
+"measured": true
+},
+"ab2575f1100c": {
+"text": "Köprü: ellerini omuz hizasında yere koy, destek al.",
+"say": "Köprü: ellerini omuz hizasında yere koy, destek al.",
+"ms": 2946,
 "measured": true
 },
 "ab6898269bed": {
@@ -5421,6 +5499,12 @@
 "ms": 3606,
 "measured": true
 },
+"b123a64b0279": {
+"text": "Sık yapılan hata: ağırlığı başın üzerine vermek. Buna dikkat et.",
+"say": "Sık yapılan hata: ağırlığı başın üzerine vermek. Buna dikkat et.",
+"ms": 3777,
+"measured": true
+},
 "b17c604d4c89": {
 "text": "Kalçanı geriye iterek sandalyeye oturur gibi çömel.",
 "say": "Kalçanı geriye iterek sandalyeye oturur gibi çömel.",
@@ -5491,6 +5575,12 @@
 "text": "Dalış Adımı: seviye değiştir.",
 "say": "Dalış Adımı: seviye değiştir.",
 "ms": 1946,
+"measured": true
+},
+"b2e2ac998118": {
+"text": "Dalış Savunması: yumuşak zeminde veya minderde çalış. Dalış savunması ne kadar hızlıysa o kadar etkilidir; tepki süresi çalış.",
+"say": "Dalış Savunması: yumuşak zeminde veya minderde çalış. Dalış savunması ne kadar hızlıysa o kadar etkilidir; tepki süresi çalış.",
+"ms": 6853,
 "measured": true
 },
 "b31549f9bef9": {
@@ -5655,6 +5745,12 @@
 "ms": 2196,
 "measured": true
 },
+"b81002c5e276": {
+"text": "Sıradaki: Tekme raundu. Dört raunt, üçer dakika.",
+"say": "Sıradaki: Tekme raundu. Dört raunt, üçer dakika.",
+"ms": 2670,
+"measured": true
+},
 "b872e716a018": {
 "text": "Sıradaki gün: Yakın Mesafe. Görüşmek üzere!",
 "say": "Sıradaki gün: Yakın Mesafe. Görüşmek üzere!",
@@ -5775,6 +5871,12 @@
 "ms": 2956,
 "measured": true
 },
+"bb6cea78f0f9": {
+"text": "Sıradaki: Torba. Üç raunt, ikişer buçuk dakika.",
+"say": "Sıradaki: Torba. Üç raunt, ikişer buçuk dakika.",
+"ms": 2836,
+"measured": true
+},
 "bb8fb737af9f": {
 "text": "Yarın gün altı: Sol–Sağ–Alçak Tekme. Dinç gel!",
 "say": "Yarın gün altı: Sol, Sağ, Alçak Tekme. Dinç gel!",
@@ -5803,6 +5905,12 @@
 "text": "Çift Bacak Dalışı: seviye değiştir ve penetrasyon adımıyla gir.",
 "say": "Çift Bacak Dalışı: seviye değiştir ve penetrasyon adımıyla gir.",
 "ms": 3646,
+"measured": true
+},
+"bc3b13b514ac": {
+"text": "Tek ayak üzerinde dur, gerekirse duvardan destek al.",
+"say": "Tek ayak üzerinde dur, gerekirse duvardan destek al.",
+"ms": 3284,
 "measured": true
 },
 "bc6c308f83f1": {
@@ -5893,12 +6001,6 @@
 "text": "Yüksek Tempo evresi bitti. Sıradaki evre: Zirve.",
 "say": "Yüksek Tempo evresi bitti. Sıradaki evre: Zirve.",
 "ms": 3186,
-"measured": true
-},
-"bfa2c8e487a8": {
-"text": "Bacağı yakaladıktan sonra hemen kendi kalçanı altına getir.",
-"say": "Bacağı yakaladıktan sonra hemen kendi kalçanı altına getir.",
-"ms": 3536,
 "measured": true
 },
 "bfc1c960d2d9": {
@@ -6147,6 +6249,18 @@
 "ms": 5306,
 "measured": true
 },
+"c6c7b2bb2d1f": {
+"text": "Sıradaki: Tekme raundu. Yedi raunt, ikişer buçuk dakika.",
+"say": "Sıradaki: Tekme raundu. Yedi raunt, ikişer buçuk dakika.",
+"ms": 2933,
+"measured": true
+},
+"c6e3ec2539f5": {
+"text": "Yumuşak zeminde veya minderde çalış. Dalış savunması ne kadar hızlıysa o kadar etkilidir; tepki süresi çalış.",
+"say": "Yumuşak zeminde veya minderde çalış. Dalış savunması ne kadar hızlıysa o kadar etkilidir; tepki süresi çalış.",
+"ms": 5343,
+"measured": true
+},
 "c742067df72a": {
 "text": "Kondisyon devresi: temiz form, düzenli nefes.",
 "say": "Kondisyon devresi: temiz form, düzenli nefes.",
@@ -6285,12 +6399,6 @@
 "ms": 3976,
 "measured": true
 },
-"ccd98bf8cd64": {
-"text": "Çift Bacak Dalışı: gücü kollarından değil, bacaklarının itişinden al.",
-"say": "Çift Bacak Dalışı: gücü kollarından değil, bacaklarının itişinden al.",
-"ms": 4376,
-"measured": true
-},
 "cd17bd21e0f8": {
 "text": "Sık yapılan hata: elleri düşürmek. Buna dikkat et.",
 "say": "Sık yapılan hata: elleri düşürmek. Buna dikkat et.",
@@ -6319,12 +6427,6 @@
 "text": "Harika, devam ediyoruz! Bir dakika dinlen.",
 "say": "Harika, devam ediyoruz! Bir dakika dinlen.",
 "ms": 2506,
-"measured": true
-},
-"cdbf4c6ab92d": {
-"text": "Tek Bacak Dalışı: bacağı yakaladıktan sonra hemen kendi kalçanı altına getir.",
-"say": "Tek Bacak Dalışı: bacağı yakaladıktan sonra hemen kendi kalçanı altına getir.",
-"ms": 3716,
 "measured": true
 },
 "ce10e67b3202": {
@@ -6405,12 +6507,6 @@
 "ms": 2836,
 "measured": true
 },
-"d225567d134b": {
-"text": "Her tekrarda yön değiştir.",
-"say": "Her tekrarda yön değiştir.",
-"ms": 1676,
-"measured": true
-},
 "d2a54634a6e7": {
 "text": "Sıradaki gün: Köprü. Görüşmek üzere!",
 "say": "Sıradaki gün: Köprü. Görüşmek üzere!",
@@ -6441,10 +6537,10 @@
 "ms": 4866,
 "measured": true
 },
-"d3032968748b": {
-"text": "Dalış Savunması: dalış savunması ne kadar hızlıysa o kadar etkilidir; tepki süresi çalış.",
-"say": "Dalış Savunması: dalış savunması ne kadar hızlıysa o kadar etkilidir; tepki süresi çalış.",
-"ms": 4650,
+"d32cf1c22d3a": {
+"text": "Sıradaki: Dalış alıştırması. Üç raunt, ikişer buçuk dakika.",
+"say": "Sıradaki: Dalış alıştırması. Üç raunt, ikişer buçuk dakika.",
+"ms": 3679,
 "measured": true
 },
 "d32e1db7a53c": {
@@ -6529,6 +6625,12 @@
 "text": "Sıradaki gün: Tüm Silahlar. Görüşmek üzere!",
 "say": "Sıradaki gün: Tüm Silahlar. Görüşmek üzere!",
 "ms": 2736,
+"measured": true
+},
+"d569c3f2a3e9": {
+"text": "Sıradaki: Dalış alıştırması. Beş raunt, ikişer buçuk dakika.",
+"say": "Sıradaki: Dalış alıştırması. Beş raunt, ikişer buçuk dakika.",
+"ms": 3642,
 "measured": true
 },
 "d59cc61571b7": {
@@ -6705,12 +6807,6 @@
 "ms": 3846,
 "measured": true
 },
-"db62d279a39b": {
-"text": "Sıradaki: Esneme. Bir tur, üç hareket.",
-"say": "Sıradaki: Esneme. Bir tur, üç hareket.",
-"ms": 2886,
-"measured": true
-},
 "db9331064290": {
 "text": "Teknik çalışma: Tek Bacak Dalışı ve Çift Bacak Dalışı. Yavaş ve doğru; hız sonra gelir.",
 "say": "Teknik çalışma: Tek Bacak Dalışı ve Çift Bacak Dalışı. Yavaş ve doğru; hız sonra gelir.",
@@ -6721,6 +6817,12 @@
 "text": "Teknik çalışma: Orta Blok ve Arka Duruş. Yavaş ve doğru; hız sonra gelir.",
 "say": "Teknik çalışma: Orta Blok ve Arka Duruş. Yavaş ve doğru; hız sonra gelir.",
 "ms": 3816,
+"measured": true
+},
+"dc0edd21268a": {
+"text": "Tek Bacak Dalışı: partnersiz yalnızca giriş kalıbını çalış; bitirişi antrenör gözetiminde partnerle öğren.",
+"say": "Tek Bacak Dalışı: partnersiz yalnızca giriş kalıbını çalış; bitirişi antrenör gözetiminde partnerle öğren.",
+"ms": 5015,
 "measured": true
 },
 "dc3476819076": {
@@ -6825,6 +6927,12 @@
 "ms": 4126,
 "measured": true
 },
+"df94508b2189": {
+"text": "Güzel, bu bölüm tamam! Elli saniye dinlen.",
+"say": "Güzel, bu bölüm tamam! Elli saniye dinlen.",
+"ms": 2333,
+"measured": true
+},
 "df9e70b1ddd6": {
 "text": "Tebrikler! Gün yirmi dokuz tamamlandı.",
 "say": "Tebrikler! Gün yirmi dokuz tamamlandı.",
@@ -6853,6 +6961,12 @@
 "text": "Arka ayak döner, kalça önce; sol eldiven yanakta kalır.",
 "say": "Arka ayak döner, kalça önce; sol eldiven yanakta kalır.",
 "ms": 3476,
+"measured": true
+},
+"e09c79b893f6": {
+"text": "Köprü: kalçayı yukarı it; ağırlık ayaklar, omuzlar ve ellerde kalsın.",
+"say": "Köprü: kalçayı yukarı it; ağırlık ayaklar, omuzlar ve ellerde kalsın.",
+"ms": 3766,
 "measured": true
 },
 "e0a935a0a210": {
@@ -7065,6 +7179,12 @@
 "ms": 1986,
 "measured": true
 },
+"e8d1e859a77d": {
+"text": "Sıradaki: Dalış alıştırması. Yedi raunt, ikişer buçuk dakika.",
+"say": "Sıradaki: Dalış alıştırması. Yedi raunt, ikişer buçuk dakika.",
+"ms": 3126,
+"measured": true
+},
 "e9430f551d52": {
 "text": "Avuçlarla yeri iterek yukarı çık.",
 "say": "Avuçlarla yeri iterek yukarı çık.",
@@ -7105,12 +7225,6 @@
 "text": "Ön ayak ucunda dönerek sol kroşeyi at.",
 "say": "Ön ayak ucunda dönerek sol kroşeyi at.",
 "ms": 2616,
-"measured": true
-},
-"ea8883f11213": {
-"text": "Arka Bacak Esnetme, kırk saniye. Başla!",
-"say": "Arka Bacak Esnetme, kırk saniye. Başla!",
-"ms": 2566,
 "measured": true
 },
 "eabe309d456b": {
@@ -7329,10 +7443,10 @@
 "ms": 2836,
 "measured": true
 },
-"ef76b93243a4": {
-"text": "Sıradaki: Dalış alıştırması. Beş raunt, üçer dakika.",
-"say": "Sıradaki: Dalış alıştırması. Beş raunt, üçer dakika.",
-"ms": 3636,
+"ef7e3ba8665a": {
+"text": "Sıradaki: Torba. Beş raunt, ikişer buçuk dakika.",
+"say": "Sıradaki: Torba. Beş raunt, ikişer buçuk dakika.",
+"ms": 3009,
 "measured": true
 },
 "ef9c17c38e81": {
@@ -7365,12 +7479,6 @@
 "ms": 2456,
 "measured": true
 },
-"f01dee51c281": {
-"text": "İp Atlama, bir dakika. Başla!",
-"say": "İp Atlama, bir dakika. Başla!",
-"ms": 1916,
-"measured": true
-},
 "f084b4a4384b": {
 "text": "Kombinasyon: Sol Direk – Sağ Direk – Alçak Tekme: ön ayakla dışa açılıp arka bacakla alçak tekmeyi bitir.",
 "say": "Kombinasyon: Sol Direk, Sağ Direk, Alçak Tekme: ön ayakla dışa açılıp arka bacakla alçak tekmeyi bitir.",
@@ -7387,6 +7495,12 @@
 "text": "Bugünün konusu: köprü.",
 "say": "Bugünün konusu: köprü.",
 "ms": 1536,
+"measured": true
+},
+"f10ad1fb7fb6": {
+"text": "Sıradaki: Torba. Dört raunt, üçer dakika.",
+"say": "Sıradaki: Torba. Dört raunt, üçer dakika.",
+"ms": 3022,
 "measured": true
 },
 "f139dec828ca": {
@@ -7527,22 +7641,10 @@
 "ms": 4046,
 "measured": true
 },
-"f8498917d964": {
-"text": "Alt pozisyondan bir ayağını öne koy.",
-"say": "Alt pozisyondan bir ayağını öne koy.",
-"ms": 2476,
-"measured": true
-},
 "f84ad3589c97": {
 "text": "Sağ direkle kalça ve arka ayağı döndür.",
 "say": "Sağ direkle kalça ve arka ayağı döndür.",
 "ms": 2536,
-"measured": true
-},
-"f859ba9d348c": {
-"text": "3 dakikalık raundlarda saldırı ve savunma bir arada.",
-"say": "Üç dakikalık raundlarda saldırı ve savunma bir arada.",
-"ms": 2826,
 "measured": true
 },
 "f8c3d20a635a": {
@@ -7561,12 +7663,6 @@
 "text": "Form devresi: Şınav ve Mekik. Hız değil, kontrol.",
 "say": "Form devresi: Şınav ve Mekik. Hız değil, kontrol.",
 "ms": 3426,
-"measured": true
-},
-"f8ebf6ba4f92": {
-"text": "Kalça ve gövde öne dönük.",
-"say": "Kalça ve gövde öne dönük.",
-"ms": 1946,
 "measured": true
 },
 "f91822dce16d": {
@@ -7677,12 +7773,6 @@
 "ms": 2006,
 "measured": true
 },
-"fcbda632d9f9": {
-"text": "Yükseklik zamanla gelir; önce orta tekmeyi oturt.",
-"say": "Yükseklik zamanla gelir; önce orta tekmeyi oturt.",
-"ms": 2986,
-"measured": true
-},
 "fccc8eb8664a": {
 "text": "Yorulunca dizden şınava geç ama durma.",
 "say": "Yorulunca dizden şınava geç ama durma.",
@@ -7783,6 +7873,18 @@
 "text": "Sol–Sağ Direk: sağ direkle kalça ve arka ayağı döndür.",
 "say": "Sol, Sağ Direk: sağ direkle kalça ve arka ayağı döndür.",
 "ms": 3866,
+"measured": true
+},
+"ff3dc7d71443": {
+"text": "Sıradaki: Torba. Üç raunt, ikişer dakika.",
+"say": "Sıradaki: Torba. Üç raunt, ikişer dakika.",
+"ms": 4711,
+"measured": true
+},
+"ff3f35af746a": {
+"text": "Ön Bacak Esnetme, otuz saniye. Başla!",
+"say": "Ön Bacak Esnetme, otuz saniye. Başla!",
+"ms": 1980,
 "measured": true
 },
 "ff8f7e6e5abf": {

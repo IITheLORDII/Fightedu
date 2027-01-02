@@ -15,6 +15,11 @@ dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
         google()
+        // Google'ın resmi Maven Central aynası: Maven Central büyük dosyalarda (ör. Robolectric çalışma
+        // zamanı) sık sık 429 "Too Many Requests" döndürüyor; içerik aynı, bulunamayan Central'dan alınır
+        maven("https://maven-central.storage-download.googleapis.com/maven2/") {
+            name = "MavenCentralGoogleMirror"
+        }
         mavenCentral()
     }
 }

@@ -4,8 +4,10 @@ import android.content.Context
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 import com.fightedu.appContainer
+import com.fightedu.core.domain.ChallengeCalendar
 import com.fightedu.core.domain.ChallengeDay
 import com.fightedu.core.domain.ChallengeProgress
+import com.fightedu.core.domain.Maintenance
 import com.fightedu.core.domain.PlanConfig
 import java.time.LocalDate
 
@@ -19,17 +21,26 @@ class ReminderWorker(context: Context, params: WorkerParameters) : CoroutineWork
         if (!plan.reminderEnabled) return Result.success()
         if (LocalDate.now().dayOfWeek !in PlanConfig.maskToDays(plan.daysMask)) return Result.success()
         val program = container.content.program(plan.sportId) ?: return Result.success()
-        val progress = ChallengeProgress(
-            program,
-            repo.completedKeysNow(userId, plan.sportId),
-            repo.activityDaysNow(userId),
-        )
+        val keys = repo.completedKeysNow(userId, plan.sportId)
+        val activity = repo.activityDaysNow(userId)
+        val progress = ChallengeProgress(program, keys, activity)
         if (progress.trainedToday) return Result.success() // bugün zaten çalıştı
-        val next = progress.current ?: return Result.success()
         val sport = container.content.sport(plan.sportId)?.name.orEmpty()
+        val next = progress.current
+        if (next == null) {
+            // meydan okuma bitti: bakım modu, haftalık hedef tamamlanmadıysa hatırlat
+            if (Maintenance.weekGoalMet(activity)) return Result.success()
+            val m = Maintenance.next(program, keys) ?: return Result.success()
+            ReminderNotifications.show(
+                applicationContext,
+                "$sport · Bakım antrenmanı: ${m.title}. Bu hafta ${Maintenance.daysThisWeek(activity)}/" +
+                    "${Maintenance.PER_WEEK}; seviyeni koru!",
+            )
+            return Result.success()
+        }
         val text = when (next) {
-            is ChallengeDay.Workout -> "$sport · Gün ${next.number}/30: ${next.training.title}. Antrenmanın seni bekliyor!"
-            is ChallengeDay.Rest -> "$sport · Gün ${next.number}/30 dinlenme günü. 8 dakikalık esneme ister misin?"
+            is ChallengeDay.Workout -> "$sport · Gün ${next.number}/${ChallengeCalendar.LENGTH}: ${next.training.title}. Antrenmanın seni bekliyor!"
+            is ChallengeDay.Rest -> "$sport · Gün ${next.number}/${ChallengeCalendar.LENGTH} dinlenme günü. 8 dakikalık esneme ister misin?"
         }
         val streak = progress.currentStreak
         ReminderNotifications.show(applicationContext, if (streak > 1) "$text 🔥 $streak günlük serini bozma." else text)

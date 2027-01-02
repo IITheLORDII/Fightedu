@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
+import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 import com.fightedu.core.voice.VoiceScript
@@ -20,7 +21,12 @@ class VoicePlayer(context: Context, private val focus: AudioFocus) {
         )
         addListener(object : Player.Listener {
             override fun onPlaybackStateChanged(state: Int) {
-                if (state == Player.STATE_ENDED) focus.release()
+                if (state == Player.STATE_ENDED) focus.release(this@VoicePlayer)
+            }
+
+            // bozuk/eksik dosyada oynatıcı durur; odak bırakılmazsa kullanıcının müziği kısık kalır
+            override fun onPlayerError(error: PlaybackException) {
+                focus.release(this@VoicePlayer)
             }
         })
     }
@@ -39,18 +45,18 @@ class VoicePlayer(context: Context, private val focus: AudioFocus) {
         } else {
             player.addMediaItems(items)
         }
-        focus.acquire()
+        focus.acquire(this)
         player.playWhenReady = true
     }
 
     fun stop() {
         player.stop()
         player.clearMediaItems()
-        focus.release()
+        focus.release(this)
     }
 
     fun release() {
         player.release()
-        focus.release()
+        focus.release(this)
     }
 }

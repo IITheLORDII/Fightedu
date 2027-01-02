@@ -476,7 +476,7 @@ def unit(v):
 def encode(frame_dir, mp4, poster_src, poster, fps=30):
     os.makedirs(os.path.dirname(mp4), exist_ok=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(fps), "-i",
-                    os.path.join(frame_dir, "%04d.png"), "-c:v", "libx264", "-preset", "slow", "-crf", "21",
+                    os.path.join(frame_dir, "%04d.png"), "-c:v", "libx264", "-preset", "slow", "-crf", "26",  # 26: görünür fark yok, dosya ~yarı boyut
                     "-profile:v", "main", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an", mp4], check=True)
     os.makedirs(os.path.dirname(poster), exist_ok=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", poster_src, "-vf", "scale=320:-1",

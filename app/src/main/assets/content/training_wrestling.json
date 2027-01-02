@@ -36,15 +36,15 @@
      "kind": "warmup",
      "title": "Isınma",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 60,
+     "rounds": 2,
+     "work": 45,
      "rest": 15,
      "moves": [
       "gen_jog",
       "gen_arm_circles",
-      "gen_jump_rope"
+      "gen_squat"
      ],
-     "cue": "Isınma: yerinde koşu, kol çevirme ve ip."
+     "cue": "Isınma: yerinde koşu, kol çevirme ve yavaş çömelme. Eklemleri zorlamadan aç."
     },
     {
      "kind": "technique",
@@ -80,7 +80,7 @@
      "kind": "drill",
      "title": "Dalış alıştırması",
      "mode": "round",
-     "rounds": 4,
+     "rounds": 2,
      "work": 120,
      "rest": 45,
      "moves": [
@@ -91,13 +91,13 @@
       "wr_level_change",
       "wr_stance"
      ],
-     "cue": "Dalış alıştırması: 4 raunt. Komut gelince o tekniği at, aralarda ayak oyunu."
+     "cue": "Dalış alıştırması: 2 raunt. İlk gün: tempoyu düşük tut, tekniği ve süreleri tanı."
     },
     {
      "kind": "conditioning",
      "title": "Kondisyon",
      "mode": "circuit",
-     "rounds": 2,
+     "rounds": 1,
      "work": 40,
      "rest": 20,
      "moves": [
@@ -111,8 +111,8 @@
      "kind": "cooldown",
      "title": "Esneme",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 40,
+     "rounds": 2,
+     "work": 30,
      "rest": 10,
      "moves": [
       "gen_stretch_shoulder",
@@ -132,15 +132,15 @@
      "kind": "warmup",
      "title": "Isınma",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 60,
+     "rounds": 2,
+     "work": 45,
      "rest": 15,
      "moves": [
       "gen_jog",
       "gen_arm_circles",
-      "gen_jump_rope"
+      "gen_squat"
      ],
-     "cue": "Isınma: yerinde koşu, kol çevirme ve ip."
+     "cue": "Isınma: yerinde koşu, kol çevirme ve yavaş çömelme. Eklemleri zorlamadan aç."
     },
     {
      "kind": "technique",
@@ -206,8 +206,8 @@
      "kind": "cooldown",
      "title": "Esneme",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 40,
+     "rounds": 2,
+     "work": 30,
      "rest": 10,
      "moves": [
       "gen_stretch_shoulder",
@@ -227,15 +227,15 @@
      "kind": "warmup",
      "title": "Isınma",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 60,
+     "rounds": 2,
+     "work": 45,
      "rest": 15,
      "moves": [
       "gen_jog",
       "gen_arm_circles",
-      "gen_jump_rope"
+      "gen_squat"
      ],
-     "cue": "Isınma: yerinde koşu, kol çevirme ve ip."
+     "cue": "Isınma: yerinde koşu, kol çevirme ve yavaş çömelme. Eklemleri zorlamadan aç."
     },
     {
      "kind": "technique",
@@ -302,8 +302,8 @@
      "kind": "cooldown",
      "title": "Esneme",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 40,
+     "rounds": 2,
+     "work": 30,
      "rest": 10,
      "moves": [
       "gen_stretch_shoulder",
@@ -323,15 +323,15 @@
      "kind": "warmup",
      "title": "Isınma",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 60,
+     "rounds": 2,
+     "work": 45,
      "rest": 15,
      "moves": [
       "gen_jog",
       "gen_arm_circles",
-      "gen_jump_rope"
+      "gen_squat"
      ],
-     "cue": "Isınma: yerinde koşu, kol çevirme ve ip."
+     "cue": "Isınma: yerinde koşu, kol çevirme ve yavaş çömelme. Eklemleri zorlamadan aç."
     },
     {
      "kind": "technique",
@@ -367,7 +367,7 @@
      "kind": "drill",
      "title": "Dalış alıştırması",
      "mode": "round",
-     "rounds": 4,
+     "rounds": 2,
      "work": 120,
      "rest": 45,
      "moves": [
@@ -378,13 +378,13 @@
       "wr_level_change",
       "wr_penetration"
      ],
-     "cue": "Dalış alıştırması: 4 raunt. Komut gelince o tekniği at, aralarda ayak oyunu."
+     "cue": "Hafif gün: 2 raunt, tempo yüzde yetmiş. Tekniğe odaklan, zorlanma."
     },
     {
      "kind": "conditioning",
      "title": "Kondisyon",
      "mode": "circuit",
-     "rounds": 2,
+     "rounds": 1,
      "work": 40,
      "rest": 20,
      "moves": [
@@ -398,8 +398,8 @@
      "kind": "cooldown",
      "title": "Esneme",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 40,
+     "rounds": 2,
+     "work": 30,
      "rest": 10,
      "moves": [
       "gen_stretch_shoulder",
@@ -419,15 +419,15 @@
      "kind": "warmup",
      "title": "Isınma",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 60,
+     "rounds": 2,
+     "work": 45,
      "rest": 15,
      "moves": [
       "gen_jog",
       "gen_arm_circles",
-      "gen_jump_rope"
+      "gen_squat"
      ],
-     "cue": "Isınma: yerinde koşu, kol çevirme ve ip."
+     "cue": "Isınma: yerinde koşu, kol çevirme ve yavaş çömelme. Eklemleri zorlamadan aç."
     },
     {
      "kind": "technique",
@@ -496,8 +496,8 @@
      "kind": "cooldown",
      "title": "Esneme",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 40,
+     "rounds": 2,
+     "work": 30,
      "rest": 10,
      "moves": [
       "gen_stretch_shoulder",
@@ -517,15 +517,15 @@
      "kind": "warmup",
      "title": "Isınma",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 60,
+     "rounds": 2,
+     "work": 45,
      "rest": 15,
      "moves": [
       "gen_jog",
       "gen_arm_circles",
-      "gen_jump_rope"
+      "gen_squat"
      ],
-     "cue": "Isınma: yerinde koşu, kol çevirme ve ip."
+     "cue": "Isınma: yerinde koşu, kol çevirme ve yavaş çömelme. Eklemleri zorlamadan aç."
     },
     {
      "kind": "shadow",
@@ -581,8 +581,8 @@
      "kind": "cooldown",
      "title": "Esneme",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 40,
+     "rounds": 2,
+     "work": 30,
      "rest": 10,
      "moves": [
       "gen_stretch_shoulder",
@@ -602,15 +602,15 @@
      "kind": "warmup",
      "title": "Isınma",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 60,
+     "rounds": 2,
+     "work": 45,
      "rest": 15,
      "moves": [
       "gen_jog",
       "gen_arm_circles",
-      "gen_jump_rope"
+      "gen_squat"
      ],
-     "cue": "Isınma: yerinde koşu, kol çevirme ve ip."
+     "cue": "Isınma: yerinde koşu, kol çevirme ve yavaş çömelme. Eklemleri zorlamadan aç."
     },
     {
      "kind": "technique",
@@ -678,8 +678,8 @@
      "kind": "cooldown",
      "title": "Esneme",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 40,
+     "rounds": 2,
+     "work": 30,
      "rest": 10,
      "moves": [
       "gen_stretch_shoulder",
@@ -699,15 +699,15 @@
      "kind": "warmup",
      "title": "Isınma",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 60,
+     "rounds": 2,
+     "work": 45,
      "rest": 15,
      "moves": [
       "gen_jog",
       "gen_arm_circles",
-      "gen_jump_rope"
+      "gen_squat"
      ],
-     "cue": "Isınma: yerinde koşu, kol çevirme ve ip."
+     "cue": "Isınma: yerinde koşu, kol çevirme ve yavaş çömelme. Eklemleri zorlamadan aç."
     },
     {
      "kind": "technique",
@@ -775,8 +775,8 @@
      "kind": "cooldown",
      "title": "Esneme",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 40,
+     "rounds": 2,
+     "work": 30,
      "rest": 10,
      "moves": [
       "gen_stretch_shoulder",
@@ -796,15 +796,15 @@
      "kind": "warmup",
      "title": "Isınma",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 60,
+     "rounds": 2,
+     "work": 45,
      "rest": 15,
      "moves": [
       "gen_jog",
       "gen_arm_circles",
-      "gen_jump_rope"
+      "gen_squat"
      ],
-     "cue": "Isınma: yerinde koşu, kol çevirme ve ip."
+     "cue": "Isınma: yerinde koşu, kol çevirme ve yavaş çömelme. Eklemleri zorlamadan aç."
     },
     {
      "kind": "technique",
@@ -874,8 +874,8 @@
      "kind": "cooldown",
      "title": "Esneme",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 40,
+     "rounds": 2,
+     "work": 30,
      "rest": 10,
      "moves": [
       "gen_stretch_shoulder",
@@ -895,15 +895,15 @@
      "kind": "warmup",
      "title": "Isınma",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 60,
+     "rounds": 2,
+     "work": 45,
      "rest": 15,
      "moves": [
       "gen_jog",
       "gen_arm_circles",
-      "gen_jump_rope"
+      "gen_squat"
      ],
-     "cue": "Isınma: yerinde koşu, kol çevirme ve ip."
+     "cue": "Isınma: yerinde koşu, kol çevirme ve yavaş çömelme. Eklemleri zorlamadan aç."
     },
     {
      "kind": "technique",
@@ -940,7 +940,7 @@
      "kind": "drill",
      "title": "Dalış alıştırması",
      "mode": "round",
-     "rounds": 5,
+     "rounds": 3,
      "work": 120,
      "rest": 45,
      "moves": [
@@ -952,13 +952,13 @@
       "wr_double_leg",
       "wr_level_change"
      ],
-     "cue": "Dalış alıştırması: 5 raunt. Komut gelince o tekniği at, aralarda ayak oyunu."
+     "cue": "Hafif gün: 3 raunt, tempo yüzde yetmiş. Tekniğe odaklan, zorlanma."
     },
     {
      "kind": "conditioning",
      "title": "Kondisyon",
      "mode": "circuit",
-     "rounds": 2,
+     "rounds": 1,
      "work": 40,
      "rest": 20,
      "moves": [
@@ -972,8 +972,8 @@
      "kind": "cooldown",
      "title": "Esneme",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 40,
+     "rounds": 2,
+     "work": 30,
      "rest": 10,
      "moves": [
       "gen_stretch_shoulder",
@@ -993,15 +993,15 @@
      "kind": "warmup",
      "title": "Isınma",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 60,
+     "rounds": 2,
+     "work": 45,
      "rest": 15,
      "moves": [
       "gen_jog",
       "gen_arm_circles",
-      "gen_jump_rope"
+      "gen_squat"
      ],
-     "cue": "Isınma: yerinde koşu, kol çevirme ve ip."
+     "cue": "Isınma: yerinde koşu, kol çevirme ve yavaş çömelme. Eklemleri zorlamadan aç."
     },
     {
      "kind": "technique",
@@ -1070,8 +1070,8 @@
      "kind": "cooldown",
      "title": "Esneme",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 40,
+     "rounds": 2,
+     "work": 30,
      "rest": 10,
      "moves": [
       "gen_stretch_shoulder",
@@ -1091,15 +1091,15 @@
      "kind": "warmup",
      "title": "Isınma",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 60,
+     "rounds": 2,
+     "work": 45,
      "rest": 15,
      "moves": [
       "gen_jog",
       "gen_arm_circles",
-      "gen_jump_rope"
+      "gen_squat"
      ],
-     "cue": "Isınma: yerinde koşu, kol çevirme ve ip."
+     "cue": "Isınma: yerinde koşu, kol çevirme ve yavaş çömelme. Eklemleri zorlamadan aç."
     },
     {
      "kind": "shadow",
@@ -1157,8 +1157,8 @@
      "kind": "cooldown",
      "title": "Esneme",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 40,
+     "rounds": 2,
+     "work": 30,
      "rest": 10,
      "moves": [
       "gen_stretch_shoulder",
@@ -1178,15 +1178,15 @@
      "kind": "warmup",
      "title": "Isınma",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 60,
+     "rounds": 2,
+     "work": 45,
      "rest": 15,
      "moves": [
       "gen_jog",
       "gen_arm_circles",
-      "gen_jump_rope"
+      "gen_squat"
      ],
-     "cue": "Isınma: yerinde koşu, kol çevirme ve ip."
+     "cue": "Isınma: yerinde koşu, kol çevirme ve yavaş çömelme. Eklemleri zorlamadan aç."
     },
     {
      "kind": "technique",
@@ -1207,8 +1207,8 @@
      "title": "Gölge",
      "mode": "round",
      "rounds": 2,
-     "work": 180,
-     "rest": 60,
+     "work": 150,
+     "rest": 50,
      "moves": [
       "wr_shadow"
      ],
@@ -1224,8 +1224,8 @@
      "title": "Dalış alıştırması",
      "mode": "round",
      "rounds": 5,
-     "work": 180,
-     "rest": 60,
+     "work": 150,
+     "rest": 50,
      "moves": [
       "wr_hand_fight"
      ],
@@ -1254,8 +1254,8 @@
      "kind": "cooldown",
      "title": "Esneme",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 40,
+     "rounds": 2,
+     "work": 30,
      "rest": 10,
      "moves": [
       "gen_stretch_shoulder",
@@ -1275,15 +1275,15 @@
      "kind": "warmup",
      "title": "Isınma",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 60,
+     "rounds": 2,
+     "work": 45,
      "rest": 15,
      "moves": [
       "gen_jog",
       "gen_arm_circles",
-      "gen_jump_rope"
+      "gen_squat"
      ],
-     "cue": "Isınma: yerinde koşu, kol çevirme ve ip."
+     "cue": "Isınma: yerinde koşu, kol çevirme ve yavaş çömelme. Eklemleri zorlamadan aç."
     },
     {
      "kind": "technique",
@@ -1304,8 +1304,8 @@
      "title": "Gölge",
      "mode": "round",
      "rounds": 2,
-     "work": 180,
-     "rest": 60,
+     "work": 150,
+     "rest": 50,
      "moves": [
       "wr_shadow"
      ],
@@ -1321,8 +1321,8 @@
      "title": "Dalış alıştırması",
      "mode": "round",
      "rounds": 5,
-     "work": 180,
-     "rest": 60,
+     "work": 150,
+     "rest": 50,
      "moves": [
       "wr_snap_down",
       "wr_hand_fight"
@@ -1352,8 +1352,8 @@
      "kind": "cooldown",
      "title": "Esneme",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 40,
+     "rounds": 2,
+     "work": 30,
      "rest": 10,
      "moves": [
       "gen_stretch_shoulder",
@@ -1373,15 +1373,15 @@
      "kind": "warmup",
      "title": "Isınma",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 60,
+     "rounds": 2,
+     "work": 45,
      "rest": 15,
      "moves": [
       "gen_jog",
       "gen_arm_circles",
-      "gen_jump_rope"
+      "gen_squat"
      ],
-     "cue": "Isınma: yerinde koşu, kol çevirme ve ip."
+     "cue": "Isınma: yerinde koşu, kol çevirme ve yavaş çömelme. Eklemleri zorlamadan aç."
     },
     {
      "kind": "technique",
@@ -1402,8 +1402,8 @@
      "title": "Gölge",
      "mode": "round",
      "rounds": 2,
-     "work": 180,
-     "rest": 60,
+     "work": 150,
+     "rest": 50,
      "moves": [
       "wr_shadow"
      ],
@@ -1419,8 +1419,8 @@
      "title": "Dalış alıştırması",
      "mode": "round",
      "rounds": 5,
-     "work": 180,
-     "rest": 60,
+     "work": 150,
+     "rest": 50,
      "moves": [
       "wr_shadow"
      ],
@@ -1450,8 +1450,8 @@
      "kind": "cooldown",
      "title": "Esneme",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 40,
+     "rounds": 2,
+     "work": 30,
      "rest": 10,
      "moves": [
       "gen_stretch_shoulder",
@@ -1471,15 +1471,15 @@
      "kind": "warmup",
      "title": "Isınma",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 60,
+     "rounds": 2,
+     "work": 45,
      "rest": 15,
      "moves": [
       "gen_jog",
       "gen_arm_circles",
-      "gen_jump_rope"
+      "gen_squat"
      ],
-     "cue": "Isınma: yerinde koşu, kol çevirme ve ip."
+     "cue": "Isınma: yerinde koşu, kol çevirme ve yavaş çömelme. Eklemleri zorlamadan aç."
     },
     {
      "kind": "technique",
@@ -1500,8 +1500,8 @@
      "title": "Gölge",
      "mode": "round",
      "rounds": 2,
-     "work": 180,
-     "rest": 60,
+     "work": 150,
+     "rest": 50,
      "moves": [
       "wr_shadow"
      ],
@@ -1516,9 +1516,9 @@
      "kind": "drill",
      "title": "Dalış alıştırması",
      "mode": "round",
-     "rounds": 5,
-     "work": 180,
-     "rest": 60,
+     "rounds": 3,
+     "work": 150,
+     "rest": 50,
      "moves": [
       "wr_stand_up",
       "wr_sit_out"
@@ -1528,13 +1528,13 @@
       "wr_stand_up",
       "wr_bridge"
      ],
-     "cue": "Dalış alıştırması: 5 raunt. Komut gelince o tekniği at, aralarda ayak oyunu."
+     "cue": "Hafif gün: 3 raunt, tempo yüzde yetmiş. Tekniğe odaklan, zorlanma."
     },
     {
      "kind": "conditioning",
      "title": "Kondisyon",
      "mode": "circuit",
-     "rounds": 3,
+     "rounds": 1,
      "work": 40,
      "rest": 20,
      "moves": [
@@ -1548,8 +1548,8 @@
      "kind": "cooldown",
      "title": "Esneme",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 40,
+     "rounds": 2,
+     "work": 30,
      "rest": 10,
      "moves": [
       "gen_stretch_shoulder",
@@ -1569,15 +1569,15 @@
      "kind": "warmup",
      "title": "Isınma",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 60,
+     "rounds": 2,
+     "work": 45,
      "rest": 15,
      "moves": [
       "gen_jog",
       "gen_arm_circles",
-      "gen_jump_rope"
+      "gen_squat"
      ],
-     "cue": "Isınma: yerinde koşu, kol çevirme ve ip."
+     "cue": "Isınma: yerinde koşu, kol çevirme ve yavaş çömelme. Eklemleri zorlamadan aç."
     },
     {
      "kind": "technique",
@@ -1598,8 +1598,8 @@
      "title": "Gölge",
      "mode": "round",
      "rounds": 2,
-     "work": 180,
-     "rest": 60,
+     "work": 150,
+     "rest": 50,
      "moves": [
       "wr_shadow"
      ],
@@ -1615,8 +1615,8 @@
      "title": "Dalış alıştırması",
      "mode": "round",
      "rounds": 5,
-     "work": 180,
-     "rest": 60,
+     "work": 150,
+     "rest": 50,
      "moves": [
       "wr_sprawl",
       "wr_double_leg"
@@ -1646,8 +1646,8 @@
      "kind": "cooldown",
      "title": "Esneme",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 40,
+     "rounds": 2,
+     "work": 30,
      "rest": 10,
      "moves": [
       "gen_stretch_shoulder",
@@ -1667,23 +1667,23 @@
      "kind": "warmup",
      "title": "Isınma",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 60,
+     "rounds": 2,
+     "work": 45,
      "rest": 15,
      "moves": [
       "gen_jog",
       "gen_arm_circles",
-      "gen_jump_rope"
+      "gen_squat"
      ],
-     "cue": "Isınma: yerinde koşu, kol çevirme ve ip."
+     "cue": "Isınma: yerinde koşu, kol çevirme ve yavaş çömelme. Eklemleri zorlamadan aç."
     },
     {
      "kind": "shadow",
      "title": "Gölge",
      "mode": "round",
      "rounds": 2,
-     "work": 180,
-     "rest": 60,
+     "work": 150,
+     "rest": 50,
      "moves": [
       "wr_shadow"
      ],
@@ -1701,8 +1701,8 @@
      "title": "Dalış alıştırması",
      "mode": "round",
      "rounds": 7,
-     "work": 180,
-     "rest": 60,
+     "work": 150,
+     "rest": 50,
      "moves": [
       "wr_shadow",
       "wr_snap_down"
@@ -1735,8 +1735,8 @@
      "kind": "cooldown",
      "title": "Esneme",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 40,
+     "rounds": 2,
+     "work": 30,
      "rest": 10,
      "moves": [
       "gen_stretch_shoulder",
@@ -1756,15 +1756,15 @@
      "kind": "warmup",
      "title": "Isınma",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 60,
+     "rounds": 2,
+     "work": 45,
      "rest": 15,
      "moves": [
       "gen_jog",
       "gen_arm_circles",
-      "gen_jump_rope"
+      "gen_squat"
      ],
-     "cue": "Isınma: yerinde koşu, kol çevirme ve ip."
+     "cue": "Isınma: yerinde koşu, kol çevirme ve yavaş çömelme. Eklemleri zorlamadan aç."
     },
     {
      "kind": "technique",
@@ -1821,7 +1821,7 @@
      "kind": "conditioning",
      "title": "Kondisyon",
      "mode": "circuit",
-     "rounds": 3,
+     "rounds": 2,
      "work": 40,
      "rest": 20,
      "moves": [
@@ -1835,8 +1835,8 @@
      "kind": "cooldown",
      "title": "Esneme",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 40,
+     "rounds": 2,
+     "work": 30,
      "rest": 10,
      "moves": [
       "gen_stretch_shoulder",
@@ -1856,15 +1856,15 @@
      "kind": "warmup",
      "title": "Isınma",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 60,
+     "rounds": 2,
+     "work": 45,
      "rest": 15,
      "moves": [
       "gen_jog",
       "gen_arm_circles",
-      "gen_jump_rope"
+      "gen_squat"
      ],
-     "cue": "Isınma: yerinde koşu, kol çevirme ve ip."
+     "cue": "Isınma: yerinde koşu, kol çevirme ve yavaş çömelme. Eklemleri zorlamadan aç."
     },
     {
      "kind": "technique",
@@ -1919,7 +1919,7 @@
      "kind": "conditioning",
      "title": "Kondisyon",
      "mode": "circuit",
-     "rounds": 3,
+     "rounds": 2,
      "work": 40,
      "rest": 20,
      "moves": [
@@ -1933,8 +1933,8 @@
      "kind": "cooldown",
      "title": "Esneme",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 40,
+     "rounds": 2,
+     "work": 30,
      "rest": 10,
      "moves": [
       "gen_stretch_shoulder",
@@ -1954,15 +1954,15 @@
      "kind": "warmup",
      "title": "Isınma",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 60,
+     "rounds": 2,
+     "work": 45,
      "rest": 15,
      "moves": [
       "gen_jog",
       "gen_arm_circles",
-      "gen_jump_rope"
+      "gen_squat"
      ],
-     "cue": "Isınma: yerinde koşu, kol çevirme ve ip."
+     "cue": "Isınma: yerinde koşu, kol çevirme ve yavaş çömelme. Eklemleri zorlamadan aç."
     },
     {
      "kind": "technique",
@@ -2017,7 +2017,7 @@
      "kind": "conditioning",
      "title": "Kondisyon",
      "mode": "circuit",
-     "rounds": 2,
+     "rounds": 1,
      "work": 40,
      "rest": 20,
      "moves": [
@@ -2032,8 +2032,8 @@
      "kind": "cooldown",
      "title": "Esneme",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 40,
+     "rounds": 2,
+     "work": 30,
      "rest": 10,
      "moves": [
       "gen_stretch_shoulder",
@@ -2053,15 +2053,15 @@
      "kind": "warmup",
      "title": "Isınma",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 60,
+     "rounds": 2,
+     "work": 45,
      "rest": 15,
      "moves": [
       "gen_jog",
       "gen_arm_circles",
-      "gen_jump_rope"
+      "gen_squat"
      ],
-     "cue": "Isınma: yerinde koşu, kol çevirme ve ip."
+     "cue": "Isınma: yerinde koşu, kol çevirme ve yavaş çömelme. Eklemleri zorlamadan aç."
     },
     {
      "kind": "technique",
@@ -2100,7 +2100,7 @@
      "kind": "drill",
      "title": "Dalış alıştırması",
      "mode": "round",
-     "rounds": 6,
+     "rounds": 4,
      "work": 180,
      "rest": 60,
      "moves": [
@@ -2113,13 +2113,13 @@
       "wr_sit_out",
       "wr_stand_up"
      ],
-     "cue": "Dalış alıştırması: 6 raunt. Komut gelince o tekniği at, aralarda ayak oyunu."
+     "cue": "Hafif gün: 4 raunt, tempo yüzde yetmiş. Tekniğe odaklan, zorlanma."
     },
     {
      "kind": "conditioning",
      "title": "Kondisyon",
      "mode": "circuit",
-     "rounds": 3,
+     "rounds": 1,
      "work": 40,
      "rest": 20,
      "moves": [
@@ -2133,8 +2133,8 @@
      "kind": "cooldown",
      "title": "Esneme",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 40,
+     "rounds": 2,
+     "work": 30,
      "rest": 10,
      "moves": [
       "gen_stretch_shoulder",
@@ -2154,15 +2154,15 @@
      "kind": "warmup",
      "title": "Isınma",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 60,
+     "rounds": 2,
+     "work": 45,
      "rest": 15,
      "moves": [
       "gen_jog",
       "gen_arm_circles",
-      "gen_jump_rope"
+      "gen_squat"
      ],
-     "cue": "Isınma: yerinde koşu, kol çevirme ve ip."
+     "cue": "Isınma: yerinde koşu, kol çevirme ve yavaş çömelme. Eklemleri zorlamadan aç."
     },
     {
      "kind": "technique",
@@ -2219,7 +2219,7 @@
      "kind": "conditioning",
      "title": "Kondisyon",
      "mode": "circuit",
-     "rounds": 3,
+     "rounds": 2,
      "work": 40,
      "rest": 20,
      "moves": [
@@ -2233,8 +2233,8 @@
      "kind": "cooldown",
      "title": "Esneme",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 40,
+     "rounds": 2,
+     "work": 30,
      "rest": 10,
      "moves": [
       "gen_stretch_shoulder",
@@ -2254,15 +2254,15 @@
      "kind": "warmup",
      "title": "Isınma",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 60,
+     "rounds": 2,
+     "work": 45,
      "rest": 15,
      "moves": [
       "gen_jog",
       "gen_arm_circles",
-      "gen_jump_rope"
+      "gen_squat"
      ],
-     "cue": "Isınma: yerinde koşu, kol çevirme ve ip."
+     "cue": "Isınma: yerinde koşu, kol çevirme ve yavaş çömelme. Eklemleri zorlamadan aç."
     },
     {
      "kind": "shadow",
@@ -2325,8 +2325,8 @@
      "kind": "cooldown",
      "title": "Esneme",
      "mode": "circuit",
-     "rounds": 1,
-     "work": 40,
+     "rounds": 2,
+     "work": 30,
      "rest": 10,
      "moves": [
       "gen_stretch_shoulder",

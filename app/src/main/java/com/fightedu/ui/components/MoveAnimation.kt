@@ -1,8 +1,5 @@
 package com.fightedu.ui.components
 
-import android.content.Context
-import android.graphics.BitmapFactory
-import android.util.LruCache
 import android.view.TextureView
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -26,7 +23,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.Dp
@@ -131,17 +127,5 @@ private fun MoveVideo(asset: String, speed: Float, paused: Boolean, modifier: Mo
     )
 }
 
-/** Kapak resimleri için küçük bellek önbelleği (listelerde tekrar tekrar çözülmesin). */
-private object Posters {
-    private val cache = LruCache<String, ImageBitmap>(48)
-
-    fun cached(asset: String): ImageBitmap? = cache.get(asset)
-
-    fun load(context: Context, asset: String): ImageBitmap? {
-        cache.get(asset)?.let { return it }
-        val bitmap = runCatching {
-            context.assets.open(asset).use { BitmapFactory.decodeStream(it) }
-        }.getOrNull() ?: return null
-        return bitmap.asImageBitmap().also { cache.put(asset, it) }
-    }
-}
+/** Kapak resimleri (320×256) için bellek önbelleği: en fazla ~8 MB (listelerde tekrar tekrar çözülmesin). */
+private val Posters = AssetImageCache(AssetImageCache.budget(fraction = 16, capBytes = 8 * 1024 * 1024))

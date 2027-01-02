@@ -13,19 +13,24 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.normpath(os.path.join(HERE, "..", "..", "app", "src", "main", "assets", "content"))
 
-# evre parametreleri: raunt süresi, raunt dinlenmesi, gölge raunt, ana raunt
+# evre parametreleri: raunt süresi, raunt dinlenmesi, gölge raunt, ana raunt.
+# Raunt süresi kademeli artar (2 -> 2,5 -> 3 dk); yeni başlayan için tek seferde %50'lik sıçrama yapılmaz.
 PHASE = [
     dict(work=120, rest=45, shadow=2, main=4),
     dict(work=120, rest=45, shadow=2, main=5),
-    dict(work=180, rest=60, shadow=2, main=5),
+    dict(work=150, rest=50, shadow=2, main=5),
     dict(work=180, rest=60, shadow=3, main=6),
 ]
+# her evrenin 4. günü hafif gün (yük dalgalanması: art arda ağır günler birikmesin)
+LIGHT_DAY_IN_PHASE = 4
 COND = [
     ["gen_pushup", "gen_squat", "gen_plank"],
     ["gen_burpee", "gen_situp", "gen_squat"],
     ["gen_pushup", "gen_situp", "gen_burpee", "gen_plank"],
 ]
 STRETCH = ["gen_stretch_shoulder", "gen_stretch_hamstring", "gen_stretch_quad"]
+# soğuma: esnemeler iki tur (~4 dk); tek tur (2,5 dk) yeni başlayan için kısaydı
+STRETCH_ROUNDS, STRETCH_WORK, STRETCH_REST = 2, 30, 10
 
 
 def R(kind, title, rounds, work, rest, moves, calls=(), cue=""):
@@ -52,21 +57,35 @@ def minutes(blocks):
     return t / 60
 
 
+def cooldown():
+    return C("cooldown", "Esneme", STRETCH_ROUNDS, STRETCH_WORK, STRETCH_REST, STRETCH,
+             cue="Nefesini yavaşlat, esnemeleri zorlamadan yap.")
+
+
 def day(sport, d, title, focus, tech, calls, main_moves, main_kind, main_title, warm, shadow_move, evaluate=False):
     p = (d - 1) // 6
     ph = PHASE[p]
+    intro = d == 1  # ilk gün: kısa tanışma antrenmanı (~25 dk); süreleri ve akışı öğren
+    light = intro or (not evaluate and (d - 1) % 6 + 1 == LIGHT_DAY_IN_PHASE)
     blocks = [warm(p)]
     if tech and not evaluate:
         blocks.append(R("technique", "Teknik", 3, 60, 30, tech, cue=f"Teknik raundu: {focus}"))
     blocks.append(R("shadow", "Gölge", ph["shadow"], ph["work"], ph["rest"], [shadow_move], calls,
                     cue="Gölge raundu. Komutları dinle, gardını hiç düşürme."))
-    rounds = ph["main"] + (2 if evaluate else 0)
-    blocks.append(R(main_kind, main_title, rounds, ph["work"], ph["rest"], main_moves, calls,
-                    cue=f"{main_title}: {rounds} raunt. Komut gelince o tekniği at, aralarda ayak oyunu."))
+    if intro:
+        rounds = 2
+        main_cue = f"{main_title}: {rounds} raunt. İlk gün: tempoyu düşük tut, tekniği ve süreleri tanı."
+    elif light:
+        rounds = max(2, ph["main"] - 2)
+        main_cue = f"Hafif gün: {rounds} raunt, tempo yüzde yetmiş. Tekniğe odaklan, zorlanma."
+    else:
+        rounds = ph["main"] + (2 if evaluate else 0)
+        main_cue = f"{main_title}: {rounds} raunt. Komut gelince o tekniği at, aralarda ayak oyunu."
+    blocks.append(R(main_kind, main_title, rounds, ph["work"], ph["rest"], main_moves, calls, cue=main_cue))
     cond = COND[(d - 1) % 3]
-    blocks.append(C("conditioning", "Kondisyon", 2 if p < 2 else 3, 40, 20, cond,
+    blocks.append(C("conditioning", "Kondisyon", 1 if light else (2 if p < 2 else 3), 40, 20, cond,
                     cue="Kondisyon devresi: her harekette 40 saniye, temiz form."))
-    blocks.append(C("cooldown", "Esneme", 1, 40, 10, STRETCH, cue="Nefesini yavaşlat, esnemeleri zorlamadan yap."))
+    blocks.append(cooldown())
     m = minutes(blocks)
     # süre bandı: uzun günlerde kondisyonu kısalt
     while m > 58 and blocks[-2]["rounds"] > 1:
@@ -82,18 +101,19 @@ def rope_warm(p):
 
 
 def mobility_warm(p):
-    return C("warmup", "Isınma", 1, 60, 15, ["gen_jog", "gen_arm_circles", "gen_jump_rope"],
-             cue="Isınma: yerinde koşu, kol çevirme ve ip.")
+    # ~6 dk: nabız yükselt, omuzları aç, kalça ve dizleri dinamik çömelmeyle hazırla (iki tur)
+    return C("warmup", "Isınma", 2, 45, 15, ["gen_jog", "gen_arm_circles", "gen_squat"],
+             cue="Isınma: yerinde koşu, kol çevirme ve yavaş çömelme. Eklemleri zorlamadan aç.")
 
 
 PHASE_INFO = {
     "boxing": [("Temeller", "Duruş, ayak oyunu, sol–sağ direk ve temel savunma."),
                ("Kroşe ve Aparkat", "Dört yumruğu tamamla, kafa hareketini ekle."),
-               ("Raunt Temposu", "3 dakikalık raundlarda saldırı ve savunmayı birleştir."),
+               ("Raunt Temposu", "Raundlar 2,5 dakikaya uzar; saldırı ve savunmayı birleştir."),
                ("Ringe Hazırlık", "Kombinasyon akışı, karşı atak ve dayanıklılık.")],
     "kickboxing": [("Temeller", "Duruş, sol–sağ direk, ön tekme ve alçak tekme."),
                    ("Tekme ve Diz", "Orta ve yüksek tekme, diz ve tekme bloğu."),
-                   ("Kombinasyonlar", "Yumruk–tekme zincirleri, 3 dakikalık raundlar."),
+                   ("Kombinasyonlar", "Yumruk–tekme zincirleri, 2,5 dakikalık raundlar."),
                    ("Dövüş Temposu", "Uzun raundlar, karşı atak ve dayanıklılık.")],
     "wrestling": [("Temeller", "Duruş, seviye değiştirme ve penetrasyon."),
                   ("Dalışlar", "Çift ve tek bacak dalışı, dalış savunması."),
@@ -144,7 +164,7 @@ BOXING = [
      ["box_jab", "box_cross"], ["box_jab", "box_combo_12", "box_combo_123", "box_cross"], ["box_jab", "box_combo_12"]),
     ("Dayanıklılık", "Tempo düşmesin: son 30 saniyede sürekli 1-2.",
      ["box_combo_123", "box_parry_block"], ["box_combo_123", "box_parry_block", "box_combo_12"], ["box_combo_123", "box_combo_12"]),
-    ("Değerlendirme 3", "3 dakikalık raundlarda saldırı ve savunma bir arada.",
+    ("Değerlendirme 3", "2,5 dakikalık raundlarda saldırı ve savunma bir arada.",
      None, ["box_combo_123", "box_slip", "box_rear_hook", "box_roll", "box_lead_uppercut"],
      ["box_combo_123", "box_rear_hook"], True),
     ("Tüm Yumruklar", "1'den 6'ya bütün yumruklar; komutları say ve at.",
@@ -200,7 +220,7 @@ KICKBOXING = [
      ["kb_check", "kb_jab_cross"], ["kb_check", "kb_low_kick", "kb_jab_cross", "kb_middle_kick"], ["kb_jab_cross", "kb_low_kick"]),
     ("Dayanıklılık", "Son 30 saniyede sürekli orta tekme, sağ–sol.",
      ["kb_middle_kick", "kb_knee"], ["kb_middle_kick", "kb_knee", "kb_combo_jcl"], ["kb_middle_kick", "kb_combo_jcl"]),
-    ("Değerlendirme 3", "Kombinasyonlar 3 dakikalık raundlarda.",
+    ("Değerlendirme 3", "Kombinasyonlar 2,5 dakikalık raundlarda.",
      None, ["kb_combo_jcm", "kb_combo_jcl", "kb_high_kick", "kb_check", "kb_knee"], ["kb_combo_jcm", "kb_combo_jcl"], True),
     ("Tüm Silahlar", "Yumruk, tekme, diz: komutları say ve at.",
      ["kb_jab_cross", "kb_high_kick"],
@@ -399,7 +419,7 @@ def general_day(d, title, focus, tech, mains, evaluate=False):
     if not evaluate:
         blocks.append(R("conditioning", "Bitirici", 1, 60 + 15 * p, 0, [J if p % 2 else JO],
                         cue="Bitirici: son bir dakika, tempoyu koru."))
-    blocks.append(C("cooldown", "Esneme", 1, 40, 10, STRETCH, cue="Nefesini yavaşlat, esnemeleri zorlamadan yap."))
+    blocks.append(cooldown())
     m = minutes(blocks)
     assert 20 <= m <= 60, ("general", d, m)
     return dict(day=d, title=title, focus=focus, blocks=blocks)
