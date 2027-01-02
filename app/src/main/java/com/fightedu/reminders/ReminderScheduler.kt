@@ -8,6 +8,22 @@ import java.time.Duration
 import java.time.LocalDateTime
 import java.util.concurrent.TimeUnit
 
+/** Günlük hatırlatıcıyı kurar/iptal eder (testlerde sahtesiyle değiştirilir). */
+interface ReminderControl {
+    fun schedule(hour: Int)
+
+    fun cancel()
+}
+
+/** WorkManager ile çalışan hatırlatıcı. */
+class WorkManagerReminders(context: Context) : ReminderControl {
+    private val appContext = context.applicationContext
+
+    override fun schedule(hour: Int) = ReminderScheduler.schedule(appContext, hour)
+
+    override fun cancel() = ReminderScheduler.cancel(appContext)
+}
+
 /** Her gün seçilen saatte çalışan hatırlatıcı işi kurar/iptal eder. */
 object ReminderScheduler {
     private const val WORK_NAME = "daily_training_reminder"

@@ -37,15 +37,26 @@ interface HealthRecordWriter {
     suspend fun write(workouts: List<HealthWorkout>): Set<String>
 }
 
+/** Sağlık platformunun durumu, izni ve ayarları (testlerde sahtesiyle değiştirilir). */
+interface HealthPlatform : HealthRecordWriter {
+    fun availability(): HealthAvailability
+
+    /** Verilen izinleri geri alır (yazılmış kayıtlar platformda kalır). */
+    suspend fun revokePermissions()
+
+    /** Platformun veri/izin ayarları ekranı; yoksa null. */
+    fun manageDataIntent(): Intent?
+}
+
 /**
  * Health Connect köprüsü. Uygulama yalnızca tek bir izin ister: egzersiz kaydı yazma
  * ([PERMISSIONS]). Samsung Health, Google Fit/Fitbit ve diğer sağlık uygulamaları bu kayıtları
  * Health Connect üzerinden okur. Veri cihazdan çıkmaz; FightEdu sağlık verisi okumaz.
  */
-class HealthConnectGateway(context: Context) : HealthRecordWriter {
+class HealthConnectGateway(context: Context) : HealthPlatform {
     private val appContext = context.applicationContext
 
-    fun availability(): HealthAvailability = when (HealthConnectClient.getSdkStatus(appContext, PROVIDER)) {
+    override fun availability(): HealthAvailability = when (HealthConnectClient.getSdkStatus(appContext, PROVIDER)) {
         HealthConnectClient.SDK_AVAILABLE -> HealthAvailability.AVAILABLE
         HealthConnectClient.SDK_UNAVAILABLE_PROVIDER_UPDATE_REQUIRED -> HealthAvailability.NEEDS_INSTALL
         else -> HealthAvailability.UNSUPPORTED
@@ -87,14 +98,14 @@ class HealthConnectGateway(context: Context) : HealthRecordWriter {
     }
 
     /** Kullanıcı aktarımı kapatınca FightEdu'nun Health Connect izni geri alınır. */
-    suspend fun revokePermissions() {
+    override suspend fun revokePermissions() {
         val client = clientOrNull() ?: return
         runCatching { client.permissionController.revokeAllPermissions() }
             .onFailure { Log.w(TAG, "izin geri alınamadı", it) }
     }
 
     /** Health Connect'in "verileri yönet" ekranı (izinleri geri almak / kayıtları görmek için). */
-    fun manageDataIntent(): Intent? =
+    override fun manageDataIntent(): Intent? =
         if (availability() == HealthAvailability.AVAILABLE) {
             runCatching { HealthConnectClient.getHealthConnectManageDataIntent(appContext, PROVIDER) }.getOrNull()
         } else {
